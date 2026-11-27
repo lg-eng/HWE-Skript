@@ -1,0 +1,4 @@
+/* Prevent clipped MathJax accessibility markup from creating scrollbars. */
+mjx-assistive-mml {
+  max-height: 1px !important;
+}
