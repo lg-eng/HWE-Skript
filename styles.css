@@ -1,0 +1,12 @@
+/* Keep equations and the margin sidebar fully visible in Chromium browsers. */
+.math.display,
+mjx-container[display="true"] {
+  overflow: visible !important;
+  max-height: none !important;
+}
+
+.sidebar.margin-sidebar,
+#quarto-margin-sidebar {
+  overflow: visible !important;
+  max-height: none !important;
+}
