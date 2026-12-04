@@ -61,7 +61,6 @@ def plot_transient_analysis(filepath):
  #       width=800,
     )
     fig.update_traces(patch={"line": {"color": "black", "width": 2, "dash": 'dash'}}, selector={"legendgroup": "v(uout)"})
-    fig.write_image(filepath.replace('.csv','.svg'))
     fig.show()
 
 
@@ -219,7 +218,6 @@ fig.update_layout(
 #       width=800,
 )
 #fig.update_traces(patch={"line": {"color": "black", "width": 2, "dash": 'dash'}}, selector={"legendgroup": "v(uout)"})
-fig.write_image('Grafiken/03_DCSweepVorspannung.svg')
 fig.show()
 
 ```
