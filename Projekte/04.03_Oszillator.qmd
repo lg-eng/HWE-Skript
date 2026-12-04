@@ -190,7 +190,6 @@ QBookHelpers.print_equation(H1_eq)
 H1_eq_vals = QBookHelpers.replace_num_value(simplify(H1_eq))
 ```
 
-:::{ .content-hidden unless-format="html"}
 :::{#fig-ACAnalysis}
 ```{python}
 #| code-fold: true
@@ -201,8 +200,6 @@ bode_plot(H1_eq_vals.rhs,initial_exp=2, final_exp=6,phase_unit='deg',freq_unit='
 ```
 Simulation des Schwingkreises
 :::
-:::
-
 Im Bodediagramm ist die Eigenfrequenz am Punkt der größten Verstärkung zu sehen. Da bei $\omega = \omega_0$ gilt, dass der Imaginärteil Null ist muss bei der Eigenfrequenz auch die Phasenverschiebung Null sein. Damit ist aus dem Bodediagramm die Eigenfrequenz abzulesen. Es ist zu erkennen, dass die Eigenfrequenz des Schwingkreises beim berechneten Wert liegt.
 
 #### Simulation
@@ -299,7 +296,6 @@ Die Verstärkung des gesamten Systems muss so gewählt werden, dass das System s
 Wie in Abschnitt @sec-OscGedämpftesSignal und @sec-OscInstabilesSystem gezeigt wurde, muss die Verstärkung "richtig" gewählt werden um sowohl ein Aufschwingen als auch ein Abklingen zu verhindern.  
 Das Ausgangssignal des Schwingkreises ist um den Faktor 3 gedämpft. Dies lässt sich aus dem Bodediagramm @fig-ACBodeRCSchwingkreis oder aus der Formel ablesen. Damit ergibt sich die notwendige Verstärkung. 
 
-:::{ .content-hidden unless-format="html"}
 :::{#fig-OscBodeOpenLoop}
 ```{python}
 #| code-fold: true
@@ -324,8 +320,6 @@ QBookHelpers.plotly_plot3(w,[mag,phase])
 ```
 Bodediagramm des Schwingkreises mit Verstärker in Open Loop Konfiguration
 :::
-:::
-
 Es ist zu erkennen, dass mit einem Verstärker das Verhältnis von Eingangssignal zu Ausgangssignal bei der Eigenfrequenz tatsächlich 1 ist, $0 \ \mathrm{dB}$. Der Verstärker wurde richtig dimensioniert.  
 
 #### Gedämpftes Signal {#sec-OscGedämpftesSignal}
@@ -352,7 +346,6 @@ G_eq2 = Eq(G,simplify((H_eq2.rhs/(TransferFunction(1,1,s)-H_eq2.rhs)).doit()))
 ```
 
 
-:::{ .content-hidden unless-format="html"}
 :::{#fig-OscLsimClosedLoopStable}
 ```{python}
 #| code-fold: true
@@ -377,10 +370,7 @@ QBookHelpers.plotly_plot(t,y,xtickformat = ".3s",yticksuffix=' V',xtitle_text='T
 ```
 Zeitlicher Verlauf am Ausgang des Oszillators im stabilen Zustand @sec-OscStableSignal
 :::
-:::
 
-
-:::{ .content-hidden unless-format="html"}
 :::{#fig-OscLsimClosedLoopUnStable}
 ```{python}
 #| code-fold: true
@@ -405,10 +395,7 @@ QBookHelpers.plotly_plot(t,y,xtickformat = ".3s",yticksuffix=' V',xtitle_text='T
 ```
 Zeitlicher Verlauf am Ausgang des Oszillators im instabilen Zustand @sec-OscInstabilesSystem
 :::
-:::
 
-
-:::{ .content-hidden unless-format="html"}
 :::{#fig-OscLsimClosedLoopDamped}
 ```{python}
 #| code-fold: true
@@ -433,8 +420,6 @@ QBookHelpers.plotly_plot(t,y,xtickformat = ".3s",yticksuffix=' V',xtitle_text='T
 ```
 Zeitlicher Verlauf am Ausgang des Oszillators im gedämpften Zustand @sec-OscGedämpftesSignal
 :::
-:::
-
 #### Anschwingvorgang {#sec-OscAnschwingen}
 Es braucht eine "Störung" um das System erstmalig in Schwingung zu versetzten. Dies kann Entweder durch anlegen eines kurzen Impulses geschehen oder in dem die Störungen im System verstärkt werden.  
 Erstere Lösung würde einen zusätzlichen Aufwand bedeuten und nur funktionieren wenn das System stabil ist, das bedeutet, die Bauteile exakt eingestellt sind. Das ist alleine aufgrund der Temperaturabhängigkeit der Bauteile nicht möglich.  
@@ -507,7 +492,6 @@ Der Widerstandswert des JFETs zwischen Drain und Source ist dann ca. $r_{DS}= 20
 
 ![Oszillatorschaltung](Oszillator/OszillatorPKanal.png){#fig-OscSchaltung}
 
-:::{ .content-hidden unless-format="html"}
 :::{#fig-OscACAnalysisPKanal}
 ```{python}
 #| code-fold: true
@@ -522,8 +506,6 @@ QBookHelpers.trans_plot_matplotlib(filepath, thing_to_plot)
 ```
 Simulation der Ausgangsspannung und der Steuerspannung für den Oszillator
 :::
-:::
-
 Es ist zu sehen, dass nach einer Einschwingphase die Amplitude der Ausgangsspannung konstant bleibt. Die Amplitudenregelung funktioniert. Der Oszillator funktioniert.  
 
 
