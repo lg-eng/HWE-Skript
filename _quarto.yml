@@ -88,13 +88,6 @@ format:
   #   fig-pos: "H"
   #   echo: false
 
-  docx:
-    toc: true
-    number-sections: true
-    default-image-extension: svg
-    echo: false
-
-downloads: [pdf,docx]
 sidebar:
     pinned: true
     

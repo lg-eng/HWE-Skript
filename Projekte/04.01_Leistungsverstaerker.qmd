@@ -460,7 +460,7 @@ QBookHelpers.print_equation(I1_eq3,label='eq-I1_eq3')
 
 ```
 
-Über den Knoten 1 wird der Zusammenhang zwischen den Strömen dargestellt. Für $I_L$ muss der maximale Lastrom eingesetz werden. Dieser kann aus einer Transientensimulation in  @sec-LV_Vorspannen ermittelt werden. Der Strom $I_{spg}$ kann mit der Faustregel @eq-Ispg_eq bestimmt werden. Werden diese Informationen und  @eq-I1_eq3 in Knoten 1 @eq-K1_eq eingesetzt, kann durch Umformen $I_c$ berechnet werden. 
+Über den Knoten 1 wird der Zusammenhang zwischen den Strömen dargestellt. Für $I_L$ muss der maximale Laststrom des $U_{BE}$-Vervielfacher eingesetzt werden. Dieser kann aus einer Transientensimulation in  @sec-LV_Vorspannen ermittelt werden. Der Strom $I_{spg}$ kann mit der Faustregel @eq-Ispg_eq bestimmt werden. Werden diese Informationen und  @eq-I1_eq3 in Knoten 1 @eq-K1_eq eingesetzt, kann durch Umformen $I_c$ berechnet werden. 
 
 ```{python}
 #| code-fold: true
@@ -688,7 +688,7 @@ QBookHelpers.print_values([Rsb2])
 
 ```
 
-Die Widerstände $R_{sb1}$ und $R_{sb2}$ werden zum nächsten Wert der E12 Reihe ausgewählt und die Schaltung mittels Simualtion überprüft.
+Die Widerstände $R_{sb1}$ und $R_{sb2}$ werden zum nächsten Wert der E12 Reihe ausgewählt. Der Ausgang wird Kurzgeschlossen und die Schaltung mittels Simulation überprüft.
 
 :::{ .content-hidden unless-format="html"}
 :::{#fig-BJT_07_LV_StromGeb_Shorted_TRANSim1}
