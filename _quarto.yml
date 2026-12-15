@@ -4,7 +4,7 @@ project:
     - Projekte/Grafiken/Hbruecke/H-Bruecken-Simulator.html
     - Projekte/Grafiken/Wechselblinker/Wechselblinker-Simulation.html
 
-license: "CC BY"
+license: "CC BY 4.0"
 tbl-cap-location: bottom
 
 lang: de
@@ -14,12 +14,11 @@ book:
     date: today
 #    downloads: [pdf, docx]
     repo-url: "https://github.com/lg-eng/HWE-Skript"
-    repo-actions: [issue]
+    repo-actions: [edit, issue]
     cookie-consent:
       type: express
     chapters:
     - index.qmd
-#    - test.qmd
     - part: Gestaltungsrichtlinien
       chapters:
         - Projekte/00_Gestaltungsrichtlinien.qmd
