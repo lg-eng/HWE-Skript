@@ -6,6 +6,7 @@
 /.ipynb_checkpoints/
 *.html
 !Projekte/Grafiken/Hbruecke/H-Bruecken-Simulator.html
+!Projekte/Grafiken/Wechselblinker/Wechselblinker-Simulation.html
 Projekte/Oszillator/Transient AnalysisPKanal.csv
 Projekte/Oszillator/Transient Analysis.csv
 bfg.jar

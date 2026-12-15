@@ -2,6 +2,7 @@ project:
   type: book
   resources:
     - Projekte/Grafiken/Hbruecke/H-Bruecken-Simulator.html
+    - Projekte/Grafiken/Wechselblinker/Wechselblinker-Simulation.html
 
 license: "CC BY"
 tbl-cap-location: bottom
@@ -19,8 +20,12 @@ book:
     chapters:
     - index.qmd
 #    - test.qmd
+    - part: Gestaltungsrichtlinien
+      chapters:
+        - Projekte/00_Gestaltungsrichtlinien.qmd
     - part: 1. Jahrgang
       chapters:
+        - Projekte/01.01_Wechselblinker.qmd
         - Logik/KombinatorischeLogik/01.05_BoolscheAlgebra.qmd
         - GET/KnotenSpannungsAnalyse.qmd
     - part: 2. Jahrgang

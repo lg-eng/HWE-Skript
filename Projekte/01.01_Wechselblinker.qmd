@@ -1,0 +1,152 @@
+# Wechselblinker {#sec-Wechselblinker}
+
+Der Wechselblinker ist der Einstieg in die Projekte: zwei Transistoren, vier
+Widerstände, zwei Kondensatoren und zwei Leuchtdioden. Die Schaltung zeigt drei
+Dinge, die in jedem weiteren Projekt wiederkehren: eine Schwelle (die
+Basis-Emitter-Spannung, ab der ein Transistor leitet), einen Speicher (der
+Kondensator, der die Zeit bestimmt) und eine Rückkopplung (jede Stufe schaltet
+die andere ab).
+
+**Ziel**
+
+Es soll ein Wechselblinker gebaut werden, dessen beide Leuchtdioden im Wechsel
+leuchten. Die Bauteilwerte werden aus der Faustformel gewählt, in der Simulation
+überprüft und die Frequenz mit der Rechnung verglichen.
+
+**Lernziele**
+
+- Den Transistor als Schalter verwenden und die Schwellspannung
+  $U_\mathrm{BE}$ beachten
+- Den Kondensator als Zeitglied einsetzen und seine Umladung über einen
+  Widerstand beschreiben
+- Mit- und Gegenkopplung an einer symmetrischen Zweistufenschaltung erklären
+- Bauteilwerte aus einer Faustformel wählen, in der Simulation prüfen und die
+  Abweichung begründen
+- Größen, Einheiten und Zahlen nach ISO 80000-1 schreiben, wie in
+  @sec-Gestaltungsrichtlinien festgelegt
+
+## Schaltung {#sec-Wechselblinker-Schaltung}
+
+Der Schaltplan steht im Simulator unter @fig-WechselblinkerSimulator. Die
+Bezeichner dort gelten auch für Aufbau, Rechnung und Messung; sie werden nicht
+gewechselt.
+
+| Bezeichner | Wert | Aufgabe |
+|:--|:--|:--|
+| R1, R2 | 470 Ω | Vorwiderstand der Leuchtdioden D1 und D2 |
+| R3, R4 | 47 kΩ | Basiswiderstand; lädt C2 bzw. C1 um und begrenzt den Basisstrom |
+| C1, C2 | 10 µF | Zeit bestimmende Kondensatoren, über Kreuz gekoppelt |
+| D1, D2 | rot, $U_\mathrm{F}$ = 2,0 V | zeigen den Schaltzustand |
+| T1, T2 | BC547 | Schalter |
+| $U_\mathrm{CC}$ | 9 V | Betriebsspannung |
+
+: Bauteile des Wechselblinkers {#tbl-Wechselblinker-Bauteile}
+
+### Wirkungsweise
+
+Leitet T1, so leuchtet D1, und der Kollektor von T1 liegt nahe 0 V. Der
+Kondensator C1 liegt zwischen diesem Kollektor und der Basis von T2; er ist
+aufgeladen und hält die Basis von T2 auf dem negativen Wert
+$-(U_\mathrm{CC} - U_\mathrm{F} - U_\mathrm{BE}) \approx -6{,}3\ \mathrm{V}$.
+T2 sperrt, D2 ist dunkel. Über R4 lädt sich C1 um, bis die Basisspannung von T2
+die Schwelle 0,65 V erreicht. Dann schaltet T2 ein, sein Kollektor springt auf
+0 V und zieht über C2 die Basis von T1 ins Negative: das Spiel läuft mit
+vertauschten Rollen weiter.
+
+Beide Seiten sind gleich aufgebaut; deshalb sind die Ein-Zeiten gleich lang. Die
+Schaltung schwingt ohne äußeres Signal, sie ist ein *astabiler Multivibrator*.
+
+## Bemessung {#sec-Wechselblinker-Bemessung}
+
+Die Zeit einer Seite ist die Zeit, die der Kondensator braucht, um von seinem
+negativen Startwert auf die Schwelle umzuladen. Mit der Faustformel für die
+symmetrische Schaltung gilt
+
+$$T \approx 0{,}69\ (R_4\,C_1 + R_3\,C_2), \qquad
+f \approx \frac{0{,}72}{R_\mathrm{B}\,C} \quad \text{für } R_3 = R_4 = R_\mathrm{B},\ C_1 = C_2 = C.$$
+
+Mit $R_\mathrm{B} = 47\ \mathrm{k\Omega}$ und $C = 10\ \mathrm{\mu F}$ ergibt die
+Faustformel $T = 651\ \mathrm{ms}$ und $f = 1{,}54\ \mathrm{Hz}$.
+
+Die Faustformel setzt einen Umladevorgang von $-U_\mathrm{CC}$ bis
+$+U_\mathrm{CC}$ voraus. Hier springt die Basis aber nur auf
+$-6{,}35\ \mathrm{V}$, und der Kondensator lädt gegen $U_\mathrm{CC}$ um. Die
+genauere Rechnung
+
+$$\frac{T}{2} = R_\mathrm{B}\,C \ln \frac{U_\mathrm{CC} + (U_\mathrm{CC} - U_\mathrm{F} - U_\mathrm{BE})}{U_\mathrm{CC} - U_\mathrm{BE}}$$
+
+liefert 286 ms je Seite; die Simulation bestätigt diesen Wert.
+
+## Simulation {#sec-Wechselblinker-Simulation}
+
+### Angaben zur Simulation
+
+- **Bauteilwerte:** R1 = R2 = 470 Ω, R3 = R4 = 47 kΩ, C1 = C2 = 10 µF,
+  $U_\mathrm{CC}$ = 9 V
+- **Modell:** $U_\mathrm{BE}$ = 0,65 V, $U_\mathrm{CE,sat}$ = 0,1 V,
+  Stromverstärkung $B$ = 200, Leuchtdiode mit $U_\mathrm{F}$ = 2,0 V
+- **Startzustand:** C1 und C2 entladen, T1 leitend
+- **Verfahren:** Zeitintegration mit der Schrittweite
+  $h = \min(\tau)/120 = 39\ \mathrm{\mu s}$, dargestellt wird ein Fenster von
+  drei Perioden
+
+Ein Eingangssignal gibt es nicht; die Schaltung schwingt selbst. An seine Stelle
+treten die Startbedingungen, ohne die der Verlauf nicht nachvollziehbar wäre.
+
+### Interaktiver Simulator
+
+Im Simulator lassen sich Bauteilwerte und Betriebsspannung ändern und der
+Zeitablauf verlangsamen. Der Schaltplan zeigt die berechneten Spannungen, das
+Oszilloskop die Spannungen an Kollektor und Basis beider Transistoren.
+
+:::{#fig-WechselblinkerSimulator}
+<iframe data-hoehe="auto" src="Grafiken/Wechselblinker/Wechselblinker-Simulation.html" style="width:100%;height:2050px;border:1px solid #b9c3cc;border-radius:6px;" loading="lazy" title="Wechselblinker-Simulation"></iframe>
+
+Interaktiver Simulator des Wechselblinkers: Schaltplan mit berechneten
+Spannungen, Bauteilwahl und Oszilloskop.
+:::
+
+<script>
+// Der Simulator meldet seine Höhe; sie hängt davon ab, ob die Seite breit
+// genug für zwei Spalten ist.
+window.addEventListener('message', e => {
+  const d = e.data;
+  if (!d || d.art !== 'wechselblinker-hoehe') return;
+  const rahmen = document.querySelector('iframe[data-hoehe="auto"]');
+  if (rahmen) rahmen.style.height = d.hoehe + 'px';
+});
+</script>
+
+### Ergebnis
+
+Mit den Werten aus @tbl-Wechselblinker-Bauteile liefert die Simulation
+$f = 1{,}77\ \mathrm{Hz}$, also $T = 0{,}565\ \mathrm{s}$ und 283 ms je Seite;
+die Leuchtdioden werden abwechselnd mit einem Spitzenstrom von 14,7 mA
+eingeschaltet, und die Basis springt beim Umschalten auf −6,35 V.
+
+| Größe | Faustformel | Simulation |
+|:--|--:|--:|
+| Frequenz $f$ | 1,54 Hz | 1,77 Hz |
+| Periodendauer $T$ | 651 ms | 565 ms |
+| Ein-Zeit je Seite | 326 ms | 283 ms |
+| Spitzenstrom der Leuchtdioden | – | 14,7 mA |
+
+: Rechnung und Simulation im Vergleich {#tbl-Wechselblinker-Vergleich}
+
+Die Abweichung von 15 % kommt nicht von der Streuung der Bauteile, sondern von
+der Vereinfachung in der Faustformel: Sie nimmt einen größeren Spannungshub am
+Kondensator an, als die Schaltung tatsächlich liefert. Wer die Frequenz genauer
+vorausberechnen will, verwendet die logarithmische Formel oben.
+
+## Grenzen der Schaltung {#sec-Wechselblinker-Grenzen}
+
+- **Zu kleiner Basiswiderstand:** Der Transistor wird nicht mehr sicher
+  durchgeschaltet, die Schaltung schwingt unregelmäßig. Der Simulator meldet
+  diesen Fall.
+- **Zu kleiner Kondensator:** Über etwa 50 Hz verschmelzen die Blinkphasen, die
+  Leuchtdioden wirken dauerhaft an; hörbar wird der Wechselblinker dann als Ton.
+- **Zu kleiner Vorwiderstand:** Der Strom durch die Leuchtdioden überschreitet
+  20 mA, die Bauteile werden überlastet.
+- **Unsauberer Aufbau:** Die Schaltung ist empfindlich gegen lange Leitungen an
+  den Basisanschlüssen; im Aufbau blinkt sie dadurch unregelmäßig oder gar
+  nicht.

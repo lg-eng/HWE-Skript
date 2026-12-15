@@ -1,0 +1,278 @@
+# Gestaltungsrichtlinien {#sec-Gestaltungsrichtlinien}
+
+Jedes Projekt hat drei Stufen: Schaltplan, Simulation und Leiterplatte. Die Regeln
+in diesem Kapitel gelten in allen drei Stufen und unabhängig vom verwendeten
+EDA-Werkzeug; sie folgen europäischen Normen. Größen, Einheiten und Zahlenwerte
+werden nach ISO 80000-1 geschrieben, im Detail wie im
+[MTRS-Skript](https://lg-eng.github.io/MTRS-Skript/Messtechnik/01.01_Einfuehrung.html).
+Die Abbildungen zeigen Schaltplan und Leiterplatte aus den Projektdateien, die
+Kurven sind aus den exportierten Simulationsdaten gezeichnet.
+
+| Norm | Inhalt | gilt für |
+|---|---|---|
+| EN 60617 | Graphische Symbole für Schaltpläne | Symbolwahl |
+| EN 61082-1:2015 | Dokumente der Elektrotechnik, Regeln | Blattaufbau, Signalfluss, Leitungsführung |
+| EN IEC 81346-2:2019 | Kennzeichnung von Objekten | Referenzbezeichner wie `R1`, `C4` |
+| ISO 7200:2004 | Datenfelder im Schriftfeld | Schriftfeld |
+| ISO 80000-1:2022 | Größen und Einheiten | Achsen, Einheiten, Zahlenangaben |
+
+::: {.callout-note}
+## Abbildungen
+Diagramme und gerenderte Pläne haben einen weißen Hintergrund: Ein transparenter
+Hintergrund wird beim Einbetten grau, eine dunkle Fläche ist im Druck nicht
+lesbar. Bildschirmfotos von Dialogen sind die Ausnahme, wenn sie etwas zeigen,
+was nur in der Oberfläche sichtbar ist – etwa die Liste der
+Designregelverletzungen.
+:::
+
+::: {.callout-note}
+## Deutsch oder Englisch
+Unterlagen dürfen auf Deutsch oder auf Englisch geschrieben werden. Für Arbeiten,
+die weitergegeben oder veröffentlicht werden, ist Englisch ausdrücklich erwünscht;
+dieses Kapitel verwendet deshalb die englischen Bezeichner. Die Wahl gilt für den
+ganzen Bericht und für alle Bezeichner: entweder `Uin`, `Uout` und `fc` oder
+`Ue`, `Ua` und `fg`. Gemischt wird nicht.
+:::
+
+## Schaltplan {#sec-Richtlinien-Schaltplan}
+
+Der Schaltplan ist die verbindliche Unterlage: Wer ihn ändert, ändert Rechnung,
+Simulation und Layout mit. Bezeichner und Werte werden deshalb hier festgelegt
+und in allen anderen Unterlagen nur übernommen.
+
+| Regel | Grundlage |
+|---|---|
+| Signalfluss links nach rechts und oben nach unten | EN 61082-1:2015 (Empfehlung) |
+| Symbole nach EN 60617; Widerstand als Rechteck, nicht als Zickzack (ANSI) | EN 60617 |
+| Leitungen rechtwinklig, Symbole auf Fluchtlinien; keine Leitung quer durch ein Bauteil | EN 61082-1:2015 |
+| Verbindung nur mit Verbindungspunkt; gekreuzte Leitungen ohne Punkt sind nicht verbunden | EN 61082-1:2015 |
+| Ein Bezeichner für eine Größe, überall gleich: `Uin` und `Uout` (Englisch) oder `Ue` und `Ua` (Deutsch); einmal wählen und nicht mischen | EN 61082-1:2015, 5.22 |
+| Bauteilwerte mit Vorsatz: `1k` für 1 kΩ, `100n` für 100 nF; nicht `1000` und nicht `0,0000001` | Konvention dieses Skripts |
+| Spannungssymbole: Festspannung als Balken mit dem Netznamen `Vcc` bzw. `Vee`; veränderliche Spannung als leerer Kreis mit `Uin` bzw. `Uout`, waagrecht links am Draht. Ist im Schaltplan eine Quelle gezeichnet, steht deren Symbol an dieser Stelle; das Bauteilkennzeichen (`V1`) steht am Symbol, der Bezeichner der Größe (`Uin`) daneben an der Leitung | Konvention dieses Skripts, Vorgabe HWE |
+| Schriftfeld vollständig: Titel, Bearbeiter, Datum, Sachnummer, Blattnummer, Dokumentenart | ISO 7200 |
+| Vor der Abgabe: Referenzbezeichner vergeben, Footprints zugewiesen, elektrische Regelprüfung (ERC) ohne Fehler | Prüfung im Werkzeug |
+
+![Symbole nach dieser Regel, eigene Zeichnung: Festspannung als Balken mit dem Netznamen `Vcc` und `Vee`; veränderliche Spannung als leerer Kreis für `Uin` und `Uout`, waagrecht links am Draht.](Grafiken/Richtlinien/spannungssymbole.png){#fig-Richtlinien-Spannungssymbole}
+
+::: {.callout-note}
+## Netzname und Größenzeichen
+`Vcc` und `Vee` sind Namen der Versorgungsnetze, also Beschriftungen einer
+Klemme, kein Größenzeichen. Am Balkensymbol stehen sie, weil sie die Klemme
+bezeichnen, an der die feste Spannung anliegt. Sobald der Wert in Rechnung,
+Simulation oder Text gebraucht wird, steht dort das Größenzeichen `U`, also
+$U = 9\ \mathrm{V}$ und nicht `V = 9 V`. `V` allein ist das Einheitenzeichen für
+Volt und bleibt es: Es ist nie das Zeichen einer Größe. Für veränderliche
+Spannungen gilt dasselbe mit `Uin` und `Uout`. Netznamen wie `Uin`, `Uout`, `Vcc`
+und `Vee` sind außerdem keine Referenzbezeichner, deshalb gilt für sie die
+Kennbuchstabenregel nicht. In Formeln und Diagrammen wird derselbe Name gesetzt,
+nur typografisch als Größenzeichen: $U_\mathrm{in}$ ist `Uin`, der Name ändert
+sich dabei nicht.
+:::
+
+::: {.callout-note}
+## Kennbuchstaben
+EN IEC 81346-2 legt Kennbuchstaben nach der Funktion fest: `R` begrenzt,
+`C` speichert, `K` verarbeitet Signale, `Q` steuert Leistung, `S` wird von Hand
+betätigt, `X` ist eine Schnittstelle. Übliche EDA-Werkzeuge verwenden dagegen
+`U` für integrierte Schaltungen, `D` für Dioden, `L` für Spulen und `V` für
+Quellen. Beides ist brauchbar, aber nicht gemischt: einmal festlegen und in
+allen Unterlagen dabei bleiben.
+:::
+
+![Ausschnitt aus dem Schaltplan des RC-Tiefpasses (Projekt `RC_Tiefpass`): Signalfluss von links nach rechts, `Uin` als Bezeichner an der Quelle, leerer Klemmenkreis für `Uout`, Werte mit Vorsatz (`1k`, `100n`), Simulationsanweisung `.tran` und die Grenzfrequenz `fg` als Text im Plan.](Grafiken/Richtlinien/schaltplan_beispiel.png){#fig-Richtlinien-Schaltplan}
+
+## Simulation {#sec-Richtlinien-Simulation}
+
+### Angaben zur Simulation
+
+Zu jeder Simulation gehören drei Angaben, sonst ist das Ergebnis nicht
+nachvollziehbar:
+
+- **Eingangssignal vollständig:** $\hat U_\mathrm{in} = 1\ \mathrm{V}$,
+  $f = 1\ \mathrm{kHz}$, $U_0 = 0\ \mathrm{V}$; mit Gleichanteil zum Beispiel
+  $\hat U_\mathrm{in} = 10\ \mathrm{mV}$, $f = 1\ \mathrm{kHz}$,
+  $U_0 = 693\ \mathrm{mV}$. Amplitude, Frequenz und Gleichanteil bekommen je ein
+  eigenes Symbol.
+- **Simulationsart und Einstellung:** Transient von 0 ms bis 1 ms mit 10 ns
+  Schrittweite oder DC-Sweep von 0 V bis 2 V.
+- **Ergebnis in einem Satz, mit drei signifikanten Stellen:** „Die
+  Ausgangsamplitude beträgt 2,01 V, die Verstärkung $v_u$ = −2,0; das Ausgangssignal ist
+  gegenüber dem Eingang um 180 ° phasenverschoben.“
+
+Die zweite Angabe darf statt in Worten als SPICE-Anweisung stehen. Sie ist kürzer,
+steht im Plan und ist eindeutig, solange die Reihenfolge der Parameter klar ist:
+
+```text
+.tran 10n 1m
+.dc V1 0 2 10m
+```
+
+Bei `.tran` ist die erste Zahl der Ausgabeschritt, die zweite die Endzeit: Ausgabe
+alle 10 ns bis 1 ms. `.dc V1 0 2 10m` fährt die Quelle `V1` in 10-mV-Schritten von
+0 V bis 2 V durch.
+
+Für die Simulation muss der Netznamen ein gültiger Name sein. `Uin` steht auch in
+der SPICE-Netzliste als `Uin`; Groß- und Kleinschreibung bleiben erhalten.
+Leerzeichen sind im Netznamen nicht zulässig, das Werkzeug ersetzt sie still durch
+ein anderes Zeichen.
+
+### Diagramme
+
+Kurven werden nicht als Bildschirmfoto des Simulatorfensters übernommen, sondern
+aus den Simulationsdaten neu gezeichnet: Die Simulation schreibt ihre Werte in
+eine CSV-Datei, die Auswertung liest diese Datei und erzeugt das Diagramm. Nur so
+sind Schriftgröße, Skalierung und Beschriftung kontrollierbar.
+
+- **Achsenbeschriftung:** Größe und Einheit als `U in V` und `t in ms` oder als
+  Quotient $U$/V. Eckige Klammern sind nicht zulässig: Sie bezeichnen die Einheit
+  einer Größe, nicht die einer Einheit, deshalb ist `U [V]` falsch
+  (ISO 80000-1:2022; Begründung im
+  [MTRS-Skript](https://lg-eng.github.io/MTRS-Skript/Messtechnik/01.01_Einfuehrung.html#sec-mt-klammern)).
+- **Zeichen:** Größen kursiv, Einheiten aufrecht, dazwischen ein geschütztes
+  Leerzeichen, damit die Zeile nicht zwischen Zahl und Einheit umbricht:
+  10 V, nicht 10V.
+- **Zahlen:** Dezimalkomma; bei vier und mehr Stellen trennt ein geschütztes
+  Leerzeichen die Tausender: 1 046 Stützstellen, nicht 1.046 und nicht 1,046.
+- **Vorsätze** so gewählt, dass der Zahlenwert zwischen 1 und 999 liegt, also
+  höchstens drei Ziffern vor dem Komma und nie eine 0 davor: 750 mA statt 0,75 A,
+  12,5 km statt 12 500 m.
+- **Nulllinie sichtbar** und vergleichbare Kurven in derselben Skalierung.
+- **Genügend Stützstellen**, damit die Kurve nicht eckig wird.
+- **Schriftgröße** wie im Berichtstext, nicht kleiner.
+- **Cursorwerte** vollständig einblenden oder gar nicht.
+- **Wesentliche Werte** im Diagramm einzeichnen und im Text nennen.
+
+```{python}
+#| echo: false
+#| code-fold: true
+#| label: fig-Richtlinien-PlotRichtig
+#| fig-cap: "Richtig: Achsen als `t in ms` und `U in V`, Dezimalkomma, sichtbare Nulllinie, Legende, alle Stützstellen und der Spitzenwert im Diagramm."
+
+import pandas as pd
+import matplotlib.pyplot as plt
+from matplotlib.ticker import FuncFormatter
+
+df = pd.read_csv('Grafiken/Richtlinien/opv_tran.csv')
+t_ms = df['t'] * 1e3
+
+def komma(wert, _pos=None):
+    text = f"{wert:.2f}".rstrip('0').rstrip('.')
+    return ('0' if text in ('-0', '') else text).replace('.', ',')
+
+fig, ax = plt.subplots(figsize=(3.6, 2.3), dpi=200)
+ax.plot(t_ms, df['Uin'], color='#1f3b73', lw=1.4, label=r'$U_\mathrm{in}$')
+ax.plot(t_ms, df['Uout'], color='#b3241c', lw=1.4, label=r'$U_\mathrm{out}$')
+ax.axhline(0, color='black', lw=0.7)
+ax.set_xlabel(r'$t$ in ms')
+ax.set_ylabel(r'$U$ in V')
+ax.set_xlim(0, 1.0)
+ax.set_ylim(-2.6, 2.6)
+ax.xaxis.set_major_formatter(FuncFormatter(komma))
+ax.yaxis.set_major_formatter(FuncFormatter(komma))
+ax.grid(True, color='#dddddd', lw=0.6)
+ax.legend(loc='upper center', bbox_to_anchor=(0.5, -0.24), ncol=2, frameon=False,
+          fontsize=9)
+
+i_peak = df['Uout'].abs().idxmax()
+ax.plot([t_ms[i_peak]], [df['Uout'][i_peak]], marker='o', ms=4, color='black',
+        zorder=5)
+ax.annotate(f"$\\hat U_\\mathrm{{out}}$ = {df['Uout'][i_peak]:.2f} V".replace('.', ','),
+            xy=(t_ms[i_peak], df['Uout'][i_peak]), xycoords='data',
+            xytext=(t_ms[i_peak], 2.28), textcoords='data', fontsize=8,
+            ha='center', va='bottom')
+for seite in ('top', 'right'):
+    ax.spines[seite].set_visible(False)
+fig.subplots_adjust(left=0.17, right=0.98, top=0.97, bottom=0.25)
+plt.show()
+```
+
+Die Daten stammen aus der Transientenanalyse eines invertierenden Verstärkers
+(Projekt `OPV_Simulation`, CSV-Export mit 1 046 Stützstellen); gezeichnet mit
+`pandas` und `matplotlib`. Wie es nicht aussehen soll, steht unter
+[No-Gos](#sec-Richtlinien-NoGos).
+
+## Leiterplatte {#sec-Richtlinien-Leiterplatte}
+
+Die erste Entscheidung im Layout ist nicht die Schaltung, sondern der Fertigungsort.
+Er legt fest, was technisch möglich ist:
+
+| Fertigung | möglich | nicht möglich |
+|---|---|---|
+| Eigene Werkstatt | zwei Lagen, Fräsen oder Ätzen, breite Leiterbahnen, große Abstände, Bestücken von Hand | Durchkontaktierungen, Lötstoppmaske, feine Strukturen, Lagenzahl über zwei |
+| Externer Fertiger | Mehrlagenplatinen, Durchkontaktierungen, Lötstopp- und Bestückungsdruck, feine Strukturen, Nutzen | Sonderwünsche außerhalb des veröffentlichten Regelwerks |
+
+Wer erst nach dem Layout entscheidet, zeichnet neu. Der Fertiger gibt Leiterbahnbreite,
+Abstand, Bohrdurchmesser und Via-Abmessungen vor; diese Werte gehören in die
+Designregeln des Projekts, bevor die erste Leiterbahn gezeichnet wird.
+
+| Regel | Grundlage |
+|---|---|
+| Versorgungsnetze breiter als Signalleitungen; Abstände über Netzklassen, nicht von Hand | Netzklassen |
+| Designregelprüfung (DRC) ohne Fehler; jede Warnung einzeln bewerten und begründen | Designregelprüfung |
+| Bestückungsdruck: Referenzbezeichner lesbar, nicht auf Pads, nicht überlappend; Werte optional | Fertigungsvorgabe |
+| Sperrflächen (Courtyard) respektieren; bewusste Ausnahmen dokumentieren | Designregelprüfung |
+| Umriss geschlossen, Passbohrungen und Nutzen eingeplant | Fertigungsvorgabe |
+| 3D-Ansicht als letzte Sichtprüfung vor der Fertigung | Konvention dieses Skripts |
+
+::: {layout-ncol=2}
+![Leiterplatte eines Schulprojekts (Projekt `OPV_Platine`), gerendert aus der Projektdatei: Kupfer, Bestückungsdruck und Umriss.](Grafiken/Richtlinien/leiterplatte_beispiel.png){#fig-Richtlinien-Leiterplatte}
+
+![Designregelprüfung: 0 Fehler, 22 Warnungen. Fehler werden behoben, Warnungen geprüft und begründet – nicht abgeschaltet.](Grafiken/Richtlinien/drc_beispiel.png){#fig-Richtlinien-DRC}
+:::
+
+Der Unterschied zwischen Fehler und Warnung ist keine Frage des Geschmacks: Ein
+Fehler verletzt eine harte Fertigungsgrenze, etwa eine zu schmale Leiterbahn oder
+einen zu geringen Abstand. Eine Warnung meldet eine Auffälligkeit, die im
+konkreten Aufbau zulässig sein kann, zum Beispiel überlappende Sperrflächen bei
+Bauteilen mit großem Abstand zur Leiterplatte.
+
+::: {.callout-note}
+## Noch knapp gehalten
+Die Regeln sind bewusst knapp. Vorgaben zu Netzklassen, Via-Abmessungen und
+Prüfverfahren sind gezielt beim Fertiger zu erfragen.
+:::
+
+## No-Gos {#sec-Richtlinien-NoGos}
+
+Die Regeln oben sagen, wie es geht. Hier stehen die Gegenbeispiele gesammelt,
+damit im vorderen Teil nur Vorlagen stehen, die man übernehmen kann. Zu jedem
+Eintrag steht die Norm, gegen die er verstößt.
+
+| falsch | verstößt gegen | warum |
+|---|---|---|
+| Achsen `Zeit [ms]`, `Spannung [ V ]` | ISO 80000-1:2022 | Die Klammer bezeichnet die Einheit einer Größe, nicht die einer Einheit; richtig ist `U in V` oder `U/V` |
+| `10V`, `12.500 m`, `0,75 A` | ISO 80000-1:2022 | Leerzeichen zwischen Zahl und Einheit, Dezimalkomma statt Punkt, Vorsatz so, dass der Zahlenwert zwischen 1 und 999 liegt |
+| `V = 9 V`, `Vout` als Größenzeichen für eine Spannung | ISO 80000-1:2022 | `V` ist das Einheitenzeichen für Volt; das Größenzeichen für Spannung ist `U`. `Vcc` und `Vee` sind nur Netznamen am Balkensymbol, keine Größen |
+| `Ue` im Plan, `Uin` im Diagramm; `fg` im Plan, `fc` im Text | EN 61082-1:2015, 5.22 | Ein Bezeichner für eine Größe, überall gleich; Deutsch und Englisch gemischt ist keine Sprache und keine Notation |
+| `uin`, `ue`, `Uin` für dieselbe Größe | EN 61082-1:2015, 5.22 | Die Schreibweise gehört zum Bezeichner: `Uin` heißt überall `Uin`, in Plan, Rechnung, Simulation und Text |
+| Sinus im Kreis an einem Drahtende ohne Quelle, oder leerer Kreis an einer gezeichneten Quelle | Konvention dieses Skripts | Der leere Kreis ist das Zeichen für eine veränderliche Spannung, der Kreis mit Sinus das Symbol einer Quelle; beide gehören an ihren Platz und werden nicht vertauscht |
+| elf Stützstellen, keine Legende, keine Nulllinie | ISO 80000-1:2022 (Skalen); Konvention dieses Skripts (Legende, Nulllinie) | Der Verlauf ist nicht beurteilbar, die Kurven sind einander nicht zuzuordnen, der Bezug fehlt |
+| Bildschirmfoto des Simulatorfensters | keine Norm; Konvention dieses Skripts | Schriftgröße und Skalierung sind nicht kontrollierbar |
+
+Die Regeln hinter den Einheiten- und Zahlenangaben stehen ausführlich im
+[MTRS-Skript, Kapitel 1.1](https://lg-eng.github.io/MTRS-Skript/Messtechnik/01.01_Einfuehrung.html):
+dort ist hergeleitet, warum `U [V]` falsch ist, wie Vorsätze gewählt werden und
+welches Trennzeichen gilt.
+
+```{python}
+#| echo: false
+#| code-fold: true
+#| label: fig-Richtlinien-PlotFalsch
+#| fig-cap: "So nicht: Achsen in eckigen Klammern mit Leerzeichen innerhalb der Klammer, Dezimalpunkt statt Dezimalkomma, keine Legende, keine Nulllinie, keine eingezeichneten Werte; mit elf Stützstellen ist die Kurve eckig."
+
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv('Grafiken/Richtlinien/opv_tran.csv')
+t_ms = df['t'] * 1e3
+
+fig, ax = plt.subplots(figsize=(3.6, 2.0), dpi=200)
+schritt = len(df) // 11
+ax.plot(t_ms[::schritt], df['Uin'][::schritt], 'b-o', ms=3, lw=1.0)
+ax.plot(t_ms[::schritt], df['Uout'][::schritt], 'r-o', ms=3, lw=1.0)
+ax.set_xlabel('Zeit [ms]')
+ax.set_ylabel('Spannung [ V ]')
+ax.grid(True)
+fig.tight_layout()
+plt.show()
+```
