@@ -25,9 +25,9 @@ book:
         - Projekte/00_Gestaltungsrichtlinien.qmd
     - part: 1. Jahrgang
       chapters:
-        - Projekte/01.01_Wechselblinker.qmd
         - Logik/KombinatorischeLogik/01.05_BoolscheAlgebra.qmd
         - GET/KnotenSpannungsAnalyse.qmd
+        - Projekte/01.01_Wechselblinker.qmd
     - part: 2. Jahrgang
       chapters:
         - Logik/SequentielleLogik/02.01_SequentielleLogik.qmd
