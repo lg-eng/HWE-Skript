@@ -2,3 +2,10 @@
 mjx-assistive-mml {
   max-height: 1px !important;
 }
+
+/* Quarto limits image width inside layout cells but not the height attribute,
+   which would squash the image. Let the aspect ratio follow the width. */
+figure img {
+  max-width: 100%;
+  height: auto;
+}

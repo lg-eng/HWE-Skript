@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="de" xml:lang="de"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>1&nbsp; Gestaltungsrichtlinien – HWE-Skript</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../Projekte/01.01_Wechselblinker.html" rel="next">
+<link href="../index.html" rel="prev">
+<script src="../site_libs/cookie-consent/cookie-consent.js"></script>
+<link href="../site_libs/cookie-consent/cookie-consent.css" rel="stylesheet">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-631496449bf32ff9b0bb69a6bfd9195d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Keine Treffer",
+    "search-matching-documents-text": "Treffer",
+    "search-copy-link-title": "Link in die Suche kopieren",
+    "search-hide-matches-text": "Zusätzliche Treffer verbergen",
+    "search-more-match-text": "weitere Treffer in diesem Dokument",
+    "search-more-matches-text": "weitere Treffer in diesem Dokument",
+    "search-clear-button-title": "Zurücksetzen",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Abbrechen",
+    "search-submit-button-title": "Abschicken",
+    "search-label": "Suchen"
+  }
+}</script>
+
+<script type="text/javascript" charset="UTF-8">
+document.addEventListener('DOMContentLoaded', function () {
+cookieconsent.run({
+  "notice_banner_type":"simple",
+  "consent_type":"express",
+  "palette":"light",
+  "language":"en",
+  "page_load_consent_levels":["strictly-necessary"],
+  "notice_banner_reject_button_hide":false,
+  "preferences_center_close_button_hide":false,
+  "website_name":""
+  ,
+"language":"de"
+  });
+});
+</script> 
+  
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Seitenleiste umschalten" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../Projekte/00_Gestaltungsrichtlinien.html">Gestaltungsrichtlinien</a></li><li class="breadcrumb-item"><a href="../Projekte/00_Gestaltungsrichtlinien.html"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Gestaltungsrichtlinien</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Seitenleiste umschalten" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Suchen" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">HWE-Skript</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/lg-eng/HWE-Skript" title="Quellcode" class="quarto-navigation-tool px-1" aria-label="Quellcode"><i class="bi bi-github"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Suchen"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Willkommen zum Skript</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Gestaltungsrichtlinien</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Abschnitt umschalten">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Projekte/00_Gestaltungsrichtlinien.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Gestaltungsrichtlinien</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">1. Jahrgang</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Abschnitt umschalten">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Projekte/01.01_Wechselblinker.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Wechselblinker</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Logik/KombinatorischeLogik/01.05_BoolscheAlgebra.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Boolesche Algebra</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../GET/KnotenSpannungsAnalyse.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Knoten- Spannungs- Analyse</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">2. Jahrgang</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Abschnitt umschalten">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Logik/SequentielleLogik/02.01_SequentielleLogik.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Sequentielle Logik</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../GET/AC/Wechselstrom.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Komplexe Wechselstromtechnik</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">3. Jahrgang</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Abschnitt umschalten">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Transistoren/01_Transistoren.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Der Transistor</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">4. Jahrgang</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Abschnitt umschalten">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Projekte/04.01_Leistungsverstaerker.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Leistungsverstärker</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Projekte/04.02_H-Bruecke.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">H-Brücke</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Projekte/04.03_Oszillator.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Oszillator</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Projekte/04.04_BuckBoost.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">DC-DC Konverter</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">5. Jahrgang</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Abschnitt umschalten">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Projekte/05.01_VariableStateFilter.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">State Variable Filter</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../OPV/01_IntroOPV.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Operationsverstärker</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="4">
+    <h2 id="toc-title">Inhaltsverzeichnis</h2>
+   
+  <ul>
+  <li><a href="#sec-Richtlinien-Schaltplan" id="toc-sec-Richtlinien-Schaltplan" class="nav-link active" data-scroll-target="#sec-Richtlinien-Schaltplan"><span class="header-section-number">1.1</span> Schaltplan</a></li>
+  <li><a href="#sec-Richtlinien-Simulation" id="toc-sec-Richtlinien-Simulation" class="nav-link" data-scroll-target="#sec-Richtlinien-Simulation"><span class="header-section-number">1.2</span> Simulation</a>
+  <ul>
+  <li><a href="#angaben-zur-simulation" id="toc-angaben-zur-simulation" class="nav-link" data-scroll-target="#angaben-zur-simulation"><span class="header-section-number">1.2.1</span> Angaben zur Simulation</a></li>
+  <li><a href="#diagramme" id="toc-diagramme" class="nav-link" data-scroll-target="#diagramme"><span class="header-section-number">1.2.2</span> Diagramme</a></li>
+  </ul></li>
+  <li><a href="#sec-Richtlinien-Leiterplatte" id="toc-sec-Richtlinien-Leiterplatte" class="nav-link" data-scroll-target="#sec-Richtlinien-Leiterplatte"><span class="header-section-number">1.3</span> Leiterplatte</a></li>
+  <li><a href="#sec-Richtlinien-NoGos" id="toc-sec-Richtlinien-NoGos" class="nav-link" data-scroll-target="#sec-Richtlinien-NoGos"><span class="header-section-number">1.4</span> No-Gos</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/lg-eng/HWE-Skript/issues/new" class="toc-action"><i class="bi bi-github"></i>Problem melden</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../Projekte/00_Gestaltungsrichtlinien.html">Gestaltungsrichtlinien</a></li><li class="breadcrumb-item"><a href="../Projekte/00_Gestaltungsrichtlinien.html"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Gestaltungsrichtlinien</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-Gestaltungsrichtlinien" class="quarto-section-identifier"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Gestaltungsrichtlinien</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Jedes Projekt hat drei Stufen: Schaltplan, Simulation und Leiterplatte. Die Regeln in diesem Kapitel gelten in allen drei Stufen und unabhängig vom verwendeten EDA-Werkzeug; sie folgen europäischen Normen. Größen, Einheiten und Zahlenwerte werden nach ISO 80000-1 geschrieben, im Detail wie im <a href="https://lg-eng.github.io/MTRS-Skript/Messtechnik/01.01_Einfuehrung.html">MTRS-Skript</a>. Die Abbildungen zeigen Schaltplan und Leiterplatte aus den Projektdateien, die Kurven sind aus den exportierten Simulationsdaten gezeichnet.</p>
+<table class="table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Norm</th>
+<th>Inhalt</th>
+<th>gilt für</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>EN 60617</td>
+<td>Graphische Symbole für Schaltpläne</td>
+<td>Symbolwahl</td>
+</tr>
+<tr class="even">
+<td>EN 61082-1:2015</td>
+<td>Dokumente der Elektrotechnik, Regeln</td>
+<td>Blattaufbau, Signalfluss, Leitungsführung</td>
+</tr>
+<tr class="odd">
+<td>EN IEC 81346-2:2019</td>
+<td>Kennzeichnung von Objekten</td>
+<td>Referenzbezeichner wie <code>R1</code>, <code>C4</code></td>
+</tr>
+<tr class="even">
+<td>ISO 7200:2004</td>
+<td>Datenfelder im Schriftfeld</td>
+<td>Schriftfeld</td>
+</tr>
+<tr class="odd">
+<td>ISO 80000-1:2022</td>
+<td>Größen und Einheiten</td>
+<td>Achsen, Einheiten, Zahlenangaben</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Hinweis</span>Abbildungen
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Diagramme und gerenderte Pläne haben einen weißen Hintergrund: Ein transparenter Hintergrund wird beim Einbetten grau, eine dunkle Fläche ist im Druck nicht lesbar. Bildschirmfotos von Dialogen sind die Ausnahme, wenn sie etwas zeigen, was nur in der Oberfläche sichtbar ist – etwa die Liste der Designregelverletzungen.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Hinweis</span>Deutsch oder Englisch
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Unterlagen dürfen auf Deutsch oder auf Englisch geschrieben werden. Für Arbeiten, die weitergegeben oder veröffentlicht werden, ist Englisch ausdrücklich erwünscht; dieses Kapitel verwendet deshalb die englischen Bezeichner. Die Wahl gilt für den ganzen Bericht und für alle Bezeichner: entweder <code>Uin</code>, <code>Uout</code> und <code>fc</code> oder <code>Ue</code>, <code>Ua</code> und <code>fg</code>. Gemischt wird nicht.</p>
+</div>
+</div>
+<section id="sec-Richtlinien-Schaltplan" class="level2" data-number="1.1">
+<h2 data-number="1.1" class="anchored" data-anchor-id="sec-Richtlinien-Schaltplan"><span class="header-section-number">1.1</span> Schaltplan</h2>
+<p>Der Schaltplan ist die verbindliche Unterlage: Wer ihn ändert, ändert Rechnung, Simulation und Layout mit. Bezeichner und Werte werden deshalb hier festgelegt und in allen anderen Unterlagen nur übernommen.</p>
+<table class="table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Regel</th>
+<th>Grundlage</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Signalfluss links nach rechts und oben nach unten</td>
+<td>EN 61082-1:2015 (Empfehlung)</td>
+</tr>
+<tr class="even">
+<td>Symbole nach EN 60617; Widerstand als Rechteck, nicht als Zickzack (ANSI)</td>
+<td>EN 60617</td>
+</tr>
+<tr class="odd">
+<td>Leitungen rechtwinklig, Symbole auf Fluchtlinien; keine Leitung quer durch ein Bauteil</td>
+<td>EN 61082-1:2015</td>
+</tr>
+<tr class="even">
+<td>Verbindung nur mit Verbindungspunkt; gekreuzte Leitungen ohne Punkt sind nicht verbunden</td>
+<td>EN 61082-1:2015</td>
+</tr>
+<tr class="odd">
+<td>Ein Bezeichner für eine Größe, überall gleich: <code>Uin</code> und <code>Uout</code> (Englisch) oder <code>Ue</code> und <code>Ua</code> (Deutsch); einmal wählen und nicht mischen</td>
+<td>EN 61082-1:2015, 5.22</td>
+</tr>
+<tr class="even">
+<td>Bauteilwerte mit Vorsatz: <code>1k</code> für 1&nbsp;kΩ, <code>100n</code> für 100&nbsp;nF; nicht <code>1000</code> und nicht <code>0,0000001</code></td>
+<td>Konvention dieses Skripts</td>
+</tr>
+<tr class="odd">
+<td>Spannungssymbole: Festspannung als Balken mit dem Netznamen <code>Vcc</code> bzw. <code>Vee</code>; veränderliche Spannung als leerer Kreis mit <code>Uin</code> bzw. <code>Uout</code>, waagrecht links am Draht. Ist im Schaltplan eine Quelle gezeichnet, steht deren Symbol an dieser Stelle; das Bauteilkennzeichen (<code>V1</code>) steht am Symbol, der Bezeichner der Größe (<code>Uin</code>) daneben an der Leitung</td>
+<td>Konvention dieses Skripts, Vorgabe HWE</td>
+</tr>
+<tr class="even">
+<td>Schriftfeld vollständig: Titel, Bearbeiter, Datum, Sachnummer, Blattnummer, Dokumentenart</td>
+<td>ISO 7200</td>
+</tr>
+<tr class="odd">
+<td>Vor der Abgabe: Referenzbezeichner vergeben, Footprints zugewiesen, elektrische Regelprüfung (ERC) ohne Fehler</td>
+<td>Prüfung im Werkzeug</td>
+</tr>
+</tbody>
+</table>
+<div id="fig-Richtlinien-Spannungssymbole" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-Richtlinien-Spannungssymbole-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Grafiken/Richtlinien/spannungssymbole.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-Richtlinien-Spannungssymbole-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Abbildung&nbsp;1.1: Symbole nach dieser Regel, eigene Zeichnung: Festspannung als Balken mit dem Netznamen <code>Vcc</code> und <code>Vee</code>; veränderliche Spannung als leerer Kreis für <code>Uin</code> und <code>Uout</code>, waagrecht links am Draht.
+</figcaption>
+</figure>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Hinweis</span>Netzname und Größenzeichen
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><code>Vcc</code> und <code>Vee</code> sind Namen der Versorgungsnetze, also Beschriftungen einer Klemme, kein Größenzeichen. Am Balkensymbol stehen sie, weil sie die Klemme bezeichnen, an der die feste Spannung anliegt. Sobald der Wert in Rechnung, Simulation oder Text gebraucht wird, steht dort das Größenzeichen <code>U</code>, also <span class="math inline">\(U = 9\ \mathrm{V}\)</span> und nicht <code>V = 9 V</code>. <code>V</code> allein ist das Einheitenzeichen für Volt und bleibt es: Es ist nie das Zeichen einer Größe. Für veränderliche Spannungen gilt dasselbe mit <code>Uin</code> und <code>Uout</code>. Netznamen wie <code>Uin</code>, <code>Uout</code>, <code>Vcc</code> und <code>Vee</code> sind außerdem keine Referenzbezeichner, deshalb gilt für sie die Kennbuchstabenregel nicht. In Formeln und Diagrammen wird derselbe Name gesetzt, nur typografisch als Größenzeichen: <span class="math inline">\(U_\mathrm{in}\)</span> ist <code>Uin</code>, der Name ändert sich dabei nicht.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Hinweis</span>Kennbuchstaben
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>EN IEC 81346-2 legt Kennbuchstaben nach der Funktion fest: <code>R</code> begrenzt, <code>C</code> speichert, <code>K</code> verarbeitet Signale, <code>Q</code> steuert Leistung, <code>S</code> wird von Hand betätigt, <code>X</code> ist eine Schnittstelle. Übliche EDA-Werkzeuge verwenden dagegen <code>U</code> für integrierte Schaltungen, <code>D</code> für Dioden, <code>L</code> für Spulen und <code>V</code> für Quellen. Beides ist brauchbar, aber nicht gemischt: einmal festlegen und in allen Unterlagen dabei bleiben.</p>
+</div>
+</div>
+<div id="fig-Richtlinien-Schaltplan" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-Richtlinien-Schaltplan-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Grafiken/Richtlinien/schaltplan_beispiel.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-Richtlinien-Schaltplan-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Abbildung&nbsp;1.2: Ausschnitt aus dem Schaltplan des RC-Tiefpasses (Projekt <code>RC_Tiefpass</code>): Signalfluss von links nach rechts, <code>Uin</code> als Bezeichner an der Quelle, leerer Klemmenkreis für <code>Uout</code>, Werte mit Vorsatz (<code>1k</code>, <code>100n</code>), Simulationsanweisung <code>.tran</code> und die Grenzfrequenz <code>fg</code> als Text im Plan.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="sec-Richtlinien-Simulation" class="level2" data-number="1.2">
+<h2 data-number="1.2" class="anchored" data-anchor-id="sec-Richtlinien-Simulation"><span class="header-section-number">1.2</span> Simulation</h2>
+<section id="angaben-zur-simulation" class="level3" data-number="1.2.1">
+<h3 data-number="1.2.1" class="anchored" data-anchor-id="angaben-zur-simulation"><span class="header-section-number">1.2.1</span> Angaben zur Simulation</h3>
+<p>Zu jeder Simulation gehören drei Angaben, sonst ist das Ergebnis nicht nachvollziehbar:</p>
+<ul>
+<li><strong>Eingangssignal vollständig:</strong> <span class="math inline">\(\hat U_\mathrm{in} = 1\ \mathrm{V}\)</span>, <span class="math inline">\(f = 1\ \mathrm{kHz}\)</span>, <span class="math inline">\(U_0 = 0\ \mathrm{V}\)</span>; mit Gleichanteil zum Beispiel <span class="math inline">\(\hat U_\mathrm{in} = 10\ \mathrm{mV}\)</span>, <span class="math inline">\(f = 1\ \mathrm{kHz}\)</span>, <span class="math inline">\(U_0 = 693\ \mathrm{mV}\)</span>. Amplitude, Frequenz und Gleichanteil bekommen je ein eigenes Symbol.</li>
+<li><strong>Simulationsart und Einstellung:</strong> Transient von 0&nbsp;ms bis 1&nbsp;ms mit 10&nbsp;ns Schrittweite oder DC-Sweep von 0&nbsp;V bis 2&nbsp;V.</li>
+<li><strong>Ergebnis in einem Satz, mit drei signifikanten Stellen:</strong> „Die Ausgangsamplitude beträgt 2,01&nbsp;V, die Verstärkung <span class="math inline">\(v_u\)</span> = −2,0; das Ausgangssignal ist gegenüber dem Eingang um 180&nbsp;° phasenverschoben.“</li>
+</ul>
+<p>Die zweite Angabe darf statt in Worten als SPICE-Anweisung stehen. Sie ist kürzer, steht im Plan und ist eindeutig, solange die Reihenfolge der Parameter klar ist:</p>
+<pre class="text"><code>.tran 10n 1m
+.dc V1 0 2 10m</code></pre>
+<p>Bei <code>.tran</code> ist die erste Zahl der Ausgabeschritt, die zweite die Endzeit: Ausgabe alle 10&nbsp;ns bis 1&nbsp;ms. <code>.dc V1 0 2 10m</code> fährt die Quelle <code>V1</code> in 10-mV-Schritten von 0&nbsp;V bis 2&nbsp;V durch.</p>
+<p>Für die Simulation muss der Netznamen ein gültiger Name sein. <code>Uin</code> steht auch in der SPICE-Netzliste als <code>Uin</code>; Groß- und Kleinschreibung bleiben erhalten. Leerzeichen sind im Netznamen nicht zulässig, das Werkzeug ersetzt sie still durch ein anderes Zeichen.</p>
+</section>
+<section id="diagramme" class="level3" data-number="1.2.2">
+<h3 data-number="1.2.2" class="anchored" data-anchor-id="diagramme"><span class="header-section-number">1.2.2</span> Diagramme</h3>
+<p>Kurven werden nicht als Bildschirmfoto des Simulatorfensters übernommen, sondern aus den Simulationsdaten neu gezeichnet: Die Simulation schreibt ihre Werte in eine CSV-Datei, die Auswertung liest diese Datei und erzeugt das Diagramm. Nur so sind Schriftgröße, Skalierung und Beschriftung kontrollierbar.</p>
+<ul>
+<li><strong>Achsenbeschriftung:</strong> Größe und Einheit als <code>U in V</code> und <code>t in ms</code> oder als Quotient <span class="math inline">\(U\)</span>/V. Eckige Klammern sind nicht zulässig: Sie bezeichnen die Einheit einer Größe, nicht die einer Einheit, deshalb ist <code>U [V]</code> falsch (ISO 80000-1:2022; Begründung im <a href="https://lg-eng.github.io/MTRS-Skript/Messtechnik/01.01_Einfuehrung.html#sec-mt-klammern">MTRS-Skript</a>).</li>
+<li><strong>Zeichen:</strong> Größen kursiv, Einheiten aufrecht, dazwischen ein geschütztes Leerzeichen, damit die Zeile nicht zwischen Zahl und Einheit umbricht: 10&nbsp;V, nicht 10V.</li>
+<li><strong>Zahlen:</strong> Dezimalkomma; bei vier und mehr Stellen trennt ein geschütztes Leerzeichen die Tausender: 1&nbsp;046 Stützstellen, nicht 1.046 und nicht 1,046.</li>
+<li><strong>Vorsätze</strong> so gewählt, dass der Zahlenwert zwischen 1 und 999 liegt, also höchstens drei Ziffern vor dem Komma und nie eine 0 davor: 750&nbsp;mA statt 0,75&nbsp;A, 12,5&nbsp;km statt 12&nbsp;500&nbsp;m.</li>
+<li><strong>Nulllinie sichtbar</strong> und vergleichbare Kurven in derselben Skalierung.</li>
+<li><strong>Genügend Stützstellen</strong>, damit die Kurve nicht eckig wird.</li>
+<li><strong>Schriftgröße</strong> wie im Berichtstext, nicht kleiner.</li>
+<li><strong>Cursorwerte</strong> vollständig einblenden oder gar nicht.</li>
+<li><strong>Wesentliche Werte</strong> im Diagramm einzeichnen und im Text nennen.</li>
+</ul>
+<div id="cell-fig-Richtlinien-PlotRichtig" class="cell" data-execution_count="1">
+<div class="cell-output cell-output-display">
+<div id="fig-richtlinien-plotrichtig" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-richtlinien-plotrichtig-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="00_Gestaltungsrichtlinien_files/figure-html/fig-richtlinien-plotrichtig-output-1.png" width="718" height="517" class="figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-richtlinien-plotrichtig-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Abbildung&nbsp;1.3: Richtig: Achsen als <code>t in ms</code> und <code>U in V</code>, Dezimalkomma, sichtbare Nulllinie, Legende, alle Stützstellen und der Spitzenwert im Diagramm.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Die Daten stammen aus der Transientenanalyse eines invertierenden Verstärkers (Projekt <code>OPV_Simulation</code>, CSV-Export mit 1&nbsp;046 Stützstellen); gezeichnet mit <code>pandas</code> und <code>matplotlib</code>. Wie es nicht aussehen soll, steht unter <a href="#sec-Richtlinien-NoGos">No-Gos</a>.</p>
+</section>
+</section>
+<section id="sec-Richtlinien-Leiterplatte" class="level2" data-number="1.3">
+<h2 data-number="1.3" class="anchored" data-anchor-id="sec-Richtlinien-Leiterplatte"><span class="header-section-number">1.3</span> Leiterplatte</h2>
+<p>Die erste Entscheidung im Layout ist nicht die Schaltung, sondern der Fertigungsort. Er legt fest, was technisch möglich ist:</p>
+<table class="table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Fertigung</th>
+<th>möglich</th>
+<th>nicht möglich</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Eigene Werkstatt</td>
+<td>zwei Lagen, Fräsen oder Ätzen, breite Leiterbahnen, große Abstände, Bestücken von Hand</td>
+<td>Durchkontaktierungen, Lötstoppmaske, feine Strukturen, Lagenzahl über zwei</td>
+</tr>
+<tr class="even">
+<td>Externer Fertiger</td>
+<td>Mehrlagenplatinen, Durchkontaktierungen, Lötstopp- und Bestückungsdruck, feine Strukturen, Nutzen</td>
+<td>Sonderwünsche außerhalb des veröffentlichten Regelwerks</td>
+</tr>
+</tbody>
+</table>
+<p>Wer erst nach dem Layout entscheidet, zeichnet neu. Der Fertiger gibt Leiterbahnbreite, Abstand, Bohrdurchmesser und Via-Abmessungen vor; diese Werte gehören in die Designregeln des Projekts, bevor die erste Leiterbahn gezeichnet wird.</p>
+<table class="table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Regel</th>
+<th>Grundlage</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Versorgungsnetze breiter als Signalleitungen; Abstände über Netzklassen, nicht von Hand</td>
+<td>Netzklassen</td>
+</tr>
+<tr class="even">
+<td>Designregelprüfung (DRC) ohne Fehler; jede Warnung einzeln bewerten und begründen</td>
+<td>Designregelprüfung</td>
+</tr>
+<tr class="odd">
+<td>Bestückungsdruck: Referenzbezeichner lesbar, nicht auf Pads, nicht überlappend; Werte optional</td>
+<td>Fertigungsvorgabe</td>
+</tr>
+<tr class="even">
+<td>Sperrflächen (Courtyard) respektieren; bewusste Ausnahmen dokumentieren</td>
+<td>Designregelprüfung</td>
+</tr>
+<tr class="odd">
+<td>Umriss geschlossen, Passbohrungen und Nutzen eingeplant</td>
+<td>Fertigungsvorgabe</td>
+</tr>
+<tr class="even">
+<td>3D-Ansicht als letzte Sichtprüfung vor der Fertigung</td>
+<td>Konvention dieses Skripts</td>
+</tr>
+</tbody>
+</table>
+<div class="quarto-layout-panel" data-layout-ncol="2">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div id="fig-Richtlinien-Leiterplatte" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-Richtlinien-Leiterplatte-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Grafiken/Richtlinien/leiterplatte_beispiel.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-Richtlinien-Leiterplatte-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Abbildung&nbsp;1.4: Leiterplatte eines Schulprojekts (Projekt <code>OPV_Platine</code>), gerendert aus der Projektdatei: Kupfer, Bestückungsdruck und Umriss.
+</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div id="fig-Richtlinien-DRC" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-Richtlinien-DRC-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Grafiken/Richtlinien/drc_beispiel.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-Richtlinien-DRC-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Abbildung&nbsp;1.5: Designregelprüfung: 0 Fehler, 22 Warnungen. Fehler werden behoben, Warnungen geprüft und begründet – nicht abgeschaltet.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<p>Der Unterschied zwischen Fehler und Warnung ist keine Frage des Geschmacks: Ein Fehler verletzt eine harte Fertigungsgrenze, etwa eine zu schmale Leiterbahn oder einen zu geringen Abstand. Eine Warnung meldet eine Auffälligkeit, die im konkreten Aufbau zulässig sein kann, zum Beispiel überlappende Sperrflächen bei Bauteilen mit großem Abstand zur Leiterplatte.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Hinweis</span>Noch knapp gehalten
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Die Regeln sind bewusst knapp. Vorgaben zu Netzklassen, Via-Abmessungen und Prüfverfahren sind gezielt beim Fertiger zu erfragen.</p>
+</div>
+</div>
+</section>
+<section id="sec-Richtlinien-NoGos" class="level2" data-number="1.4">
+<h2 data-number="1.4" class="anchored" data-anchor-id="sec-Richtlinien-NoGos"><span class="header-section-number">1.4</span> No-Gos</h2>
+<p>Die Regeln oben sagen, wie es geht. Hier stehen die Gegenbeispiele gesammelt, damit im vorderen Teil nur Vorlagen stehen, die man übernehmen kann. Zu jedem Eintrag steht die Norm, gegen die er verstößt.</p>
+<table class="table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>falsch</th>
+<th>verstößt gegen</th>
+<th>warum</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Achsen <code>Zeit [ms]</code>, <code>Spannung [ V ]</code></td>
+<td>ISO 80000-1:2022</td>
+<td>Die Klammer bezeichnet die Einheit einer Größe, nicht die einer Einheit; richtig ist <code>U in V</code> oder <code>U/V</code></td>
+</tr>
+<tr class="even">
+<td><code>10V</code>, <code>12.500&nbsp;m</code>, <code>0,75&nbsp;A</code></td>
+<td>ISO 80000-1:2022</td>
+<td>Leerzeichen zwischen Zahl und Einheit, Dezimalkomma statt Punkt, Vorsatz so, dass der Zahlenwert zwischen 1 und 999 liegt</td>
+</tr>
+<tr class="odd">
+<td><code>V = 9 V</code>, <code>Vout</code> als Größenzeichen für eine Spannung</td>
+<td>ISO 80000-1:2022</td>
+<td><code>V</code> ist das Einheitenzeichen für Volt; das Größenzeichen für Spannung ist <code>U</code>. <code>Vcc</code> und <code>Vee</code> sind nur Netznamen am Balkensymbol, keine Größen</td>
+</tr>
+<tr class="even">
+<td><code>Ue</code> im Plan, <code>Uin</code> im Diagramm; <code>fg</code> im Plan, <code>fc</code> im Text</td>
+<td>EN 61082-1:2015, 5.22</td>
+<td>Ein Bezeichner für eine Größe, überall gleich; Deutsch und Englisch gemischt ist keine Sprache und keine Notation</td>
+</tr>
+<tr class="odd">
+<td><code>uin</code>, <code>ue</code>, <code>Uin</code> für dieselbe Größe</td>
+<td>EN 61082-1:2015, 5.22</td>
+<td>Die Schreibweise gehört zum Bezeichner: <code>Uin</code> heißt überall <code>Uin</code>, in Plan, Rechnung, Simulation und Text</td>
+</tr>
+<tr class="even">
+<td>Sinus im Kreis an einem Drahtende ohne Quelle, oder leerer Kreis an einer gezeichneten Quelle</td>
+<td>Konvention dieses Skripts</td>
+<td>Der leere Kreis ist das Zeichen für eine veränderliche Spannung, der Kreis mit Sinus das Symbol einer Quelle; beide gehören an ihren Platz und werden nicht vertauscht</td>
+</tr>
+<tr class="odd">
+<td>elf Stützstellen, keine Legende, keine Nulllinie</td>
+<td>ISO 80000-1:2022 (Skalen); Konvention dieses Skripts (Legende, Nulllinie)</td>
+<td>Der Verlauf ist nicht beurteilbar, die Kurven sind einander nicht zuzuordnen, der Bezug fehlt</td>
+</tr>
+<tr class="even">
+<td>Bildschirmfoto des Simulatorfensters</td>
+<td>keine Norm; Konvention dieses Skripts</td>
+<td>Schriftgröße und Skalierung sind nicht kontrollierbar</td>
+</tr>
+</tbody>
+</table>
+<p>Die Regeln hinter den Einheiten- und Zahlenangaben stehen ausführlich im <a href="https://lg-eng.github.io/MTRS-Skript/Messtechnik/01.01_Einfuehrung.html">MTRS-Skript, Kapitel 1.1</a>: dort ist hergeleitet, warum <code>U [V]</code> falsch ist, wie Vorsätze gewählt werden und welches Trennzeichen gilt.</p>
+<div id="cell-fig-Richtlinien-PlotFalsch" class="cell" data-execution_count="2">
+<div class="cell-output cell-output-display">
+<div id="fig-richtlinien-plotfalsch" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-richtlinien-plotfalsch-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="00_Gestaltungsrichtlinien_files/figure-html/fig-richtlinien-plotfalsch-output-1.png" width="700" height="381" class="figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-richtlinien-plotfalsch-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Abbildung&nbsp;1.6: So nicht: Achsen in eckigen Klammern mit Leerzeichen innerhalb der Klammer, Dezimalpunkt statt Dezimalkomma, keine Legende, keine Nulllinie, keine eingezeichneten Werte; mit elf Stützstellen ist die Kurve eckig.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Kopiert");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Kopiert");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../index.html" class="pagination-link" aria-label="Willkommen zum Skript">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Willkommen zum Skript</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../Projekte/01.01_Wechselblinker.html" class="pagination-link" aria-label="Wechselblinker">
+        <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Wechselblinker</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/lg-eng/HWE-Skript/issues/new" class="toc-action"><i class="bi bi-github"></i>Problem melden</a></li></ul></div><div class="cookie-consent-footer"><a href="#" id="open_preferences_center">Cookie Preferences</a></div></div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wechselblinker-Simulation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Weißer Grund: Plan und Kurven bleiben im Druck lesbar */
+  --bg: #ffffff;
+  --panel: #ffffff;
+  --ink: #18212b;
+  --muted: #55606b;
+  --line: #b9c3cc;
+  --accent: #1f4fa8;
+  --grid: #d7dde3;
+  --zero: #4a545e;
+  --tr1: #b3241c;
+  --tr2: #b86e00;
+  --tr3: #1f3b73;
+  --tr4: #146356;
+  --good: #1f8a4c;
+  --warn: #a35c00;
+  --bad: #c43434;
+  --led-off: #6b2b2b;
+  --font-body: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); }
+main { max-width: 1180px; margin: 0 auto; padding: 20px 16px 40px; display: grid; gap: 16px; }
+h1 { font-size: 1.5rem; margin: 0; text-wrap: balance; }
+.sub { color: var(--muted); margin: 4px 0 0; max-width: 70ch; line-height: 1.45; }
+.grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 16px; }
+@media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: grid; gap: 12px; align-content: start; }
+.card h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0; font-weight: 600; }
+svg text { font-family: var(--font-mono); fill: var(--ink); }
+.schem { width: 100%; height: auto; }
+.wire { stroke: var(--ink); stroke-width: 2; fill: none; }
+.rail { stroke: var(--ink); stroke-width: 3.5; fill: none; }
+.part { fill: var(--panel); stroke: var(--ink); stroke-width: 2; }
+.dot { fill: var(--ink); }
+.vlabel { font-size: 12px; fill: var(--accent) !important; }
+.plabel { font-size: 12px; }
+.sym { font-size: 12px; fill: var(--muted) !important; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font-size: .82rem; border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; display: inline-flex; gap: 6px; align-items: center; }
+.chip b { font-family: var(--font-mono); font-weight: 600; font-variant-numeric: tabular-nums; }
+.chip.good { border-color: var(--good); color: var(--good); }
+.chip.warn { border-color: var(--warn); color: var(--warn); }
+.chip.bad { border-color: var(--bad); color: var(--bad); }
+.presets { display: flex; flex-wrap: wrap; gap: 6px; }
+button, select { font: inherit; font-size: .88rem; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; cursor: pointer; }
+button:hover, select:hover { border-color: var(--accent); }
+button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+.form { display: grid; grid-template-columns: auto 1fr 1fr; gap: 8px 10px; align-items: center; font-size: .9rem; }
+.form .h { font-size: .75rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.form select { width: 100%; font-family: var(--font-mono); }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: .9rem; }
+.leds { display: flex; gap: 28px; justify-content: center; padding: 6px 0; }
+.bigled { display: grid; justify-items: center; gap: 6px; font-size: .8rem; color: var(--muted); }
+.bigled span.l { width: 54px; height: 54px; border-radius: 50%; background: var(--led-off); border: 2px solid rgba(0,0,0,.25); }
+.scopewrap { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 6px; }
+canvas { width: 100%; height: 320px; display: block; }
+.legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: .85rem; }
+.legend label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+.sw { width: 14px; height: 3px; display: inline-block; border-radius: 2px; }
+.note { font-size: .85rem; color: var(--muted); line-height: 1.45; margin: 0; max-width: 75ch; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Wechselblinker-Simulation</h1>
+    <p class="sub">Astabiler Multivibrator wie auf dem Steckbrett: zwei NPN-Transistoren, zwei LEDs, über Kreuz gekoppelte Kondensatoren. Wähle Bauteilwerte und sieh, ob die LEDs blinken, flackern oder scheinbar dauernd leuchten.</p>
+  </header>
+
+  <div class="chips" id="chips"></div>
+
+  <div class="grid">
+    <section class="card">
+      <h2>Schaltplan mit live berechneten Spannungen</h2>
+      <svg class="schem" viewBox="0 -12 520 400" role="img" aria-label="Schaltplan des astabilen Multivibrators">
+        <defs>
+          <radialGradient id="glow"><stop offset="0" stop-color="#ff5a4a" stop-opacity="1"/><stop offset="1" stop-color="#ff5a4a" stop-opacity="0"/></radialGradient>
+        </defs>
+        <!-- Versorgung: Festspannung als waagerechter Balken am Stutzen, Bezeichner am Netz -->
+        <line class="wire" x1="80" y1="14" x2="80" y2="30"/>
+        <line class="rail" x1="64" y1="14" x2="96" y2="14"/>
+        <text x="80" y="4" class="plabel" text-anchor="middle"><tspan font-style="italic">U</tspan><tspan baseline-shift="sub" font-size="9">CC</tspan><tspan> = </tspan><tspan id="lblUCC">9 V</tspan></text>
+        <line class="wire" x1="80" y1="30" x2="460" y2="30"/>
+        <line class="wire" x1="80" y1="345" x2="80" y2="361"/>
+        <line class="rail" x1="64" y1="361" x2="96" y2="361"/>
+        <text x="80" y="377" class="plabel" text-anchor="middle">0 V</text>
+        <line class="wire" x1="80" y1="345" x2="460" y2="345"/>
+        <!-- Linke Spalte: R1, D1 -->
+        <line class="wire" x1="90" y1="30" x2="90" y2="50"/>
+        <rect class="part" x="83" y="50" width="14" height="40"/>
+        <text x="102" y="66" class="plabel">R1</text>
+        <text x="102" y="80" class="plabel" id="lblR1">470</text>
+        <line class="wire" x1="90" y1="90" x2="90" y2="112"/>
+        <circle id="glow1" cx="90" cy="126" r="30" fill="url(#glow)" opacity="0"/>
+        <polygon class="part" points="78,114 102,114 90,136"/>
+        <line class="wire" x1="78" y1="136" x2="102" y2="136"/>
+        <text x="106" y="128" class="plabel">D1</text>
+        <line class="wire" x1="90" y1="136" x2="90" y2="254"/>
+        <!-- Rechte Spalte: R4, D2 -->
+        <line class="wire" x1="430" y1="30" x2="430" y2="50"/>
+        <rect class="part" x="423" y="50" width="14" height="40"/>
+        <text x="418" y="66" class="plabel" text-anchor="end">R4</text>
+        <text x="418" y="80" class="plabel" id="lblR4" text-anchor="end">470</text>
+        <line class="wire" x1="430" y1="90" x2="430" y2="112"/>
+        <circle id="glow2" cx="430" cy="126" r="30" fill="url(#glow)" opacity="0"/>
+        <polygon class="part" points="418,114 442,114 430,136"/>
+        <line class="wire" x1="418" y1="136" x2="442" y2="136"/>
+        <text x="414" y="128" class="plabel" text-anchor="end">D2</text>
+        <line class="wire" x1="430" y1="136" x2="430" y2="254"/>
+        <!-- R2 ist der Basiswiderstand von T1, R3 der von T2 -->
+        <line class="wire" x1="200" y1="30" x2="200" y2="70"/>
+        <rect class="part" x="193" y="70" width="14" height="40"/>
+        <text x="188" y="84" class="plabel" text-anchor="end">R2</text>
+        <text x="188" y="98" class="plabel" id="lblR2" text-anchor="end">47k</text>
+        <line class="wire" x1="200" y1="110" x2="200" y2="290"/>
+        <line class="wire" x1="320" y1="30" x2="320" y2="70"/>
+        <rect class="part" x="313" y="70" width="14" height="40"/>
+        <text x="332" y="84" class="plabel">R3</text>
+        <text x="332" y="98" class="plabel" id="lblR3">47k</text>
+        <line class="wire" x1="320" y1="110" x2="320" y2="290"/>
+        <!-- Basisleitungen -->
+        <line class="wire" x1="200" y1="290" x2="130" y2="290"/>
+        <line class="wire" x1="320" y1="290" x2="390" y2="290"/>
+        <!-- C1: Kollektor T1 -> Basis T2, waagerecht auf eigener Höhe -->
+        <line class="wire" x1="90" y1="190" x2="125" y2="190"/>
+        <line class="wire" x1="125" y1="178" x2="125" y2="202"/>
+        <line class="wire" x1="137" y1="178" x2="137" y2="202"/>
+        <line class="wire" x1="137" y1="190" x2="320" y2="190"/>
+        <text x="112" y="174" class="plabel" id="pol1">+</text>
+        <text x="96" y="216" class="plabel">C1</text>
+        <text x="96" y="230" class="plabel" id="lblC1">10µ</text>
+        <!-- C2: Kollektor T2 -> Basis T1, eine Zeile tiefer -->
+        <line class="wire" x1="430" y1="228" x2="395" y2="228"/>
+        <line class="wire" x1="395" y1="216" x2="395" y2="240"/>
+        <line class="wire" x1="383" y1="216" x2="383" y2="240"/>
+        <line class="wire" x1="383" y1="228" x2="200" y2="228"/>
+        <text x="402" y="212" class="plabel" id="pol2">+</text>
+        <text x="380" y="254" class="plabel" text-anchor="end">C2</text>
+        <text x="380" y="268" class="plabel" id="lblC2" text-anchor="end">10µ</text>
+        <!-- T1, Basis rechts -->
+        <circle class="part" cx="104" cy="290" r="24" style="fill:none"/>
+        <line class="wire" x1="112" y1="276" x2="112" y2="304"/>
+        <line class="wire" x1="130" y1="290" x2="112" y2="290"/>
+        <line class="wire" x1="112" y1="283" x2="90" y2="268"/>
+        <line class="wire" x1="90" y1="268" x2="90" y2="254"/>
+        <line class="wire" x1="112" y1="297" x2="90" y2="312"/>
+        <polygon class="dot" points="90,312 96,303 99,310"/>
+        <line class="wire" x1="90" y1="312" x2="90" y2="345"/>
+        <text x="40" y="294" class="plabel">T1</text>
+        <!-- T2, Basis links -->
+        <circle class="part" cx="416" cy="290" r="24" style="fill:none"/>
+        <line class="wire" x1="408" y1="276" x2="408" y2="304"/>
+        <line class="wire" x1="390" y1="290" x2="408" y2="290"/>
+        <line class="wire" x1="408" y1="283" x2="430" y2="268"/>
+        <line class="wire" x1="430" y1="268" x2="430" y2="254"/>
+        <line class="wire" x1="408" y1="297" x2="430" y2="312"/>
+        <polygon class="dot" points="430,312 424,303 421,310"/>
+        <line class="wire" x1="430" y1="312" x2="430" y2="345"/>
+        <text x="448" y="294" class="plabel">T2</text>
+        <!-- Verbindungspunkte -->
+        <circle class="dot" cx="90" cy="190" r="3.5"/>
+        <circle class="dot" cx="430" cy="228" r="3.5"/>
+        <circle class="dot" cx="320" cy="190" r="3.5"/>
+        <circle class="dot" cx="200" cy="228" r="3.5"/>
+        <circle class="dot" cx="90" cy="30" r="3.5"/>
+        <circle class="dot" cx="200" cy="30" r="3.5"/><circle class="dot" cx="320" cy="30" r="3.5"/>
+        <circle class="dot" cx="430" cy="30" r="3.5"/>
+        <circle class="dot" cx="90" cy="345" r="3.5"/>
+        <circle class="dot" cx="430" cy="345" r="3.5"/>
+        <!-- Live-Spannungen; Bezeichner der Größe, Einheit einmal je Anzeige -->
+        <text x="8" y="182" class="sym"><tspan font-style="italic">U</tspan><tspan baseline-shift="sub" font-size="9">CE1</tspan> in V</text>
+        <text x="8" y="198" class="vlabel" id="vC1">0,00</text>
+        <text x="452" y="182" class="sym"><tspan font-style="italic">U</tspan><tspan baseline-shift="sub" font-size="9">CE2</tspan> in V</text>
+        <text x="452" y="198" class="vlabel" id="vC2">0,00</text>
+        <text x="136" y="308" class="sym"><tspan font-style="italic">U</tspan><tspan baseline-shift="sub" font-size="9">BE1</tspan> in V</text>
+        <text x="136" y="324" class="vlabel" id="vB1">0,00</text>
+        <text x="330" y="308" class="sym"><tspan font-style="italic">U</tspan><tspan baseline-shift="sub" font-size="9">BE2</tspan> in V</text>
+        <text x="330" y="324" class="vlabel" id="vB2">0,00</text>
+      </svg>
+      <div class="leds" aria-live="off">
+        <div class="bigled"><span class="l" id="led1"></span>D1 · <span id="i1">0 mA</span></div>
+        <div class="bigled"><span class="l" id="led2"></span>D2 · <span id="i2">0 mA</span></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Bauteile</h2>
+      <div class="presets" id="presets"></div>
+      <div class="row"><label><input type="checkbox" id="sym" checked> Beide Seiten gleich (symmetrisch)</label></div>
+      <div class="form">
+        <span></span><span class="h">Seite T1</span><span class="h">Seite T2</span>
+        <span>Vorwiderstand R1, R3</span><select id="R1"></select><select id="R3"></select>
+        <span>Basiswiderstand R2, R4</span><select id="R2"></select><select id="R4"></select>
+        <span>Kondensator C1, C2</span><select id="C1"></select><select id="C2"></select>
+        <span>Betriebsspannung <i>U</i><sub>CC</sub></span><select id="UCC"></select><span></span>
+      </div>
+      <h2>Ablauf</h2>
+      <div class="row">
+        <label for="speed">Zeit</label>
+        <select id="speed">
+          <option value="1">Echtzeit</option>
+          <option value="0.1">Zeitlupe 1 : 10</option>
+          <option value="0.01">Zeitlupe 1 : 100</option>
+          <option value="0.001">Zeitlupe 1 : 1 000</option>
+          <option value="0.0001">Zeitlupe 1 : 10 000</option>
+          <option value="auto">Auto (≈ 1 Blink/s)</option>
+        </select>
+        <button id="pause">Pause</button>
+        <button id="restart">Neu starten</button>
+        <button id="sound" aria-pressed="false">Piezo-Ton an</button>
+      </div>
+      <p class="note">Kondensatorzuordnung: C1 liegt zwischen Kollektor T1 und Basis T2, C2 zwischen Kollektor T2 und Basis T1. Ab 1 µF als Elko mit dem Pluspol zum Kollektor einbauen.</p>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2>Oszilloskop</h2>
+    <div class="legend" id="legend"></div>
+    <div class="scopewrap"><canvas id="scope" width="1100" height="320"></canvas></div>
+    <p class="note" id="scopeinfo"></p>
+  </section>
+
+  <p class="note">Modell: Transistor als Schalter mit U<sub>BE</sub> = 0,65 V, U<sub>CE,sat</sub> = 0,1 V und Stromverstärkung B = 200 (BC547 o. ä.), rote LED mit 2,0 V Flussspannung. Die Rechnung integriert die Kondensatorspannungen in kleinen Zeitschritten. Reale Bauteile streuen um ±20 %, die echte Frequenz weicht entsprechend ab.</p>
+</main>
+
+<script>
+const E_R_LED = [100, 220, 330, 470, 680, 1000, 2200, 4700];
+const E_R_BASE = [4700, 10000, 22000, 47000, 100000, 220000, 470000, 1000000];
+const E_C = [10e-9, 47e-9, 100e-9, 470e-9, 1e-6, 4.7e-6, 10e-6, 22e-6, 47e-6, 100e-6, 220e-6];
+const U_CC_WERTE = [4.5, 6, 9, 12];
+const VF = 2.0, VBE = 0.65, VS = 0.1, BETA = 200;
+
+const NBSP = '\u00A0';
+/* Zahlen nach ISO 80000-1: Dezimalkomma, Tausendertrennung als geschütztes Leerzeichen */
+const de = (x, d) => x.toLocaleString('de-AT', { maximumFractionDigits: d, minimumFractionDigits: 0 }).replace(/\./g, NBSP);
+const einheit = (x, d, u) => de(x, d) + NBSP + u;
+function fmtR(r) { return r >= 1e6 ? einheit(r / 1e6, 2, 'MΩ') : r >= 1e3 ? einheit(r / 1e3, 2, 'kΩ') : einheit(r, 0, 'Ω'); }
+function fmtC(c) { return c >= 1e-6 ? einheit(c * 1e6, 2, 'µF') : einheit(c * 1e9, 0, 'nF'); }
+function fmtT(t) { return t >= 1 ? einheit(t, 2, 's') : t >= 1e-3 ? einheit(t * 1e3, 1, 'ms') : einheit(t * 1e6, 0, 'µs'); }
+function fmtF(f) { return f >= 1000 ? einheit(f / 1000, 2, 'kHz') : einheit(f, f < 10 ? 2 : 1, 'Hz'); }
+/* Bauteilwerte im Plan mit Vorsatz, ohne Einheitenzeichen: 470, 47k, 10µ */
+function kurzR(r) { return r >= 1e6 ? de(r / 1e6, 2) + 'M' : r >= 1e3 ? de(r / 1e3, 2) + 'k' : de(r, 0); }
+function kurzC(c) { return c >= 1e-6 ? de(c * 1e6, 2) + 'µ' : de(c * 1e9, 0) + 'n'; }
+
+const $ = id => document.getElementById(id);
+function fill(sel, arr, fmt, val) {
+  sel.innerHTML = arr.map(v => `<option value="${v}">${fmt(v)}</option>`).join('');
+  sel.value = String(val);
+}
+fill($('R1'), E_R_LED, fmtR, 470); fill($('R3'), E_R_LED, fmtR, 470);
+fill($('R2'), E_R_BASE, fmtR, 47000); fill($('R4'), E_R_BASE, fmtR, 47000);
+fill($('C1'), E_C, fmtC, 10e-6); fill($('C2'), E_C, fmtC, 10e-6);
+fill($('UCC'), U_CC_WERTE, v => einheit(v, 1, 'V'), 9);
+
+const PRESETS = [
+  { name: 'Blinken (Empfehlung)', v: [470, 47000, 10e-6], speed: '1' },
+  { name: 'Langsam', v: [470, 47000, 47e-6], speed: '1' },
+  { name: 'Ton (Keramik 100 nF)', v: [470, 47000, 100e-9], speed: '1' },
+  { name: 'Ungleich (10 / 22 µF)', v: [470, 47000, 10e-6], c2: 22e-6, speed: '1' },
+  { name: 'Fehler: Basiswiderstand zu groß', v: [470, 1000000, 1e-6], speed: '1' },
+];
+PRESETS.forEach(p => {
+  const b = document.createElement('button');
+  b.textContent = p.name;
+  b.addEventListener('click', () => {
+    $('R1').value = p.v[0]; $('R3').value = p.v[0];
+    $('R2').value = p.v[1]; $('R4').value = p.v[1];
+    $('C1').value = p.v[2]; $('C2').value = p.v[2];
+    if (p.c2) { $('C2').value = p.c2; $('sym').checked = false; } else $('sym').checked = true;
+    $('UCC').value = 9; $('speed').value = p.speed;
+    restart();
+  });
+  $('presets').appendChild(b);
+});
+
+/* R1/R3, R2/R4, C1/C2 werden bei symmetrischer Einstellung gemeinsam gesetzt */
+['R1', 'R2', 'R3', 'R4'].forEach(id => {
+  const partner = { R1: 'R3', R2: 'R4', R3: 'R1', R4: 'R2' }[id];
+  $(id).addEventListener('change', () => { if ($('sym').checked) $(partner).value = $(id).value; restart(); });
+});
+['C1', 'C2'].forEach(id => {
+  const partner = id === 'C1' ? 'C2' : 'C1';
+  $(id).addEventListener('change', () => { if ($('sym').checked) $(partner).value = $(id).value; restart(); });
+});
+$('sym').addEventListener('change', () => {
+  if ($('sym').checked) {
+    $('R3').value = $('R1').value; $('R4').value = $('R2').value; $('C2').value = $('C1').value;
+    restart();
+  }
+});
+$('UCC').addEventListener('change', restart);
+$('speed').addEventListener('change', () => { buf.length = 0; });
+
+function params() {
+  return {
+    UCC: +$('UCC').value, R1: +$('R1').value, R2: +$('R2').value,
+    R3: +$('R3').value, R4: +$('R4').value, C1: +$('C1').value, C2: +$('C2').value
+  };
+}
+
+/* ---------- Simulation ----------
+   Zustand: welcher Transistor leitet (on), Kondensatorspannungen
+   vA = U(Kollektor T1) − U(Basis T2), vB = U(Kollektor T2) − U(Basis T1)  */
+let P, S, buf = [], switches = [], running = true;
+
+function solve(p, s) {
+  const { UCC, R1, R2, R3, R4, C1, C2 } = p;
+  if (s.on === 1) {
+    const b1 = VBE, c2 = b1 + s.vB;
+    const iL2 = Math.max(0, (UCC - VF - c2) / R3);
+    const ib = (UCC - VBE) / R2 + iL2;
+    let c1 = VS, sat = true, b2 = c1 - s.vA;
+    let iR = (UCC - b2) / R4, iL1 = Math.max(0, (UCC - VF - c1) / R1);
+    if (iL1 + iR > BETA * ib) {
+      sat = false;
+      c1 = ((UCC - VF) / R1 + (UCC + s.vA) / R4 - BETA * ib) / (1 / R1 + 1 / R4);
+      if (c1 > UCC - VF) c1 = UCC + s.vA - BETA * ib * R4;
+      c1 = Math.max(VS, Math.min(c1, UCC));
+      b2 = c1 - s.vA; iR = (UCC - b2) / R4; iL1 = Math.max(0, (UCC - VF - c1) / R1);
+    }
+    return { c1, b1, c2, b2, iL1, iL2, sat, dvA: -iR / C1, dvB: iL2 / C2 };
+  } else {
+    const b2 = VBE, c1 = b2 + s.vA;
+    const iL1 = Math.max(0, (UCC - VF - c1) / R1);
+    const ib = (UCC - VBE) / R4 + iL1;
+    let c2 = VS, sat = true, b1 = c2 - s.vB;
+    let iR = (UCC - b1) / R2, iL2 = Math.max(0, (UCC - VF - c2) / R3);
+    if (iL2 + iR > BETA * ib) {
+      sat = false;
+      c2 = ((UCC - VF) / R3 + (UCC + s.vB) / R2 - BETA * ib) / (1 / R3 + 1 / R2);
+      if (c2 > UCC - VF) c2 = UCC + s.vB - BETA * ib * R2;
+      c2 = Math.max(VS, Math.min(c2, UCC));
+      b1 = c2 - s.vB; iR = (UCC - b1) / R2; iL2 = Math.max(0, (UCC - VF - c2) / R3);
+    }
+    return { c1, b1, c2, b2, iL1, iL2, sat, dvA: iL1 / C1, dvB: -iR / C2 };
+  }
+}
+
+/* Faustformel: C1 lädt über R4 die Basis von T2 um, C2 über R2 die Basis von T1 */
+function theory(p) {
+  const t1 = 0.693 * p.R4 * p.C1, t2 = 0.693 * p.R2 * p.C2;
+  return { T: t1 + t2, f: 1 / (t1 + t2), t1, t2 };
+}
+
+let last = null, satFail = false, peakI = 0, slowed = false, effScale = 1;
+function restart() {
+  P = params();
+  S = { on: 1, vA: 0, vB: 0, t: 0 };
+  buf = []; switches = []; satFail = false; peakI = 0;
+  last = solve(P, S);
+  updateLabels();
+  updateSound();
+}
+
+function scaleFor() {
+  const v = $('speed').value;
+  if (v === 'auto') return Math.min(1, 1 / theory(P).f);
+  return +v;
+}
+
+function window_() { return 3 * theory(P).T; }
+
+function advance(simDt) {
+  const taus = [P.R1 * P.C1, P.R3 * P.C2, P.R2 * P.C2, P.R4 * P.C1];
+  const dt = Math.min(...taus) / 120;
+  let n = Math.ceil(simDt / dt);
+  const MAX = 60000;
+  slowed = n > MAX;
+  if (slowed) { n = MAX; simDt = n * dt; }
+  const h = simDt / n;
+  const win = window_(), sampleEvery = win / 700;
+  let acc1 = 0, acc2 = 0;
+  for (let i = 0; i < n; i++) {
+    const r = solve(P, S);
+    acc1 += r.iL1; acc2 += r.iL2;
+    if (!r.sat) satFail = true;
+    peakI = Math.max(peakI, r.iL1, r.iL2);
+    S.vA += r.dvA * h; S.vB += r.dvB * h; S.t += h;
+    if (S.on === 1) {
+      const c1 = solve(P, S).c1; // aktuelle Kollektorspannung
+      if (c1 - S.vA >= VBE) { S.on = 2; switches.push(S.t); }
+    } else {
+      const c2 = solve(P, S).c2;
+      if (c2 - S.vB >= VBE) { S.on = 1; switches.push(S.t); }
+    }
+    if (!buf.length || S.t - buf[buf.length - 1].t >= sampleEvery) {
+      const q = solve(P, S);
+      buf.push({ t: S.t, c1: q.c1, b1: q.b1, c2: q.c2, b2: q.b2 });
+    }
+  }
+  while (buf.length && buf[0].t < S.t - win) buf.shift();
+  if (switches.length > 12) switches.splice(0, switches.length - 12);
+  last = solve(P, S);
+  return { avg1: acc1 / n, avg2: acc2 / n, simDt };
+}
+
+function measuredF() {
+  if (switches.length < 5) return null;
+  const s = switches.slice(-5);
+  return 2 / (s[4] - s[0]);
+}
+
+/* ---------- Anzeige ---------- */
+function updateLabels() {
+  $('lblR1').textContent = kurzR(P.R1); $('lblR2').textContent = kurzR(P.R2);
+  $('lblR3').textContent = kurzR(P.R3); $('lblR4').textContent = kurzR(P.R4);
+  $('lblC1').textContent = kurzC(P.C1); $('lblC2').textContent = kurzC(P.C2);
+  $('lblUCC').textContent = einheit(P.UCC, 1, 'V');
+  $('pol1').style.display = P.C1 >= 1e-6 ? '' : 'none';
+  $('pol2').style.display = P.C2 >= 1e-6 ? '' : 'none';
+}
+
+function chip(text, val, cls) { return `<span class="chip ${cls || ''}">${text}${val ? ' <b>' + val + '</b>' : ''}</span>`; }
+
+function updateChips() {
+  const th = theory(P), fm = measuredF(), f = fm || th.f;
+  let html = chip('f (Faustformel)', fmtF(th.f));
+  html += chip('f (Simulation)', fm ? fmtF(fm) : '…');
+  html += chip('Ein-Zeiten D1 / D2 (Faustformel)', fmtT(th.t1) + ' / ' + fmtT(th.t2));
+  html += chip('Spitzenstrom der LEDs', einheit(peakI * 1000, 1, 'mA'), peakI > 0.025 ? 'bad' : '');
+  if (f < 12) html += chip('Sichtbares Blinken', '', 'good');
+  else if (f < 50) html += chip('Starkes Flackern', '', 'warn');
+  else html += chip('LEDs wirken dauerhaft an', '', 'warn');
+  if (f >= 20 && f <= 20000) html += chip('Am Piezo hörbar als Ton', '');
+  else if (f < 20) html += chip('Piezo klickt nur', '');
+  if (satFail) html += chip('Transistor nicht ganz durchgeschaltet: R2 bzw. R4 kleiner wählen', '', 'bad');
+  if (peakI > 0.025) html += chip('LED-Strom zu hoch: R1 bzw. R3 größer wählen', '', 'bad');
+  if (P.UCC - VF - 0.65 > 5.5) html += chip('Basis kurz bis −' + einheit(P.UCC - VF - 0.75, 1, 'V'), '');
+  if (slowed) html += chip('Rechner kommt nicht mit: läuft langsamer als eingestellt', '', 'warn');
+  $('chips').innerHTML = html;
+}
+
+const TRACES = [
+  { key: 'c1', sym: 'CE1', name: 'Kollektor T1', color: 'var(--tr1)', on: true },
+  { key: 'b1', sym: 'BE1', name: 'Basis T1', color: 'var(--tr2)', on: true },
+  { key: 'c2', sym: 'CE2', name: 'Kollektor T2', color: 'var(--tr3)', on: false },
+  { key: 'b2', sym: 'BE2', name: 'Basis T2', color: 'var(--tr4)', on: false },
+];
+TRACES.forEach((tr, i) => {
+  const l = document.createElement('label');
+  l.innerHTML = `<input type="checkbox" id="tr${i}" ${tr.on ? 'checked' : ''}><span class="sw" style="background:${tr.color}"></span><i>U</i><sub>${tr.sym}</sub>&nbsp;${tr.name}`;
+  l.querySelector('input').addEventListener('change', e => tr.on = e.target.checked);
+  $('legend').appendChild(l);
+});
+
+/* ---------- Oszilloskop ---------- */
+const cv = $('scope'), cx = cv.getContext('2d');
+const FAMILY = '"IBM Plex Mono", ui-monospace, monospace';
+function cssVar(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+
+/* Text aus Teilen setzen: Größen kursiv, Einheiten aufrecht, Indizes tief */
+function drawRuns(list, x, y, align, size) {
+  size = size || 15;
+  const font = r => (r.italic ? 'italic ' : '') + (r.small ? size * 0.72 : size) + 'px ' + FAMILY;
+  let total = 0;
+  list.forEach(r => { cx.font = font(r); total += cx.measureText(r.t).width; });
+  let px = align === 'right' ? x - total : align === 'center' ? x - total / 2 : x;
+  list.forEach(r => {
+    cx.font = font(r);
+    cx.fillText(r.t, px, y + (r.small ? size * 0.22 : 0));
+    px += cx.measureText(r.t).width;
+  });
+}
+
+function zeitEinheit(win) {
+  if (win >= 1) return { name: 's', f: 1 };
+  if (win >= 1e-3) return { name: 'ms', f: 1e3 };
+  return { name: 'µs', f: 1e6 };
+}
+
+function drawScope() {
+  const dpr = window.devicePixelRatio || 1;
+  const W = cv.clientWidth, H = cv.clientHeight;
+  if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) {
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+  }
+  cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  cx.clearRect(0, 0, W, H);
+  const padL = 62, padR = 16, padT = 16, padB = 54;
+  const vmin = -P.UCC, vmax = P.UCC + 1;
+  const win = window_();
+  const t0 = S.t - win;
+  const X = t => padL + (t - t0) / win * (W - padL - padR);
+  const Y = v => padT + (vmax - v) / (vmax - vmin) * (H - padT - padB);
+  const grid = cssVar('--grid');
+
+  /* U-Raster: Zahlen ohne Einheit, Einheit steht in der Achsenbeschriftung */
+  const step = P.UCC > 6 ? 3 : 1.5;
+  cx.textBaseline = 'middle'; cx.textAlign = 'right';
+  for (let v = Math.ceil(vmin / step) * step; v <= vmax + 1e-9; v += step) {
+    const nullLinie = Math.abs(v) < 1e-9;
+    cx.strokeStyle = nullLinie ? cssVar('--zero') : grid;
+    cx.lineWidth = nullLinie ? 1.8 : 1;
+    cx.beginPath(); cx.moveTo(padL, Y(v)); cx.lineTo(W - padR, Y(v)); cx.stroke();
+    cx.fillStyle = '#333c45'; cx.font = '15px ' + FAMILY;
+    cx.fillText(de(v, 1), padL - 10, Y(v));
+  }
+
+  /* t-Raster: Zeit vor dem aktuellen Augenblick, Null an der rechten Kante */
+  const tu = zeitEinheit(win);
+  const nt = 6, schritt = win / nt;
+  const stellen = schritt * tu.f >= 10 ? 0 : 1;
+  cx.textAlign = 'center'; cx.textBaseline = 'top';
+  for (let k = 0; k <= nt; k++) {
+    const x = padL + k / nt * (W - padL - padR);
+    cx.strokeStyle = grid; cx.lineWidth = 1;
+    cx.beginPath(); cx.moveTo(x, padT); cx.lineTo(x, H - padB); cx.stroke();
+    cx.fillStyle = '#333c45'; cx.font = '15px ' + FAMILY;
+    const tTick = k === nt ? 0 : -((nt - k) * schritt * tu.f);
+    cx.fillText(de(tTick, stellen), x, H - padB + 6);
+  }
+
+  /* Achsenbeschriftung: Größe und Einheit, Größe kursiv */
+  cx.fillStyle = '#18212b'; cx.textBaseline = 'middle';
+  cx.save();
+  cx.translate(16, (padT + H - padB) / 2);
+  cx.rotate(-Math.PI / 2);
+  drawRuns([{ t: 'U', italic: true }, { t: ' in V' }], 0, 0, 'center');
+  cx.restore();
+  cx.textBaseline = 'alphabetic';
+  drawRuns([{ t: 't', italic: true }, { t: ' in ' + tu.name }], W - padR, H - 8, 'right');
+
+  /* Kurven */
+  TRACES.forEach(tr => {
+    if (!tr.on || buf.length < 2) return;
+    cx.strokeStyle = cssVar(tr.color.slice(4, -1)); cx.lineWidth = 2;
+    cx.beginPath();
+    buf.forEach((s, i) => { const x = X(s.t), y = Y(s[tr.key]); i ? cx.lineTo(x, y) : cx.moveTo(x, y); });
+    cx.stroke();
+    const e = buf[buf.length - 1];
+    cx.fillStyle = cx.strokeStyle; cx.beginPath(); cx.arc(X(e.t), Y(e[tr.key]), 3, 0, 7); cx.fill();
+  });
+
+  /* Frequenz als wesentlicher Wert im Diagramm */
+  const f = measuredF() || theory(P).f;
+  cx.textAlign = 'right'; cx.textBaseline = 'top'; cx.fillStyle = '#18212b';
+  drawRuns([{ t: 'f', italic: true }, { t: ' = ' + fmtF(f) }], W - padR - 6, padT + 2, 'right');
+
+  const sc = effScale;
+  $('scopeinfo').textContent = `Fenster ${fmtT(win)} Simulationszeit · Ablauf ${sc >= 0.999 ? 'in Echtzeit' : 'Zeitlupe 1 : ' + de(Math.round(1 / sc), 0)}. Achte darauf, wie die Basis nach dem Umschalten weit ins Negative springt und dann über den Basiswiderstand wieder auf 0,65 V hochlädt: genau dann kippt die Schaltung.`;
+}
+
+let b1s = 0, b2s = 0;
+function ledStyle(el, glow, b) {
+  const x = Math.max(0, Math.min(1, b));
+  el.style.background = x < 0.02 ? 'var(--led-off)' : `rgb(${120 + 135 * x}, ${30 + 60 * x}, ${30 + 40 * x})`;
+  el.style.boxShadow = x < 0.02 ? 'none' : `0 0 ${8 + 26 * x}px ${4 * x}px rgba(255,80,60,${0.75 * x})`;
+  glow.setAttribute('opacity', (0.9 * x).toFixed(3));
+}
+
+let tPrev = performance.now(), chipTimer = 0;
+function frame(now) {
+  const real = Math.min(0.05, (now - tPrev) / 1000); tPrev = now;
+  if (running && real > 0) {
+    const sc = scaleFor();
+    const r = advance(real * sc);
+    effScale = r.simDt / real;
+    const k = 1 - Math.exp(-real / 0.03); // leichte Trägheit des Auges
+    b1s += (r.avg1 / 0.015 - b1s) * k; b2s += (r.avg2 / 0.015 - b2s) * k;
+    ledStyle($('led1'), $('glow1'), b1s); ledStyle($('led2'), $('glow2'), b2s);
+    $('i1').textContent = einheit(last.iL1 * 1000, 1, 'mA'); $('i2').textContent = einheit(last.iL2 * 1000, 1, 'mA');
+    $('vC1').textContent = de(last.c1, 2); $('vC2').textContent = de(last.c2, 2);
+    $('vB1').textContent = de(last.b1, 2); $('vB2').textContent = de(last.b2, 2);
+    drawScope();
+    chipTimer += real;
+    if (chipTimer > 0.25) { chipTimer = 0; updateChips(); updateSound(); }
+  }
+  requestAnimationFrame(frame);
+}
+
+$('pause').addEventListener('click', () => { running = !running; $('pause').textContent = running ? 'Pause' : 'Weiter'; $('pause').classList.toggle('on', !running); });
+$('restart').addEventListener('click', restart);
+
+/* ---------- Piezo-Ton ---------- */
+let ac = null, osc = null, gain = null;
+function updateSound() {
+  if (!osc) return;
+  const f = (measuredF() || theory(P).f) * effScale;
+  osc.frequency.setTargetAtTime(Math.max(0.5, Math.min(20000, f)), ac.currentTime, 0.02);
+}
+$('sound').addEventListener('click', async () => {
+  try {
+    if (osc) { osc.stop(); osc = null; $('sound').textContent = 'Piezo-Ton an'; $('sound').classList.remove('on'); $('sound').setAttribute('aria-pressed', 'false'); return; }
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    await ac.resume();
+    osc = ac.createOscillator(); gain = ac.createGain();
+    osc.type = 'square'; gain.gain.value = 0.04;
+    osc.connect(gain).connect(ac.destination); osc.start();
+    $('sound').textContent = 'Piezo-Ton aus'; $('sound').classList.add('on'); $('sound').setAttribute('aria-pressed', 'true');
+    updateSound();
+  } catch (e) { $('sound').textContent = 'Ton nicht verfügbar'; }
+});
+
+restart();
+updateChips();
+requestAnimationFrame(frame);
+
+/* ---------- Höhe an die einbettende Seite melden ----------
+   Der Simulator wird im Skript als iframe eingebunden; je nach Breite stehen
+   Schaltplan und Bauteile nebeneinander oder untereinander. */
+let gemeldeteHoehe = 0;
+function meldeHoehe() {
+  if (window.parent === window) return;
+  const h = Math.ceil(document.documentElement.scrollHeight);
+  if (Math.abs(h - gemeldeteHoehe) > 8) {
+    gemeldeteHoehe = h;
+    window.parent.postMessage({ art: 'wechselblinker-hoehe', hoehe: h }, '*');
+  }
+}
+new ResizeObserver(meldeHoehe).observe(document.body);
+window.addEventListener('load', meldeHoehe);
+meldeHoehe();
+</script>
+</body>
+</html>
