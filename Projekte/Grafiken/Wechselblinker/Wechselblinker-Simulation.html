@@ -41,7 +41,7 @@ h1 { font-size: 1.5rem; margin: 0; text-wrap: balance; }
 svg text { font-family: var(--font-mono); fill: var(--ink); }
 .schem { width: 100%; height: auto; }
 .wire { stroke: var(--ink); stroke-width: 2; fill: none; }
-.rail { stroke: var(--ink); stroke-width: 6; fill: none; }
+.rail { stroke: var(--ink); stroke-width: 3.5; fill: none; }
 .part { fill: var(--panel); stroke: var(--ink); stroke-width: 2; }
 .dot { fill: var(--ink); }
 .vlabel { font-size: 12px; fill: var(--accent) !important; }
@@ -85,18 +85,19 @@ canvas { width: 100%; height: 320px; display: block; }
   <div class="grid">
     <section class="card">
       <h2>Schaltplan mit live berechneten Spannungen</h2>
-      <svg class="schem" viewBox="0 0 520 380" role="img" aria-label="Schaltplan astabiler Multivibrator">
+      <svg class="schem" viewBox="0 -12 520 400" role="img" aria-label="Schaltplan des astabilen Multivibrators">
         <defs>
           <radialGradient id="glow"><stop offset="0" stop-color="#ff5a4a" stop-opacity="1"/><stop offset="1" stop-color="#ff5a4a" stop-opacity="0"/></radialGradient>
         </defs>
-        <!-- Versorgungsschienen: Festspannung als Balken, Bezeichner der Größe am Netz -->
-        <line class="rail" x1="62" y1="20" x2="62" y2="40"/>
-        <line class="wire" x1="62" y1="30" x2="460" y2="30"/>
-        <text x="54" y="26" class="plabel" text-anchor="end"><tspan font-style="italic">U</tspan><tspan baseline-shift="sub" font-size="9">CC</tspan></text>
-        <text x="54" y="43" class="plabel" id="lblUCC" text-anchor="end">+9 V</text>
-        <line class="rail" x1="62" y1="335" x2="62" y2="355"/>
-        <line class="wire" x1="62" y1="345" x2="460" y2="345"/>
-        <text x="54" y="341" class="plabel" text-anchor="end">0 V</text>
+        <!-- Versorgung: Festspannung als waagerechter Balken am Stutzen, Bezeichner am Netz -->
+        <line class="wire" x1="80" y1="14" x2="80" y2="30"/>
+        <line class="rail" x1="64" y1="14" x2="96" y2="14"/>
+        <text x="80" y="4" class="plabel" text-anchor="middle"><tspan font-style="italic">U</tspan><tspan baseline-shift="sub" font-size="9">CC</tspan><tspan> = </tspan><tspan id="lblUCC">9 V</tspan></text>
+        <line class="wire" x1="80" y1="30" x2="460" y2="30"/>
+        <line class="wire" x1="80" y1="345" x2="80" y2="361"/>
+        <line class="rail" x1="64" y1="361" x2="96" y2="361"/>
+        <text x="80" y="377" class="plabel" text-anchor="middle">0 V</text>
+        <line class="wire" x1="80" y1="345" x2="460" y2="345"/>
         <!-- Linke Spalte: R1, D1 -->
         <line class="wire" x1="90" y1="30" x2="90" y2="50"/>
         <rect class="part" x="83" y="50" width="14" height="40"/>
@@ -108,50 +109,47 @@ canvas { width: 100%; height: 320px; display: block; }
         <line class="wire" x1="78" y1="136" x2="102" y2="136"/>
         <text x="106" y="128" class="plabel">D1</text>
         <line class="wire" x1="90" y1="136" x2="90" y2="254"/>
-        <!-- Rechte Spalte: R2, D2 -->
+        <!-- Rechte Spalte: R4, D2 -->
         <line class="wire" x1="430" y1="30" x2="430" y2="50"/>
         <rect class="part" x="423" y="50" width="14" height="40"/>
-        <text x="418" y="66" class="plabel" text-anchor="end">R2</text>
-        <text x="418" y="80" class="plabel" id="lblR2" text-anchor="end">470</text>
+        <text x="418" y="66" class="plabel" text-anchor="end">R4</text>
+        <text x="418" y="80" class="plabel" id="lblR4" text-anchor="end">470</text>
         <line class="wire" x1="430" y1="90" x2="430" y2="112"/>
         <circle id="glow2" cx="430" cy="126" r="30" fill="url(#glow)" opacity="0"/>
         <polygon class="part" points="418,114 442,114 430,136"/>
         <line class="wire" x1="418" y1="136" x2="442" y2="136"/>
         <text x="414" y="128" class="plabel" text-anchor="end">D2</text>
         <line class="wire" x1="430" y1="136" x2="430" y2="254"/>
-        <!-- R3, R4 -->
+        <!-- R2 ist der Basiswiderstand von T1, R3 der von T2 -->
         <line class="wire" x1="200" y1="30" x2="200" y2="70"/>
         <rect class="part" x="193" y="70" width="14" height="40"/>
-        <text x="188" y="84" class="plabel" text-anchor="end">R3</text>
-        <text x="188" y="98" class="plabel" id="lblR3" text-anchor="end">47k</text>
+        <text x="188" y="84" class="plabel" text-anchor="end">R2</text>
+        <text x="188" y="98" class="plabel" id="lblR2" text-anchor="end">47k</text>
         <line class="wire" x1="200" y1="110" x2="200" y2="290"/>
         <line class="wire" x1="320" y1="30" x2="320" y2="70"/>
         <rect class="part" x="313" y="70" width="14" height="40"/>
-        <text x="332" y="84" class="plabel">R4</text>
-        <text x="332" y="98" class="plabel" id="lblR4">47k</text>
+        <text x="332" y="84" class="plabel">R3</text>
+        <text x="332" y="98" class="plabel" id="lblR3">47k</text>
         <line class="wire" x1="320" y1="110" x2="320" y2="290"/>
         <!-- Basisleitungen -->
         <line class="wire" x1="200" y1="290" x2="130" y2="290"/>
         <line class="wire" x1="320" y1="290" x2="390" y2="290"/>
-        <!-- C1: Kollektor T1 -> Basis T2 -->
+        <!-- C1: Kollektor T1 -> Basis T2, waagerecht auf eigener Höhe -->
         <line class="wire" x1="90" y1="190" x2="125" y2="190"/>
         <line class="wire" x1="125" y1="178" x2="125" y2="202"/>
-        <path class="wire" d="M137 178 Q131 190 137 202"/>
-        <line class="wire" x1="137" y1="190" x2="240" y2="190"/>
-        <line class="wire" x1="240" y1="190" x2="240" y2="262"/>
-        <line class="wire" x1="240" y1="262" x2="320" y2="262"/>
+        <line class="wire" x1="137" y1="178" x2="137" y2="202"/>
+        <line class="wire" x1="137" y1="190" x2="320" y2="190"/>
         <text x="112" y="174" class="plabel" id="pol1">+</text>
-        <text x="100" y="216" class="plabel">C1</text>
-        <text x="100" y="230" class="plabel" id="lblC1">10µ</text>
-        <!-- C2: Kollektor T2 -> Basis T1 -->
-        <line class="wire" x1="430" y1="190" x2="395" y2="190"/>
-        <line class="wire" x1="395" y1="178" x2="395" y2="202"/>
-        <path class="wire" d="M383 178 Q389 190 383 202"/>
-        <line class="wire" x1="386" y1="190" x2="360" y2="190"/>
-        <line class="wire" x1="360" y1="190" x2="200" y2="245"/>
-        <text x="401" y="174" class="plabel" id="pol2">+</text>
-        <text x="380" y="216" class="plabel" text-anchor="end">C2</text>
-        <text x="380" y="230" class="plabel" id="lblC2" text-anchor="end">10µ</text>
+        <text x="96" y="216" class="plabel">C1</text>
+        <text x="96" y="230" class="plabel" id="lblC1">10µ</text>
+        <!-- C2: Kollektor T2 -> Basis T1, eine Zeile tiefer -->
+        <line class="wire" x1="430" y1="228" x2="395" y2="228"/>
+        <line class="wire" x1="395" y1="216" x2="395" y2="240"/>
+        <line class="wire" x1="383" y1="216" x2="383" y2="240"/>
+        <line class="wire" x1="383" y1="228" x2="200" y2="228"/>
+        <text x="402" y="212" class="plabel" id="pol2">+</text>
+        <text x="380" y="254" class="plabel" text-anchor="end">C2</text>
+        <text x="380" y="268" class="plabel" id="lblC2" text-anchor="end">10µ</text>
         <!-- T1, Basis rechts -->
         <circle class="part" cx="104" cy="290" r="24" style="fill:none"/>
         <line class="wire" x1="112" y1="276" x2="112" y2="304"/>
@@ -174,19 +172,22 @@ canvas { width: 100%; height: 320px; display: block; }
         <text x="448" y="294" class="plabel">T2</text>
         <!-- Verbindungspunkte -->
         <circle class="dot" cx="90" cy="190" r="3.5"/>
-        <circle class="dot" cx="430" cy="190" r="3.5"/>
-        <circle class="dot" cx="320" cy="245" r="3.5"/>
-        <circle class="dot" cx="200" cy="245" r="3.5"/>
-        <circle class="dot" cx="90" cy="30" r="3.5"/><circle class="dot" cx="200" cy="30" r="3.5"/>
-        <circle class="dot" cx="320" cy="30" r="3.5"/><circle class="dot" cx="430" cy="30" r="3.5"/>
-        <!-- Live-Spannungen -->
-        <text x="8" y="182" class="sym"><tspan font-style="italic">U</tspan><tspan baseline-shift="sub" font-size="9">C1</tspan> in V</text>
+        <circle class="dot" cx="430" cy="228" r="3.5"/>
+        <circle class="dot" cx="320" cy="190" r="3.5"/>
+        <circle class="dot" cx="200" cy="228" r="3.5"/>
+        <circle class="dot" cx="90" cy="30" r="3.5"/>
+        <circle class="dot" cx="200" cy="30" r="3.5"/><circle class="dot" cx="320" cy="30" r="3.5"/>
+        <circle class="dot" cx="430" cy="30" r="3.5"/>
+        <circle class="dot" cx="90" cy="345" r="3.5"/>
+        <circle class="dot" cx="430" cy="345" r="3.5"/>
+        <!-- Live-Spannungen; Bezeichner der Größe, Einheit einmal je Anzeige -->
+        <text x="8" y="182" class="sym"><tspan font-style="italic">U</tspan><tspan baseline-shift="sub" font-size="9">CE1</tspan> in V</text>
         <text x="8" y="198" class="vlabel" id="vC1">0,00</text>
-        <text x="452" y="182" class="sym"><tspan font-style="italic">U</tspan><tspan baseline-shift="sub" font-size="9">C2</tspan> in V</text>
+        <text x="452" y="182" class="sym"><tspan font-style="italic">U</tspan><tspan baseline-shift="sub" font-size="9">CE2</tspan> in V</text>
         <text x="452" y="198" class="vlabel" id="vC2">0,00</text>
-        <text x="136" y="308" class="sym"><tspan font-style="italic">U</tspan><tspan baseline-shift="sub" font-size="9">B1</tspan> in V</text>
+        <text x="136" y="308" class="sym"><tspan font-style="italic">U</tspan><tspan baseline-shift="sub" font-size="9">BE1</tspan> in V</text>
         <text x="136" y="324" class="vlabel" id="vB1">0,00</text>
-        <text x="330" y="308" class="sym"><tspan font-style="italic">U</tspan><tspan baseline-shift="sub" font-size="9">B2</tspan> in V</text>
+        <text x="330" y="308" class="sym"><tspan font-style="italic">U</tspan><tspan baseline-shift="sub" font-size="9">BE2</tspan> in V</text>
         <text x="330" y="324" class="vlabel" id="vB2">0,00</text>
       </svg>
       <div class="leds" aria-live="off">
@@ -201,8 +202,8 @@ canvas { width: 100%; height: 320px; display: block; }
       <div class="row"><label><input type="checkbox" id="sym" checked> Beide Seiten gleich (symmetrisch)</label></div>
       <div class="form">
         <span></span><span class="h">Seite T1</span><span class="h">Seite T2</span>
-        <span>Vorwiderstand R1, R2</span><select id="R1"></select><select id="R2"></select>
-        <span>Basiswiderstand R3, R4</span><select id="R3"></select><select id="R4"></select>
+        <span>Vorwiderstand R1, R3</span><select id="R1"></select><select id="R3"></select>
+        <span>Basiswiderstand R2, R4</span><select id="R2"></select><select id="R4"></select>
         <span>Kondensator C1, C2</span><select id="C1"></select><select id="C2"></select>
         <span>Betriebsspannung <i>U</i><sub>CC</sub></span><select id="UCC"></select><span></span>
       </div>
@@ -259,8 +260,8 @@ function fill(sel, arr, fmt, val) {
   sel.innerHTML = arr.map(v => `<option value="${v}">${fmt(v)}</option>`).join('');
   sel.value = String(val);
 }
-fill($('R1'), E_R_LED, fmtR, 470); fill($('R2'), E_R_LED, fmtR, 470);
-fill($('R3'), E_R_BASE, fmtR, 47000); fill($('R4'), E_R_BASE, fmtR, 47000);
+fill($('R1'), E_R_LED, fmtR, 470); fill($('R3'), E_R_LED, fmtR, 470);
+fill($('R2'), E_R_BASE, fmtR, 47000); fill($('R4'), E_R_BASE, fmtR, 47000);
 fill($('C1'), E_C, fmtC, 10e-6); fill($('C2'), E_C, fmtC, 10e-6);
 fill($('UCC'), U_CC_WERTE, v => einheit(v, 1, 'V'), 9);
 
@@ -275,7 +276,9 @@ PRESETS.forEach(p => {
   const b = document.createElement('button');
   b.textContent = p.name;
   b.addEventListener('click', () => {
-    ['1', '2'].forEach(s => { $('R' + s).value = p.v[0]; $('R' + (2 + +s)).value = p.v[1]; $('C' + s).value = p.v[2]; });
+    $('R1').value = p.v[0]; $('R3').value = p.v[0];
+    $('R2').value = p.v[1]; $('R4').value = p.v[1];
+    $('C1').value = p.v[2]; $('C2').value = p.v[2];
     if (p.c2) { $('C2').value = p.c2; $('sym').checked = false; } else $('sym').checked = true;
     $('UCC').value = 9; $('speed').value = p.speed;
     restart();
@@ -283,9 +286,9 @@ PRESETS.forEach(p => {
   $('presets').appendChild(b);
 });
 
-/* R1/R2, R3/R4, C1/C2 werden bei symmetrischer Einstellung gemeinsam gesetzt */
+/* R1/R3, R2/R4, C1/C2 werden bei symmetrischer Einstellung gemeinsam gesetzt */
 ['R1', 'R2', 'R3', 'R4'].forEach(id => {
-  const partner = { R1: 'R2', R2: 'R1', R3: 'R4', R4: 'R3' }[id];
+  const partner = { R1: 'R3', R2: 'R4', R3: 'R1', R4: 'R2' }[id];
   $(id).addEventListener('change', () => { if ($('sym').checked) $(partner).value = $(id).value; restart(); });
 });
 ['C1', 'C2'].forEach(id => {
@@ -294,7 +297,7 @@ PRESETS.forEach(p => {
 });
 $('sym').addEventListener('change', () => {
   if ($('sym').checked) {
-    $('R2').value = $('R1').value; $('R4').value = $('R3').value; $('C2').value = $('C1').value;
+    $('R3').value = $('R1').value; $('R4').value = $('R2').value; $('C2').value = $('C1').value;
     restart();
   }
 });
@@ -317,8 +320,8 @@ function solve(p, s) {
   const { UCC, R1, R2, R3, R4, C1, C2 } = p;
   if (s.on === 1) {
     const b1 = VBE, c2 = b1 + s.vB;
-    const iL2 = Math.max(0, (UCC - VF - c2) / R2);
-    const ib = (UCC - VBE) / R3 + iL2;
+    const iL2 = Math.max(0, (UCC - VF - c2) / R3);
+    const ib = (UCC - VBE) / R2 + iL2;
     let c1 = VS, sat = true, b2 = c1 - s.vA;
     let iR = (UCC - b2) / R4, iL1 = Math.max(0, (UCC - VF - c1) / R1);
     if (iL1 + iR > BETA * ib) {
@@ -334,21 +337,21 @@ function solve(p, s) {
     const iL1 = Math.max(0, (UCC - VF - c1) / R1);
     const ib = (UCC - VBE) / R4 + iL1;
     let c2 = VS, sat = true, b1 = c2 - s.vB;
-    let iR = (UCC - b1) / R3, iL2 = Math.max(0, (UCC - VF - c2) / R2);
+    let iR = (UCC - b1) / R2, iL2 = Math.max(0, (UCC - VF - c2) / R3);
     if (iL2 + iR > BETA * ib) {
       sat = false;
-      c2 = ((UCC - VF) / R2 + (UCC + s.vB) / R3 - BETA * ib) / (1 / R2 + 1 / R3);
-      if (c2 > UCC - VF) c2 = UCC + s.vB - BETA * ib * R3;
+      c2 = ((UCC - VF) / R3 + (UCC + s.vB) / R2 - BETA * ib) / (1 / R3 + 1 / R2);
+      if (c2 > UCC - VF) c2 = UCC + s.vB - BETA * ib * R2;
       c2 = Math.max(VS, Math.min(c2, UCC));
-      b1 = c2 - s.vB; iR = (UCC - b1) / R3; iL2 = Math.max(0, (UCC - VF - c2) / R2);
+      b1 = c2 - s.vB; iR = (UCC - b1) / R2; iL2 = Math.max(0, (UCC - VF - c2) / R3);
     }
     return { c1, b1, c2, b2, iL1, iL2, sat, dvA: iL1 / C1, dvB: -iR / C2 };
   }
 }
 
-/* Faustformel: C1 entlädt sich über R4 in die Basis von T2, C2 über R3 in die Basis von T1 */
+/* Faustformel: C1 lädt über R4 die Basis von T2 um, C2 über R2 die Basis von T1 */
 function theory(p) {
-  const t1 = 0.693 * p.R4 * p.C1, t2 = 0.693 * p.R3 * p.C2;
+  const t1 = 0.693 * p.R4 * p.C1, t2 = 0.693 * p.R2 * p.C2;
   return { T: t1 + t2, f: 1 / (t1 + t2), t1, t2 };
 }
 
@@ -371,7 +374,7 @@ function scaleFor() {
 function window_() { return 3 * theory(P).T; }
 
 function advance(simDt) {
-  const taus = [P.R1 * P.C1, P.R2 * P.C2, P.R3 * P.C2, P.R4 * P.C1];
+  const taus = [P.R1 * P.C1, P.R3 * P.C2, P.R2 * P.C2, P.R4 * P.C1];
   const dt = Math.min(...taus) / 120;
   let n = Math.ceil(simDt / dt);
   const MAX = 60000;
@@ -426,25 +429,25 @@ function updateChips() {
   const th = theory(P), fm = measuredF(), f = fm || th.f;
   let html = chip('f (Faustformel)', fmtF(th.f));
   html += chip('f (Simulation)', fm ? fmtF(fm) : '…');
-  html += chip('Ein-Zeiten D1 / D2 (Faustformel)', fmtT(th.t2) + ' / ' + fmtT(th.t1));
+  html += chip('Ein-Zeiten D1 / D2 (Faustformel)', fmtT(th.t1) + ' / ' + fmtT(th.t2));
   html += chip('Spitzenstrom der LEDs', einheit(peakI * 1000, 1, 'mA'), peakI > 0.025 ? 'bad' : '');
   if (f < 12) html += chip('Sichtbares Blinken', '', 'good');
   else if (f < 50) html += chip('Starkes Flackern', '', 'warn');
   else html += chip('LEDs wirken dauerhaft an', '', 'warn');
   if (f >= 20 && f <= 20000) html += chip('Am Piezo hörbar als Ton', '');
   else if (f < 20) html += chip('Piezo klickt nur', '');
-  if (satFail) html += chip('Transistor nicht ganz durchgeschaltet: R3 bzw. R4 kleiner wählen', '', 'bad');
-  if (peakI > 0.025) html += chip('LED-Strom zu hoch: R1 bzw. R2 größer wählen', '', 'bad');
+  if (satFail) html += chip('Transistor nicht ganz durchgeschaltet: R2 bzw. R4 kleiner wählen', '', 'bad');
+  if (peakI > 0.025) html += chip('LED-Strom zu hoch: R1 bzw. R3 größer wählen', '', 'bad');
   if (P.UCC - VF - 0.65 > 5.5) html += chip('Basis kurz bis −' + einheit(P.UCC - VF - 0.75, 1, 'V'), '');
   if (slowed) html += chip('Rechner kommt nicht mit: läuft langsamer als eingestellt', '', 'warn');
   $('chips').innerHTML = html;
 }
 
 const TRACES = [
-  { key: 'c1', sym: 'C1', name: 'Kollektor T1', color: 'var(--tr1)', on: true },
-  { key: 'b1', sym: 'B1', name: 'Basis T1', color: 'var(--tr2)', on: true },
-  { key: 'c2', sym: 'C2', name: 'Kollektor T2', color: 'var(--tr3)', on: false },
-  { key: 'b2', sym: 'B2', name: 'Basis T2', color: 'var(--tr4)', on: false },
+  { key: 'c1', sym: 'CE1', name: 'Kollektor T1', color: 'var(--tr1)', on: true },
+  { key: 'b1', sym: 'BE1', name: 'Basis T1', color: 'var(--tr2)', on: true },
+  { key: 'c2', sym: 'CE2', name: 'Kollektor T2', color: 'var(--tr3)', on: false },
+  { key: 'b2', sym: 'BE2', name: 'Basis T2', color: 'var(--tr4)', on: false },
 ];
 TRACES.forEach((tr, i) => {
   const l = document.createElement('label');
