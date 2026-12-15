@@ -1,0 +1,22 @@
+name: Suggestion
+description: Propose new content, an exercise or a better explanation
+title: "[Suggestion] "
+labels: ["enhancement"]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Related page
+      description: Optional. Leave empty if the suggestion is about something not in the book yet.
+      placeholder: https://lg-eng.github.io/HWE-Skript/...
+  - type: textarea
+    id: idea
+    attributes:
+      label: What should be added or changed?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why does it help?
+      description: Which question did you have that the book did not answer?

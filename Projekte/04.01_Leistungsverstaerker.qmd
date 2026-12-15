@@ -1,5 +1,5 @@
 # Leistungsverstärker
-{{< include ../../../../Common/QuartoBookHelpers/QuartoBookHelpers.qmd >}}
+{{< include /Common/QuartoBookHelpers.qmd >}}
 
 
 ```{python}

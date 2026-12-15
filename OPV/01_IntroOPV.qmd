@@ -1,5 +1,5 @@
 # Operationsverstärker
-{{< include ../../../../Common/QuartoBookHelpers/QuartoBookHelpers.qmd >}}
+{{< include /Common/QuartoBookHelpers.qmd >}}
 
 ```{python}
 #| code-fold: true

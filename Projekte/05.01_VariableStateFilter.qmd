@@ -9,7 +9,7 @@ from sympy.physics.control.control_plots import * #impulse_response_plot, step_r
 ```
 
 # State Variable Filter {#sec-VarStatFilter}  
-{{< include ../../../../Common/QuartoBookHelpers/QuartoBookHelpers.qmd >}}
+{{< include /Common/QuartoBookHelpers.qmd >}}
 
 Filter allgemein werden eingesetzt um Signale zu verarbeiten. Ein Filter kann dabei unterschiedliche Aufgaben übernehmen. Ein Filter kann z.B. dazu verwendet werden, um ein Signal zu glätten, um Störungen zu unterdrücken oder um Signale zu trennen. Filter können dabei unterschiedliche Strukturen aufweisen.  
 

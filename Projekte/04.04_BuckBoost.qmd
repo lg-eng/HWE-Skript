@@ -1,5 +1,5 @@
 # DC-DC Konverter {#sec-Buck Boos}  
-{{< include ../../../../Common/QuartoBookHelpers/QuartoBookHelpers.qmd >}}
+{{< include /Common/QuartoBookHelpers.qmd >}}
 
 DC-DC-Konverter sind essenzielle Bausteine in der Leistungselektronik. Sie ermöglichen die effiziente Umwandlung von Gleichspannungen auf unterschiedliche Spannungsniveaus, was in zahlreichen Anwendungen erforderlich ist. Typische Einsatzgebiete umfassen die Stromversorgung von mobilen Geräten, elektrische Fahrzeuge, erneuerbare Energien und industrielle Steuerungen. Ihre Fähigkeit, Spannungen zu erhöhen (Boost), zu senken (Buck) oder beides zu kombinieren, macht sie vielseitig und unverzichtbar in modernen elektronischen Systemen.
 

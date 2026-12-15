@@ -1,0 +1,460 @@
+```{python .content-visible when-format="html"}
+#| code-fold: true
+#| echo: false
+#| warning: false
+
+#import sys
+# adding Folder_2 to the system path
+#sys.path.insert(0, '../../../Common/QuartoBookHelpers')
+#import QuartoBookHelpers
+
+from IPython.display import Markdown, Latex
+
+from sympy import *
+import sympy.physics.units as u
+import numpy as np
+from matplotlib import pyplot as plt
+from quantiphy import Quantity
+import re as repl
+import pandas as pd
+from plotly.subplots import make_subplots
+import plotly.express as px
+import plotly.graph_objects as go
+from scipy import signal
+from sympy.physics.control.lti import TransferFunction
+from sympy.abc import s
+from sympy.physics.control.control_plots import bode_plot
+
+class MySymbol(Symbol):
+    def __new__(cls, name, description='',unit='',value='',**kwargs):
+        obj = Symbol.__new__(cls, name,**kwargs)
+        obj.description = description
+        obj.unit = unit
+        obj.value = value
+        
+        return obj
+
+class MyFunction(Function):
+    def __new__(cls, name, description='',unit='',value=''):
+        obj = Function.__new__(cls, name)
+        obj.description = description
+        obj.unit = unit
+        obj.value = value
+        
+        return obj
+        
+class QBookHelpers():
+    # init method or constructor
+    def print_description(dic):
+        for vari in dic:
+            display(Markdown(f'${latex(vari)}$' + ' ... ' + vari.description))
+            
+    def print_equation(eq,**kwargs):
+        #print(kwargs)
+        if kwargs != {}:
+            label = kwargs['label']
+            #print(label)
+            display(Markdown(f'$$\n{latex(eq)}\n$${{#' + label + f'}}'))
+        else:      
+            display(Markdown(f'$$\n{latex(eq)}\n$${{#eq-Dummy}}'))
+
+    def print_values_quantifier(self,value_to_quantify,precision):
+        QuantValue = Quantity(value_to_quantify)
+        #print(QuantValue)
+        quant_string = QuantValue.render(prec=precision)
+        #separate value from quantifier to insert blank
+        QuantValue_list = repl.split('(\d+)', quant_string)
+        #print(QuantValue_list)
+        if len(QuantValue_list) == 2:
+            val = QuantValue_list[1]
+            prefix = ''
+        elif len(QuantValue_list) == 3:
+            val = QuantValue_list[1]
+            prefix = QuantValue_list[2]
+        elif len(QuantValue_list) == 4:
+            if QuantValue_list[2] == '.':
+                val = QuantValue_list[1] + QuantValue_list[2] + QuantValue_list[3]
+                prefix = ''
+            elif QuantValue_list[2] == ' ':
+                val = QuantValue_list[1] 
+                prefix = QuantValue_list[3]
+        elif len(QuantValue_list) == 5:
+            val = QuantValue_list[1] + QuantValue_list[2] + QuantValue_list[3]
+            prefix = QuantValue_list[4]
+
+        return val, prefix
+
+    def print_values2(self, dic,**kwargs):
+        for vari in dic:
+            #print(type(vari.value))
+            if type(vari.value)==bool:
+                disp_string = f'$${latex(vari)}' + ' = ' + latex(val) + ' \ ' +  f'$$'
+
+            elif type(vari.value)==int or type(vari.value)==float or isinstance(vari.value, Float):
+                uni = vari.unit
+                val_to_quant = vari.value
+
+                val, prefix = self.print_values_quantifier(val_to_quant,2)
+                
+                disp_string = f'$${latex(vari)}' + ' = ' + latex(val) + ' \ ' + latex(prefix) + latex(uni) + f'$$' 
+            
+            elif vari.value.has(I):
+                uni = vari.unit
+                #print('Hello i am complex!')
+                realval = re(vari.value)
+                imagval = im(vari.value)
+                
+                val_real, prefix_real = self.print_values_quantifier(realval,2)
+                #print(val_real)
+                #print(prefix_real)
+
+                val_imag, prefix_imag = self.print_values_quantifier(imagval,2)
+                #print(val_imag)
+                #print(prefix_imag)
+                                 
+                disp_string = f'$${latex(vari)}' + ' = ' + latex(val_real) + ' \ ' + latex(prefix_real) + latex(uni) + f' \ + \ i' + latex(val_imag) + ' \ ' + latex(prefix_imag) + latex(uni) + f'$$'
+
+            else:
+                print('I am not a number!')
+                print(vari.value)
+                disp_string = 'ERROR'
+            
+            display(Markdown(disp_string))
+
+            
+    def print_values(dic,**kwargs):
+        for vari in dic:
+            try:
+                QuantValue = Quantity(vari.value,str(vari.unit.abbrev))
+            except:
+                QuantValue = Quantity(vari.value)
+            quant_string = QuantValue.render(prec=2)
+            val = quant_string.split(' ')[0]
+            val = val.replace('.', ',')
+            if quant_string[-1].isdigit():
+                uni = ''
+            else:
+                try:
+                    uni = quant_string.split(' ')[1]
+                except:
+                    uni = quant_string[-1]
+            #print(repl.split('(\d+)',QuantValue.render(prec=2)))
+            #uni = repl.split('(\d+)',QuantValue.render(prec=2))[-1]
+            #uni = ''
+            #val = repl.split('(\d+)',QuantValue.render(prec=2))[1]
+            #val = QuantValue.render(prec=2)
+
+            if uni.find('ohm') >=0:
+                uni = '\ \mathrm{' + uni.replace('ohm','\Omega') + '}'
+                disp_string = f'$${latex(vari)}' + ' = ' + latex(val) + ' ' + str(uni) + f'$$' 
+            else:
+                disp_string = f'$${latex(vari)}' + ' = ' + latex(val) + ' \ ' + latex(uni) + f'$$' 
+            
+            if kwargs != {}:
+                label = kwargs['label']
+                disp_string = disp_string + f'{{#' + label + f'}}'
+
+            
+            display(Markdown(disp_string))
+
+            #display(Markdown(f'${latex(vari)}$' + ' = ' + str(vari.value) + f'$\ {latex(vari.unit)}$' ))            
+            #display(Markdown(f'${latex(vari)}$' + ' = ' + str("%.2f" % round(vari.value, 2)) + f'$\ {latex(vari.unit)}$' ))
+            #display(Markdown(f'$${latex(vari)}' + ' = ' + latex(QuantValue.render()) + f'$$' ))
+            #display(Markdown(f'$${latex(vari)}' + ' = ' + latex(quant) + f'$$' ))
+            #display(Markdown(f'$${latex(vari)}' + ' = ' + str(vari.value) + f'\ {latex(vari.unit)}$$' ))
+
+            
+    def calculate_num_value(eqn):
+        replacement = {}
+        for sym in eqn.rhs.free_symbols:
+            try:
+                if sym.value not in ['', None]:
+                    case = {sym:sym.value}
+                    replacement.update(case)
+            except:
+                pass
+        #print(replacement)
+        #return Eq(eqn.lhs,eqn.rhs.evalf(subs=replacement))
+        eqn.lhs.value = eqn.rhs.evalf(subs=replacement)
+        #display(eqn.lhs.value)
+
+    def replace_num_value(eqn,**kwargs):
+        replacement = {}
+        try:
+            do_not_replace = kwargs['do_not_replace']
+        except:
+            do_not_replace = []
+
+        for sym in eqn.rhs.free_symbols:
+            if sym not in do_not_replace:
+                try:
+                    if sym.value not in ['', None]:
+                        case = {sym:sym.value}
+                        replacement.update(case)
+                except:
+                    pass
+        #print(replacement)
+        try:
+            eqn = Eq(eqn.lhs,eqn.rhs.evalf(subs=replacement))
+        except:
+            eqn = Eq(eqn.lhs,eqn.rhs.subs(subs=replacement))
+        return eqn
+
+    def logic_parser(eqn):
+        return str(eqn).replace('&','and').replace('|','or').replace('~','not')
+
+    def trans_plot_matplotlib(filepath, thing_to_plot):
+        #https://matplotlib.org/stable/gallery/ticks/tick-formatters.html
+        from matplotlib.ticker import FuncFormatter
+        time_formatter = FuncFormatter(lambda v, p: str(Quantity(v, 's')))
+        volt_formatter = FuncFormatter(lambda v, p: str(Quantity(v, 'V')))
+
+        df = pd.read_csv(filepath,sep=';',decimal=',')
+        for key in thing_to_plot:
+            suplotnumber_max = 0
+            if max(thing_to_plot[key]) > 0:
+                suplotnumber_max = max(thing_to_plot[key])
+        
+        fig, ax = plt.subplots(suplotnumber_max,1,figsize=(5, 3*suplotnumber_max))
+        for i, key in enumerate(thing_to_plot):
+            #for i in thing_to_plot[key]:
+            ax[i].plot(df.time, df[key],label=key)
+            ax[i].set_xlabel('Time in s')
+            ax[i].set_ylabel(key)
+            ax[i].grid()
+            ax[i].legend()
+            ax[i].xaxis.set_major_formatter(time_formatter)
+            ax[i].yaxis.set_major_formatter(volt_formatter)
+            ax[i].yaxis_tickformat = ".3s"
+            ax[i].xaxis_tickformat = ".3s"
+
+        plt.tight_layout()
+        plt.savefig(filepath.replace('.csv','.svg'))
+        plt.show()
+        
+
+    def trans_plot(filepath, thing_to_plot):
+        df = pd.read_csv(filepath,sep=';',decimal=',')
+
+        for key in thing_to_plot:
+            suplotnumber_max = 0
+            if max(thing_to_plot[key]) > 0:
+                suplotnumber_max = max(thing_to_plot[key])
+
+        fig = make_subplots(
+            rows=suplotnumber_max, cols=1,
+        )
+
+        for key in thing_to_plot:
+            for i in thing_to_plot[key]:
+                fig.add_trace(go.Scatter(x=df.time.values, y=df[key].values,name=key), row=thing_to_plot[key][0], col=1)
+                fig.update_xaxes(title_text=None, tickformat = ".3s", ticksuffix="s",  row=thing_to_plot[key][0], col=1)
+                if key[0] == 'v':
+                    ticksuff = 'V'
+                elif key[0] == 'i':
+                    ticksuff = 'A'
+                else:
+                    ticksuff = ''
+                fig.update_yaxes(title=key, ticksuffix=ticksuff,tickformat = ".3s", row=thing_to_plot[key][0], col=1)
+
+        fig.update_layout(
+            hovermode="x unified",
+            legend_title=None,
+
+            font=dict(
+                family="Arial",
+                size=12,
+                color="black"
+            ),
+            legend=dict(
+                orientation="h",
+                yanchor="top",
+                y=-0.15,
+                xanchor="left",
+                x=0.01
+            ),
+            height=1000/8*suplotnumber_max,
+            width=800,
+        )
+
+        fig.write_image(filepath.replace('.csv','.svg'))
+        fig.show()
+
+    def plotly_plot(x,y, **kwargs):
+        # if not np.isscalar(y):
+        #     ys = y
+        #     y = y[0]
+
+        fig = go.Figure()
+        fig.add_trace(go.Scatter(x=x, y=y, mode='lines', name='lines',hovertemplate=None))
+        fig.update_layout(hovermode="x unified")
+        fig.update_xaxes(title_text=None) #, tickformat = ".3s"
+        fig.update_yaxes(title='y') #, tickformat = ".3s"
+        for name in kwargs:
+            if name == 'show_axis':
+                if not kwargs[name]:
+                    fig.update_xaxes(visible=False)
+                    fig.update_yaxes(visible=False)
+            if name == 'yrange':
+                fig.update_yaxes(range=kwargs[name])
+            if name == 'log_x':
+                if kwargs[name]:
+                    fig.update_xaxes(type="log")
+            if name == 'log_y':
+                if kwargs[name]:
+                    fig.update_yaxes(type="log")
+            if name == 'xticksuffix':
+                fig.update_xaxes(ticksuffix=kwargs[name])
+            if name == 'yticksuffix':
+                fig.update_yaxes(ticksuffix=kwargs[name])
+            if name == 'xtickformat':
+                fig.update_xaxes(tickformat=kwargs[name])
+            if name == 'ytickformat':
+                fig.update_yaxes(tickformat=kwargs[name])
+            if name == 'xtitle_text':
+                fig.update_xaxes(title_text=kwargs[name])   
+            if name == 'ytitle_text':
+                fig.update_yaxes(title_text=kwargs[name])
+
+        # if not np.isscalar(ys):
+        #     for i in range(1,len(ys)):
+        #         fig.add_trace(go.Scatter(x=x, y=ys[i], mode='lines', name='lines'))
+        fig.show()
+
+    def plotly_plot2(x,ys, **kwargs): #Started to plot multiple charts
+        fig = make_subplots(rows=len(ys), cols=1)
+
+        for i,y in enumerate(ys):
+            fig.add_trace(go.Scatter(x=x, y=y, mode='lines',hovertemplate=None),row=i+1,col=1)
+            fig.update_xaxes(type='log', row=i+1, col=1, title='Frequency in rad/s',tickformat = ".0e")
+
+        fig.update_yaxes(title='Magnitude in dB', row=1, col=1)
+        fig.update_yaxes(title='Phase in °', row=2, col=1)
+
+
+        fig.update_layout(
+            hovermode="x unified",
+            legend_title=None,
+
+            font=dict(
+                family="Arial",
+                size=12,
+                color="black"
+            ),
+   #         height=1000/8*suplotnumber_max,
+            width=800,
+        )
+
+ #       fig.write_image(filepath.replace('.csv','.svg'))
+        fig.show()
+
+    def plotly_plot3(x,ys, **kwargs): #Used for Bode Plot
+        fig = make_subplots(specs=[[{"secondary_y": True}]])
+
+        fig.add_trace(go.Scatter(x=x, y=ys[0],name='Magnitude in dB', mode='lines'),secondary_y=False,)
+        fig.add_trace(go.Scatter(x=x, y=ys[1],name='Phase in °', mode='lines'),secondary_y=True,)
+        fig.update_xaxes(type='log', row=1, col=1, title='Frequency in rad/s',tickformat = ".0e")
+
+        fig.update_yaxes(title_text='Magnitude in dB', secondary_y=False)
+        fig.update_yaxes(title_text='Phase in °', secondary_y=True)
+
+
+        fig.update_layout(
+            hovermode="x unified",
+            legend_title=None,
+
+            font=dict(
+                family="Arial",
+                size=12,
+                color="black"
+            ),
+            legend=dict(
+                orientation="h",
+                yanchor="top",
+                y=-0.15,
+                xanchor="left",
+                x=0.01
+            ),
+   #         height=1000/8*suplotnumber_max,
+            width=800,
+        )
+
+ #       fig.write_image(filepath.replace('.csv','.svg'))
+        fig.show()
+
+    def symTF_to_sciTF(self,symTF):
+        #convert sympy transfer function to scipy system
+        if str(symTF.num).find('s') == -1:
+            num = [symTF.num]
+        else:
+            num = Poly(symTF.num).all_coeffs()
+
+        if str(symTF.den).find('s') == -1:
+            den = [symTF.den]
+        else:
+            den = Poly(symTF.den).all_coeffs()
+
+        #convert sympy numbers to float
+        num = [float(i) for i in num]
+        den = [float(i) for i in den]
+
+        sciTF = signal.TransferFunction(num, den)
+        return sciTF
+
+    def bode_from_symEqTransferFunction(self, symEqTF, **kwargs):
+
+        symEqTFs = symEqTF.subs(w,s).subs(I,1)
+
+        n,d = fraction(symEqTFs.rhs)
+
+        symTF = TransferFunction(-n, d, s)
+
+
+        #bode_plot(symTF, initial_exp=1, final_exp=5,phase_unit='deg')
+
+        sciTF = self.symTF_to_sciTF(symTF)
+
+        #print(kwargs)
+
+        try:
+            w_r = kwargs['wr']
+            #print(w_r)
+        except:
+            w_r = 0
+        try:
+            w_g = kwargs['wg']
+            #print(w_g)
+        except:
+            w_g = 0
+
+        w_bode, mag_bode, phase_bode = signal.bode(sciTF,w=np.logspace(1, 5, num=1000))
+
+        # Create the plot
+        fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(8, 6), sharex=True)
+
+        # Magnitude plot
+        ax1.semilogx(w_bode, mag_bode, color='blue')
+        ax1.axvline(w_r, linestyle=':', color='black', label=f'$\omega_r = {w_r:.1f}$ rad/s')
+        ax1.axvline(w_g, linestyle=':', color='gray', label=f'$\omega_g = {w_g:.1f}$ rad/s')
+        ax1.set_ylabel(r'$|H(\omega)|$ in dB', fontsize=12)
+        ax1.grid(True, which='both', linestyle='--', linewidth=0.5)
+        ax1.legend()
+
+        # Phase plot
+        ax2.semilogx(w_bode, phase_bode, color='red')
+        ax2.axvline(w_r, linestyle=':', color='black', label=f'$\omega_r = {w_r:.1f}$ rad/s')
+        ax2.axvline(w_g, linestyle=':', color='gray', label=f'$\omega_g = {w_g:.1f}$ rad/s')
+        ax2.set_ylabel(r'$\angle H(\omega)$ in °', fontsize=12)
+        ax2.set_xlabel(r'$\omega$ in rad/s', fontsize=12)
+        ax2.grid(True, which='both', linestyle='--', linewidth=0.5)
+        ax2.legend()
+
+        plt.tight_layout()
+        plt.show()
+
+
+QBH = QBookHelpers()
+
+        
+```
+

@@ -1,5 +1,5 @@
 # Boolesche Algebra  
-{{< include ../../../../../Common/QuartoBookHelpers/QuartoBookHelpers.qmd >}}
+{{< include /Common/QuartoBookHelpers.qmd >}}
 
 
 ## Grundregeln der Booleschen Algebra
@@ -140,7 +140,7 @@ display(logicparse(Yeqstring, outlabel='$Y$'))
 ```
 
 ## Beispiele zur Booleschen Algebra 
-{{< include ../../../../../Common/QuartoBookHelpers/QuartoBookHelpers.qmd >}}
+{{< include /Common/QuartoBookHelpers.qmd >}}
 
 ### Beispiel 1: Vereinfachung mit Distributivgesetz
 

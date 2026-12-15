@@ -1,0 +1,34 @@
+name: Error report
+description: Report a wrong formula, a broken figure or unclear wording
+title: "[Error] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the hint. If you came here through the *Report an issue* link in the sidebar,
+        the page below is already filled in.
+  - type: input
+    id: page
+    attributes:
+      label: Affected page
+      placeholder: https://lg-eng.github.io/HWE-Skript/...
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong?
+      description: Quote the sentence or formula, or describe what the figure gets wrong.
+    validations:
+      required: true
+  - type: textarea
+    id: correct
+    attributes:
+      label: What would be correct?
+      description: If you know the correction, put it here.
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: Optional. Textbook, datasheet or link that backs the correction.

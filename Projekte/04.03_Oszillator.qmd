@@ -9,7 +9,7 @@ from sympy.physics.control.control_plots import * #impulse_response_plot, step_r
 ```
 
 # Oszillator {#sec-Oszillator}  
-{{< include ../../../../Common/QuartoBookHelpers/QuartoBookHelpers.qmd >}}
+{{< include /Common/QuartoBookHelpers.qmd >}}
 
 
 
