@@ -156,8 +156,8 @@ display(S1eq)
 
 S3 = MySymbol('S3',description='Steuersignal Transistor 3')
 mintermsS3 = dfS1S3[dfS1S3['S3'].isin([1])].iloc[:,0:3].values.tolist()
-#S3eq = Eq(S3,POSform(EingaengeS1S3, mintermsS3))
-S3eq = Eq(S3,SOPform(EingaengeS1S3, mintermsS3))
+#S3eq = Eq(S3,SOPform(EingaengeS1S3, mintermsS3))
+S3eq = Eq(S3,POSform(EingaengeS1S3, mintermsS3))
 display(S3eq)
 
 
@@ -248,8 +248,22 @@ display(Markdown(df2.to_markdown(index=False,tablefmt="github", colalign=["cente
 
 Die Tabellen stimmen überein. Die Gleichungen sind somit richtig.
 
+Die vier Gleichungen stehen hier als Produkt von Summen: jeder Ausgang ist ein UND
+aus ODER-Gliedern. Diese Form ist für die Schaltung die günstigere, weil alle vier
+Ausgänge den Faktor `E` tragen. Ein UND-Gatter mit `E` am Ausgang genügt deshalb
+für die Freigabe, und die invertierten Signale `¬B` und `¬D` werden von allen
+Zeilen gemeinsam benutzt — zwei Inverter reichen für den ganzen Plan. Die
+Schaltung in @fig-LogikSchaltung ist genau so aufgebaut: erst die ODER-Stufe,
+dann ein UND, zuletzt das UND mit `E`.
+
 ### Schaltung
 Die Logik kann mit verschiedenen Technologien umgesetzt werden. Hier wurde eine Lösung mittels TTL Gattern gewählt. Die Schaltung ist in @fig-LogikSchaltung dargestellt. In einer modernen Anwendung würde die Logik mittels Mikrocontroller realisiert werden. 
+Vier Bausteine genügen: ein 74LS04 für die beiden Inverter, zwei 74LS08 für die
+UND-Verknüpfungen und ein 74LS32 für die ODER-Stufe. Jeder Ausgang hat seine
+eigene Zeile mit drei Stufen — ODER, UND und zuletzt das UND mit `E`. Geführt
+werden die Signale über Netznamen statt über lange Leitungen; das hält den Plan
+kreuzungsarm, am Netz selbst ändert es nichts. Die Gleichungen und die
+Zuordnungstabelle stehen als Text auf dem Blatt.
 In KiCad lässt sich die Logik direkt mit dem eingebauten Simulator prüfen, ohne ein weiteres Werkzeug.
 
 
