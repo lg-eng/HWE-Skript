@@ -264,7 +264,7 @@ class QBookHelpers():
         
 
     def trans_plot(filepath, thing_to_plot, labels, time_axis=('ms', 1e3)):
-        """Plot exported transient data of an Altium simulation.
+        """Plot exported transient data of a SPICE simulation.
 
         thing_to_plot -- {column of the csv: [subplot number, beginning at 1]}
         labels        -- {column of the csv: (symbol, unit, factor)}; the factor
