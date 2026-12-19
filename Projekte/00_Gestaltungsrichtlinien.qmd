@@ -8,6 +8,16 @@ werden nach ISO 80000-1 geschrieben, im Detail wie im
 Die Abbildungen zeigen Schaltplan und Leiterplatte aus den Projektdateien, die
 Kurven sind aus den exportierten Simulationsdaten gezeichnet.
 
+::: {.callout-note}
+## Was verbindlich ist
+Verbindlich sind die Normen der folgenden Tabelle und die Regeln dieses Kapitels.
+Wo beide schweigen, entscheidet die Konvention dieses Skripts; sie ist in den
+Tabellen als solche gekennzeichnet. Für Größen, Einheiten und Zahlenwerte gilt
+ISO 80000-1:2022 in der Ausführung von Kapitel 1.1 des MTRS-Skripts: Dessen Regeln
+sind hier Vorgabe, nicht bloß Erläuterung. Wer eine dort beschriebene Schreibweise
+abweichend verwendet, verstößt gegen dieses Kapitel.
+:::
+
 | Norm | Inhalt | gilt für |
 |---|---|---|
 | EN 60617 | Graphische Symbole für Schaltpläne | Symbolwahl |
@@ -123,11 +133,36 @@ aus den Simulationsdaten neu gezeichnet: Die Simulation schreibt ihre Werte in
 eine CSV-Datei, die Auswertung liest diese Datei und erzeugt das Diagramm. Nur so
 sind Schriftgröße, Skalierung und Beschriftung kontrollierbar.
 
-- **Achsenbeschriftung:** Größe und Einheit als `U in V` und `t in ms` oder als
-  Quotient $U$/V. Eckige Klammern sind nicht zulässig: Sie bezeichnen die Einheit
-  einer Größe, nicht die einer Einheit, deshalb ist `U [V]` falsch
-  (ISO 80000-1:2022; Begründung im
-  [MTRS-Skript](https://lg-eng.github.io/MTRS-Skript/Messtechnik/01.01_Einfuehrung.html#sec-mt-klammern)).
+Für Kurven aus Simulationsdaten stellt `Common/QuartoBookHelpers.qmd` die Funktion
+`QBookHelpers.trans_plot` bereit. Sie bekommt neben der Spaltenliste eine
+Symboltabelle und setzt daraus die Achsentitel zusammen; die Teilstriche schreibt
+sie mit Dezimalkomma. Die Symboltabelle ist Pflicht: Ohne sie bricht der Aufruf ab,
+damit die Spaltennamen der CSV nicht als Achsentitel erscheinen (siehe
+[No-Gos](#sec-Richtlinien-NoGos)):
+
+```text
+QBookHelpers.trans_plot(datei, spalten, labels)
+labels = {'v(vbrake)': ('<i>U</i><sub>B</sub>', 'V', 1), ...}
+```
+
+Zu jeder Kurve gehört außerdem die Angabe, aus welcher Datei und welcher Spalte
+sie stammt. Diese Zuordnung steht im Kapitel als Tabelle neben den Abbildungen,
+im Beispiel @tbl-Simulationsdaten in @sec-H-Bruecke. Wer eine Kurve zeigt, ohne zu
+sagen, woher sie kommt, hat die Prüfung nicht dokumentiert.
+
+- **Achsenbeschriftung:** Größe und Einheit als `U in V` und `t in ms`; diese Form
+  gilt in diesem Skript durchgängig, auch in Tabellenköpfen. Die Quotientenform
+  $U$/V erlaubt ISO 80000-1 ebenfalls, hier wird sie nicht verwendet – einmal
+  festgelegt und nicht gemischt. Eckige Klammern sind nicht zulässig: Sie
+  bezeichnen die Einheit einer Größe, nicht die einer Einheit, deshalb ist
+  `U [V]` falsch (ISO 80000-1:2022; verbindlich nach Kapitel 1.1 des
+  [MTRS-Skripts, Abschnitt Klammern](https://lg-eng.github.io/MTRS-Skript/Messtechnik/01.01_Einfuehrung.html#sec-mt-klammern)).
+- **Einheit im Titel, nicht am Teilstrich:** Die Einheit steht einmal im
+  Achsentitel; die Teilstrichzahlen tragen weder Einheit noch Leerzeichen, also
+  `5` unter dem Titel `U in V`, nicht `5V` und nicht `5 V`.
+- **Kein Netznamen als Achsentitel:** Der Titel nennt die Größe, nicht den Namen
+  der Leitung in der Simulation. Aus der CSV-Spalte `v(vbrake)` wird der Titel
+  `U~B~ in V`, aus `i(l_motor)` wird `I~Motor~ in A`.
 - **Zeichen:** Größen kursiv, Einheiten aufrecht, dazwischen ein geschütztes
   Leerzeichen, damit die Zeile nicht zwischen Zahl und Einheit umbricht:
   10 V, nicht 10V.
@@ -240,7 +275,9 @@ Eintrag steht die Norm, gegen die er verstößt.
 
 | falsch | verstößt gegen | warum |
 |---|---|---|
-| Achsen `Zeit [ms]`, `Spannung [ V ]` | ISO 80000-1:2022 | Die Klammer bezeichnet die Einheit einer Größe, nicht die einer Einheit; richtig ist `U in V` oder `U/V` |
+| Achsen `Zeit [ms]`, `Spannung [ V ]` | ISO 80000-1:2022 | Die Klammer bezeichnet die Einheit einer Größe, nicht die einer Einheit; richtig ist `U in V` |
+| Achsentitel `v(vbrake)`, `i(l_motor)`, `s1` | ISO 80000-1:2022 | Der Titel nennt die Größe, nicht den Netznamen der Simulation; richtig sind `U~B~ in V`, `I~Motor~ in A`, `U~S1~ in V` |
+| Teilstriche `5V` oder `5 V` | ISO 80000-1:2022 | Die Einheit steht einmal im Achsentitel; die Teilstrichzahl trägt sie nicht, richtig ist `5` unter dem Titel `U in V` |
 | `10V`, `12.500 m`, `0,75 A` | ISO 80000-1:2022 | Leerzeichen zwischen Zahl und Einheit, Dezimalkomma statt Punkt, Vorsatz so, dass der Zahlenwert zwischen 1 und 999 liegt |
 | `V = 9 V`, `Vout` als Größenzeichen für eine Spannung | ISO 80000-1:2022 | `V` ist das Einheitenzeichen für Volt; das Größenzeichen für Spannung ist `U`. `Vcc` und `Vee` sind nur Netznamen am Balkensymbol, keine Größen |
 | `Ue` im Plan, `Uin` im Diagramm; `fg` im Plan, `fc` im Text | EN 61082-1:2015, 5.22 | Ein Bezeichner für eine Größe, überall gleich; Deutsch und Englisch gemischt ist keine Sprache und keine Notation |
@@ -249,10 +286,10 @@ Eintrag steht die Norm, gegen die er verstößt.
 | elf Stützstellen, keine Legende, keine Nulllinie | ISO 80000-1:2022 (Skalen); Konvention dieses Skripts (Legende, Nulllinie) | Der Verlauf ist nicht beurteilbar, die Kurven sind einander nicht zuzuordnen, der Bezug fehlt |
 | Bildschirmfoto des Simulatorfensters | keine Norm; Konvention dieses Skripts | Schriftgröße und Skalierung sind nicht kontrollierbar |
 
-Die Regeln hinter den Einheiten- und Zahlenangaben stehen ausführlich im
+Die Regeln hinter den Einheiten- und Zahlenangaben stehen verbindlich im
 [MTRS-Skript, Kapitel 1.1](https://lg-eng.github.io/MTRS-Skript/Messtechnik/01.01_Einfuehrung.html):
 dort ist hergeleitet, warum `U [V]` falsch ist, wie Vorsätze gewählt werden und
-welches Trennzeichen gilt.
+welches Trennzeichen gilt. Was dort steht, gilt hier ohne Abweichung.
 
 ```{python}
 #| echo: false

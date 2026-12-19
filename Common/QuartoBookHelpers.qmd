@@ -25,6 +25,36 @@ from sympy.physics.control.lti import TransferFunction
 from sympy.abc import s
 from sympy.physics.control.control_plots import bode_plot
 
+
+def _tick_text(value):
+    #decimal comma, no trailing zeros, thousands in groups of three
+    text = f'{value:.6f}'.rstrip('0').rstrip('.')
+    if text in ('-0', ''):
+        text = '0'
+    negative = text.startswith('-')
+    integer, _, fraction = text.lstrip('-').partition('.')
+    if len(integer) > 3:
+        groups = [integer[max(i - 3, 0):i] for i in range(len(integer), 0, -3)]
+        integer = '\u00a0'.join(groups[::-1])
+    text = f'{integer},{fraction}' if fraction else integer
+    return '-' + text if negative else text
+
+
+def _nice_ticks(low, high, count=5):
+    #evenly spaced ticks over [low, high] with their labels
+    if not np.isfinite([low, high]).all() or high <= low:
+        low, high = 0.0, 1.0
+    raw = (high - low) / count
+    magnitude = 10 ** np.floor(np.log10(raw))
+    step = next(m for m in (1, 2, 5, 10) if m * magnitude >= raw) * magnitude
+    ticks = []
+    value = np.ceil(low / step) * step
+    while value <= high + step * 1e-6:
+        ticks.append(float(f'{value:.12g}'))
+        value += step
+    return ticks, [_tick_text(tick) for tick in ticks]
+
+
 class MySymbol(Symbol):
     def __new__(cls, name, description='',unit='',value='',**kwargs):
         obj = Symbol.__new__(cls, name,**kwargs)
@@ -233,29 +263,40 @@ class QBookHelpers():
         plt.show()
         
 
-    def trans_plot(filepath, thing_to_plot):
+    def trans_plot(filepath, thing_to_plot, labels, time_axis=('ms', 1e3)):
+        """Plot exported transient data of an Altium simulation.
+
+        thing_to_plot -- {column of the csv: [subplot number, beginning at 1]}
+        labels        -- {column of the csv: (symbol, unit, factor)}; the factor
+                         converts the SI value of the csv into the number of the
+                         unit on the axis, 1e3 for A in mA
+        time_axis     -- (unit, factor) for the time axis
+
+        Axes are titled "<symbol> in <unit>" and the tick labels carry a decimal
+        comma, as the Gestaltungsrichtlinien require (ISO 80000-1:2022).
+        """
         df = pd.read_csv(filepath,sep=';',decimal=',')
 
-        for key in thing_to_plot:
-            suplotnumber_max = 0
-            if max(thing_to_plot[key]) > 0:
-                suplotnumber_max = max(thing_to_plot[key])
+        time_unit, time_factor = time_axis
+        time = df.time.values * time_factor
+        time_ticks, time_texts = _nice_ticks(np.nanmin(time), np.nanmax(time))
+
+        suplotnumber_max = max(max(rows) for rows in thing_to_plot.values())
 
         fig = make_subplots(
             rows=suplotnumber_max, cols=1,
         )
 
-        for key in thing_to_plot:
-            for i in thing_to_plot[key]:
-                fig.add_trace(go.Scatter(x=df.time.values, y=df[key].values,name=key), row=thing_to_plot[key][0], col=1)
-                fig.update_xaxes(title_text=None, tickformat = ".3s", ticksuffix="s",  row=thing_to_plot[key][0], col=1)
-                if key[0] == 'v':
-                    ticksuff = 'V'
-                elif key[0] == 'i':
-                    ticksuff = 'A'
-                else:
-                    ticksuff = ''
-                fig.update_yaxes(title=key, ticksuffix=ticksuff,tickformat = ".3s", row=thing_to_plot[key][0], col=1)
+        for column, rows in thing_to_plot.items():
+            symbol, unit, factor = labels[column]
+            values = df[column].values * factor
+            value_ticks, value_texts = _nice_ticks(np.nanmin(values), np.nanmax(values))
+            for row in rows:
+                fig.add_trace(go.Scatter(x=time, y=values, name=symbol), row=row, col=1)
+                fig.update_xaxes(title_text=f'<i>t</i> in {time_unit}' if row == suplotnumber_max else '',
+                                 tickvals=time_ticks, ticktext=time_texts, row=row, col=1)
+                fig.update_yaxes(title_text=f'{symbol} in {unit}', tickvals=value_ticks,
+                                 ticktext=value_texts, row=row, col=1)
 
         fig.update_layout(
             hovermode="x unified",

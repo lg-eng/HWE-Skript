@@ -87,16 +87,16 @@ Zunächst muss in der Zuordnungstabelle der Zusammenhang zwischen dem logischen 
 
 : Zuordnungstabelle {#tbl-Zuordnung}  
 
-In der Wahrheitstabelle wird nun der Schaltzustand der Ausgänge in Abhängigkeit der Eingänge definiert. Das PWM Signal soll nur auf die Transistoren T2 und T4 wirken. Die Transistoren T1 und T3 sollen nur durch die Eingänge E, B und D gesteuert werden. 
-In der H-Brücke werden die Transistoren T1 und T3 in der Regel dazu verwendet, die Richtung des Stromflusses und damit die Drehrichtung des Motors zu steuern. Die Transistoren T2 und T4 werden dann mit einem PWM-Signal gesteuert, um die Geschwindigkeit des Motors zu regeln.
-Die Verwendung von PWM nur für die unteren Transistoren (T2 und T4) hat mehrere Vorteile, darunter eine verbesserte Energieeffizienz, eine reduzierte Wärmeentwicklung und einen besseren Schutz des Motors.
+In der Wahrheitstabelle wird nun der Schaltzustand der Ausgänge in Abhängigkeit der Eingänge definiert. Das PWM Signal soll nur auf die Transistoren S2 und S4 wirken. Die Transistoren S1 und S3 sollen nur durch die Eingänge E, B und D gesteuert werden. 
+In der H-Brücke werden die Transistoren S1 und S3 in der Regel dazu verwendet, die Richtung des Stromflusses und damit die Drehrichtung des Motors zu steuern. Die Transistoren S2 und S4 werden dann mit einem PWM-Signal gesteuert, um die Geschwindigkeit des Motors zu regeln.
+Die Verwendung von PWM nur für die unteren Transistoren (S2 und S4) hat mehrere Vorteile, darunter eine verbesserte Energieeffizienz, eine reduzierte Wärmeentwicklung und einen besseren Schutz des Motors.
 <!-- Die Wahrheitstabelle ist in @tbl-WahrheitstabelleS1S3 und @tbl-WahrheitstabelleS2S4 dargestellt. -->
 
 ```{python}
 #| code-fold: true
 ##| echo: false
 #| label: #tbl-WahrheitstabelleS1S3
-#| tbl-cap: Wahrheitstabelle für Transisoren T1 und T3
+#| tbl-cap: Wahrheitstabelle für Transistoren S1 und S3
 
 import pandas as pd
 
@@ -114,7 +114,7 @@ display(Markdown(dfS1S3.to_markdown(index=False,tablefmt="github")))
 #| code-fold: true
 ##| echo: false
 #| label: #tbl-WahrheitstabelleS2S4
-#| tbl-cap: Wahrheitstabelle für Transisoren T2 und T4
+#| tbl-cap: Wahrheitstabelle für Transistoren S2 und S4
 
 import pandas as pd
 
@@ -183,7 +183,7 @@ Zur Überprüfung werden aus den Gleichungen die Wahrheitstabellen erstellt und 
 #| code-fold: true
 #| echo: false
 #| label: tbl-WahrheitstabelleKontS1S3
-#| tbl-cap: Wahrheitstabelle Kontrolle T1 und T3
+#| tbl-cap: Wahrheitstabelle Kontrolle S1 und S3
 
 from sympy.logic.boolalg import truth_table
 
@@ -218,7 +218,7 @@ display(Markdown(df1.to_markdown(index=False,tablefmt="github")))
 #| code-fold: true
 #| echo: false
 #| label: tbl-WahrheitstabelleKontS2S4
-#| tbl-cap: Wahrheitstabelle Kontrolle T2 und T4
+#| tbl-cap: Wahrheitstabelle Kontrolle S2 und S4
 
 from sympy.logic.boolalg import truth_table
 
@@ -298,7 +298,112 @@ display(logicparse(S4string, outlabel='$S4$'))
 
 ![Logikschaltung mit TTL ](Grafiken/Hbruecke/LogicCirciut.png){#fig-LogikSchaltung}
 
-Mittels Simulation kann die Funktion der Schaltung überprüft werden. Dazu wird der zeitliche verlauf mit der Wahrheitstabelle verglichen. Stimmen die Signale überein, ist die Schaltung richtig.  
+Mittels Simulation kann die Funktion der Schaltung überprüft werden. Dazu wird der zeitliche Verlauf mit der Wahrheitstabelle verglichen. Stimmen die Signale überein, ist die Schaltung richtig.  
+
+#### Von der Simulation zur Abbildung {#sec-Sim2Abbildung}
+
+Die Kurven in diesem Kapitel sind keine Bildschirmfotos des Simulatorfensters.
+Altium schreibt die Transientenanalyse als CSV-Datei, der Kapitelcode liest diese
+Datei und zeichnet die Kurven bei jedem Rendern neu. Abbildung und Datenbestand
+gehören damit zusammen: Ändert sich die Simulation, ändert sich die Kurve mit,
+ohne dass jemand ein Bild austauscht. Die Regel dahinter steht in
+@sec-Richtlinien-Simulation.
+
+Die Datei hat vier Eigenschaften, die man beim Lesen der Beispiele braucht:
+Semikolon als Spaltentrenner, Dezimalkomma, die Zeit in der Spalte `time` in
+Sekunden und für jede simulierte Größe eine Spalte mit dem Netznamen, `v(...)`
+für Spannungen und `i(...)` für Ströme.
+
+Zwei Zuordnungen im Code stellen die Verbindung zur Abbildung her: `simulationen`
+ordnet jeder Exportdatei ihre Spalten und deren Teilbild zu, `labels` ordnet jeder
+Spalte das Größenzeichen, die Einheit und den Faktor auf die Achseneinheit zu.
+Beide Angaben stehen nur an dieser einen Stelle; Übersicht, Achsentitel und Kurve
+stammen aus denselben Werten und können deshalb nicht auseinanderlaufen.
+
+```{python}
+#| code-fold: true
+
+#Spalte der CSV -> (Groessensymbol, Einheit, Faktor von SI auf die Achseneinheit)
+labels = {
+    'v(vbrake)': ('<i>U</i><sub>B</sub>', 'V', 1),
+    'v(vdirection)': ('<i>U</i><sub>D</sub>', 'V', 1),
+    'v(venable)': ('<i>U</i><sub>E</sub>', 'V', 1),
+    'v(vpwm)': ('<i>U</i><sub>P</sub>', 'V', 1),
+    'v(s1)': ('<i>U</i><sub>S1</sub>', 'V', 1),
+    'v(s2)': ('<i>U</i><sub>S2</sub>', 'V', 1),
+    'v(s3)': ('<i>U</i><sub>S3</sub>', 'V', 1),
+    'v(s4)': ('<i>U</i><sub>S4</sub>', 'V', 1),
+    'i(l_motor)': ('<i>I</i><sub>Motor</sub>', 'A', 1),
+    'v(ul_motor)': ('<i>U</i><sub>Motor</sub>', 'V', 1),
+}
+
+#Export der Simulation -> Titel, Abbildung, Datei und Spalten mit ihrem Teilbild
+simulationen = {
+    'logik': {
+        'titel': 'Logikschaltung',
+        'figur': '@fig-LogikSchaltungSim',
+        'datei': 'Grafiken/Hbruecke/Transient Analysis.csv',
+        'spalten': {'v(vbrake)': [1], 'v(vdirection)': [2], 'v(venable)': [3], 'v(vpwm)': [4],
+                    'v(s1)': [5], 'v(s2)': [6], 'v(s3)': [7], 'v(s4)': [8]},
+    },
+    'bruecke': {
+        'titel': 'H-Brücke, Linkslauf, Rechtslauf, Bremsen',
+        'figur': '@fig-BridgeSim',
+        'datei': 'Grafiken/Hbruecke/Transient AnalysisLeftRightbrake.csv',
+        'spalten': {'v(vbrake)': [1], 'v(vdirection)': [2], 'v(venable)': [3],
+                    'i(l_motor)': [4]},
+    },
+    'bruecke_pwm': {
+        'titel': 'H-Brücke mit PWM',
+        'figur': '@fig-BridgeSimPWM',
+        'datei': 'Grafiken/Hbruecke/Transient AnalysisLeftRightbrakePWM.csv',
+        'spalten': {'v(vbrake)': [1], 'v(vdirection)': [2], 'v(venable)': [3],
+                    'i(l_motor)': [4], 'v(ul_motor)': [5]},
+    },
+}
+```
+
+Die Übersicht zählt für jeden Export die Stützstellen und den Zeitbereich auf und
+nennt danach für jede Kurve die Spalte, aus der sie stammt:
+
+```{python}
+#| code-fold: true
+#| echo: false
+
+
+def als_latex(symbol):
+    #<i>U</i><sub>B</sub> -> $U_\mathrm{B}$ als Größenzeichen in der Tabelle
+    name = repl.sub(r'</?i>', '', symbol)
+    name = repl.sub(r'<sub>(.*?)</sub>', r'_{\\mathrm{\1}}', name)
+    return f'${name}$'
+
+
+def als_zahl(wert, stellen=0):
+    #Dezimalkomma, Tausender mit geschütztem Leerzeichen
+    return f'{wert:,.{stellen}f}'.replace(',', '\u00a0').replace('.', ',')
+
+
+uebersicht = []
+zeilen = []
+for eintrag in simulationen.values():
+    df = pd.read_csv(eintrag['datei'], sep=';', decimal=',')
+    t_ms = df['time'].values * 1e3
+    uebersicht.append(f"- {eintrag['titel']}: {als_zahl(len(df))} Stützstellen, "
+                      f"{als_zahl(t_ms.min(), 1)} ms bis {als_zahl(t_ms.max(), 1)} ms")
+    for spalte, reihen in eintrag['spalten'].items():
+        symbol, einheit, _ = labels[spalte]
+        zeilen.append({
+            'Abbildung und Exportdatei': f"{eintrag['figur']} <br>`{eintrag['datei'].split('/')[-1]}`",
+            'Spalte der CSV': f'`{spalte}`',
+            'Größe im Diagramm': f'{als_latex(symbol)} in {einheit}',
+            'Teilbild': ', '.join(str(reihe) for reihe in reihen),
+        })
+
+display(Markdown('\n'.join(uebersicht)))
+display(Markdown(pd.DataFrame(zeilen).to_markdown(index=False, tablefmt='github') +
+                 '\n\n: Spalte der exportierten Datei, gezeichnete Größe und Teilbild der Kurve {#tbl-Simulationsdaten}\n'))
+
+```
 
 :::{#fig-LogikSchaltungSim}
 ```{python}
@@ -306,10 +411,7 @@ Mittels Simulation kann die Funktion der Schaltung überprüft werden. Dazu wird
 #| echo: false
 
 
-filepath = 'Grafiken/Hbruecke/Transient Analysis.csv'
-thing_to_plot = {'v(vbrake)':[1], 'v(vdirection)':[2], 'v(venable)':[3], 'v(vpwm)':[4], 'v(s1)':[5], 'v(s2)':[6], 'v(s3)':[7], 'v(s4)':[8]}
-
-QBookHelpers.trans_plot(filepath, thing_to_plot)
+QBookHelpers.trans_plot(simulationen['logik']['datei'], simulationen['logik']['spalten'], labels)
 
 ```
 Simulation Logikschaltung mit TTL
@@ -317,7 +419,7 @@ Simulation Logikschaltung mit TTL
 Der Signallaufplan passt mit der Wahrheitstabelle überein. Somit ist davon auszugehen, dass die TTL-Schaltung korrekt umgesetzt wurde.
 
 ## Ansteuerung der H-Brücke
-Die H-Brücke besteht aus P-Kanal MOSFETs und N-Kanal MOSFETs. MOSFETs werden über den Potentialunterschied zwischen Gate und Source gesteuert. Bei den N-Kanal MOSFETs T2 und T4 könnte direkt der Ausgang der Logikschaltung verwendet werden, sofern die notwendige Leistung zur Verfügung steht. Bei den P-Kanal MOSFETs T1 und T3 ist dies nicht möglich, da die Logikschaltung nicht das geeignete Potential liefern kann. Die P-Kanal MOSFETs sperren, wenn am Gate dieselbe Spannung anliegt wie am Source Eingang. Sie leiten, wenn am Gate Ground anliegt. Es muss also eine Schaltung entworfen werden, welche die Potentiale anpasst. Aus der obigen Überlegung ergibt sich folgende Anforderung an die Pegelanpassung.
+Die H-Brücke besteht aus P-Kanal MOSFETs und N-Kanal MOSFETs. MOSFETs werden über den Potentialunterschied zwischen Gate und Source gesteuert. Bei den N-Kanal MOSFETs S2 und S4 könnte direkt der Ausgang der Logikschaltung verwendet werden, sofern die notwendige Leistung zur Verfügung steht. Bei den P-Kanal MOSFETs S1 und S3 ist dies nicht möglich, da die Logikschaltung nicht das geeignete Potential liefern kann. Die P-Kanal MOSFETs sperren, wenn am Gate dieselbe Spannung anliegt wie am Source Eingang. Sie leiten, wenn am Gate Ground anliegt. Es muss also eine Schaltung entworfen werden, welche die Potentiale anpasst. Aus der obigen Überlegung ergibt sich folgende Anforderung an die Pegelanpassung.
 
 | Ausgang TTL S1 und S3 | Potential am Source Eingang |
 |----------|----------|
@@ -348,7 +450,7 @@ Will man nun die Funktion der H-Brücke simulieren, muss die Logikschaltung mit 
 
 ![Erweitertes Motormodell, @MotorModel ](Grafiken/Hbruecke/AdvancedMotorModel.png){#fig-ExtendedMotorModel width=80%}
 
-Nun können die Betriebszustände simuliert werden. Die Simulation ist in @fig-BridgeSim dargestellt. Die Simulation zeigt, dass die H-Brücke wie gewünscht funktioniert. Die Drehzahl lässt sich mittels PWM verändern. Die Drehrichtung lässt sich mittels Direction ändern. Die Bremsfunktion lässt sich mittels brake aktivieren. 
+Nun können die Betriebszustände simuliert werden. Die Simulation ist in @fig-BridgeSim dargestellt. Die Simulation zeigt, dass die H-Brücke wie gewünscht funktioniert. Die Drehzahl lässt sich mittels PWM verändern. Die Drehrichtung lässt sich mittels Direction ändern. Die Bremsfunktion lässt sich mittels brake aktivieren. Beide Abbildungen stammen aus je einer eigenen Exportdatei, aufgebaut wie in @sec-Sim2Abbildung; die Spalten und die daraus gezeichneten Größen stehen in @tbl-Simulationsdaten. 
 
 
 :::{#fig-BridgeSim}
@@ -357,10 +459,7 @@ Nun können die Betriebszustände simuliert werden. Die Simulation ist in @fig-B
 #| echo: false
 
 
-filepath = 'Grafiken/Hbruecke/Transient AnalysisLeftRightbrake.csv'
-thing_to_plot = {'v(vbrake)':[1], 'v(vdirection)':[2], 'v(venable)':[3], 'i(l_motor)':[4]}
-
-QBookHelpers.trans_plot(filepath, thing_to_plot)
+QBookHelpers.trans_plot(simulationen['bruecke']['datei'], simulationen['bruecke']['spalten'], labels)
 
 ```
 Simulation Brücke  Linkslauf, Rechtslauf und Bremsen
@@ -371,10 +470,7 @@ Simulation Brücke  Linkslauf, Rechtslauf und Bremsen
 #| echo: false
 
 
-filepath = 'Grafiken/Hbruecke/Transient AnalysisLeftRightbrakePWM.csv'
-thing_to_plot = {'v(vbrake)':[1], 'v(vdirection)':[2], 'v(venable)':[3], 'i(l_motor)':[4],'v(ul_motor)':[5]}
-
-QBookHelpers.trans_plot(filepath, thing_to_plot)
+QBookHelpers.trans_plot(simulationen['bruecke_pwm']['datei'], simulationen['bruecke_pwm']['spalten'], labels)
 
 ```
 Simulation Brücke  Linkslauf, Rechtslauf und Bremsen mit PWM
