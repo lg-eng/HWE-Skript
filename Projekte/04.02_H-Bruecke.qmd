@@ -257,8 +257,8 @@ vier Zeilen der Faktor `E` am Ende, deshalb genügt für die Freigabe je ein
 UND-Gatter mit `E`. Die invertierten Signale `¬B` und `¬D` erzeugt je ein Inverter
 und stellt sie als Netz `nB` bzw. `nD` allen Zeilen zur Verfügung — zwei Inverter
 reichen für den ganzen Plan. Die Schaltung in @fig-LogikSchaltung folgt dieser
-Einteilung: Die Spalte *Stufe 1: ODER* bleibt bei `S1` und `S3` leer, Stufe 2
-verknüpft die beiden Summen bzw. Faktoren, Stufe 3 ist das UND mit `E`.
+Einteilung: Bei `S1` und `S3` entfällt die ODER-Stufe, ihr erstes Gatter ist schon
+ein UND; danach folgt in allen vier Zeilen das UND mit `E`.
 
 ### Schaltung
 Die Logik kann mit verschiedenen Technologien umgesetzt werden. Hier wurde eine Lösung mittels TTL Gattern gewählt. Die Schaltung ist in @fig-LogikSchaltung dargestellt. In einer modernen Anwendung würde die Logik mittels Mikrocontroller realisiert werden. 
@@ -268,8 +268,10 @@ Zeile: `S1` und `S3` brauchen zwei Gatter, `S2` und `S4` drei, weil bei ihnen di
 ODER-Stufe dazukommt. Damit sind die vier UND-Gatter der beiden 74LS08 und die vier
 ODER-Gatter des 74LS32 voll belegt. Geführt werden die Signale über Netznamen statt
 über lange Leitungen; das hält den Plan kreuzungsarm, am Netz selbst ändert es
-nichts. Die Gleichungen, je eine Notiz dazu und die Zuordnungstabelle
-(*Signalbeschreibung*) stehen als Text auf dem Blatt.
+nichts. Die Abbildungen sind Ausschnitte des Blattes: @fig-LogikSchaltung zeigt die
+vier Ausgangszeilen, @fig-LogikAnschluesse die Eingänge, die Inverter und die
+Versorgung. Die Gleichungen stehen oben in diesem Kapitel, die Zuordnung der
+Eingänge in @tbl-Zuordnung.
 In KiCad lässt sich die Logik direkt mit dem eingebauten Simulator prüfen, ohne ein weiteres Werkzeug.
 
 
@@ -315,7 +317,27 @@ display(logicparse(S4string, outlabel='$S4$'))
 -->
 
 
-![Steuerlogik mit 74LS-Gattern ](Grafiken/Hbruecke/H-Bridge_ControlLogic.svg){#fig-LogikSchaltung}
+::: {#fig-LogikSchaltung}
+![Zeile für `S1`: zwei UND-Gatter, das letzte mit `E`](Grafiken/Hbruecke/H-Bridge_ControlLogic_S1.svg){#fig-LogikSchaltungS1}
+
+![Zeile für `S2`: zwei ODER-Gatter, ein UND, das UND mit `E`](Grafiken/Hbruecke/H-Bridge_ControlLogic_S2.svg){#fig-LogikSchaltungS2}
+
+![Zeile für `S3`: zwei UND-Gatter, das letzte mit `E`](Grafiken/Hbruecke/H-Bridge_ControlLogic_S3.svg){#fig-LogikSchaltungS3}
+
+![Zeile für `S4`: zwei ODER-Gatter, ein UND, das UND mit `E`](Grafiken/Hbruecke/H-Bridge_ControlLogic_S4.svg){#fig-LogikSchaltungS4}
+
+Steuerlogik mit 74LS-Gattern, Ausgang für Ausgang
+:::
+
+::: {#fig-LogikAnschluesse layout-ncol=2}
+![Eingänge mit den Netznamen `E`, `B`, `D` und `P`](Grafiken/Hbruecke/H-Bridge_ControlLogic_Eingaenge.svg){#fig-LogikEingaenge}
+
+![Inverter U2A und U2B für die Netze `nB` und `nD`](Grafiken/Hbruecke/H-Bridge_ControlLogic_Negation.svg){#fig-LogikNegation}
+
+![Versorgung der vier Bausteine mit 5 V](Grafiken/Hbruecke/H-Bridge_ControlLogic_Versorgung.svg){#fig-LogikVersorgung}
+
+Eingänge, Inverter und Versorgung der Steuerlogik
+:::
 
 Mittels Simulation kann die Funktion der Schaltung überprüft werden. Dazu wird der zeitliche Verlauf mit der Wahrheitstabelle verglichen. Stimmen die Signale überein, ist die Schaltung richtig.  
 
