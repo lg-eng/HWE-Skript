@@ -499,27 +499,87 @@ Diese Pegelanpassung lässt sich einfach mit OPVs realisieren. Durch die Slew-Ra
 
 ### Bessere Lösungen für die Gate-Ansteuerung {#sec-Gate-Treiber}
 
-Der Operationsverstärker ist hier ein Platzhalter, kein Entwurf. Warum, zeigen
-zwei Zahlen. Das Gate des IRF540N nimmt 71 nC auf; soll es in 100 ns schalten,
-muss der Treiber kurzzeitig
+Der Operationsverstärker ist hier ein Platzhalter, kein Entwurf. Wie weit er vom
+Nötigen entfernt ist, folgt aus der Gate-Ladung des IRF540N und dem Ausgangsstrom
+des TL084. Soll das Gate in der Flankenzeit $t_r$ umladen, braucht der Treiber den
+Strom nach @eq-IG. Der TL084 liefert nur einen Bruchteil davon, damit wird die
+Flanke nach @eq-trTL einige Mikrosekunden lang; die Slew-Rate setzt ihr nach
+@eq-trSR eine Untergrenze. Die mittlere Leistung am Gate bleibt mit @eq-PG
+unkritisch, aber während der langen Flanke liegt am Transistor gleichzeitig
+Spannung und Strom an: Das kostet nach @eq-Psw ein Vielfaches des
+Durchlassverlusts nach @eq-Pcond.
 
-$$I_G = \frac{Q_G}{t_r} = \frac{71\ \text{nC}}{100\ \text{ns}} \approx 0{,}7\ \text{A}$$
+```{python}
+#| code-fold: true
+#| echo: false
 
-liefern. Der TL084 gibt etwa 20 mA ab, damit braucht dasselbe Gate
-$71\ \text{nC} / 20\ \text{mA} \approx 3{,}5$ µs; die Slew-Rate von 13 V/µs setzt
-0,77 µs als Untergrenze. Die mittlere Leistung ist dabei kein Problem, sie liegt
-bei $Q_G \, U_{GS} \, f_\mathrm{PWM} = 7{,}1$ mW, aber der Strom fehlt. Während der
-langen Flanke liegt am Transistor gleichzeitig Spannung und Strom an, und
-$\frac{1}{2} U I t_r \cdot 2 f_\mathrm{PWM}$ ergibt bei 20 V, 2 A und 3,5 µs rund
-1,4 W Verlust je Transistor — gegen 0,09 W Durchlassverlust.
+#Datenblattwerte des IRF540N und des TL084, dazu die Einstellungen der Simulation
+QG = MySymbol('Q_G',description='Gate-Ladung des IRF540N',value=71e-9,unit=u.C)
+tr = MySymbol('t_r',description='Flankenzeit des Gates',value=100e-9,unit=u.s)
+ImaxTL = MySymbol('I_maxTL',description='Ausgangsstrom des TL084',value=20e-3,unit=u.A)
+SR = MySymbol('S_R',description='Slew-Rate des TL084',value=13e6,unit=u.V/u.s)
+UGS = MySymbol('U_GS',description='Gate-Source-Spannung beim Einschalten',value=10,unit=u.V)
+Uq = MySymbol('U_q',description='Versorgungsspannung der Brücke',value=20,unit=u.V)
+IM = MySymbol('I_M',description='Motorstrom',value=2,unit=u.A)
+fPWM = MySymbol('f_PWM',description='Schaltfrequenz',value=10e3,unit=u.Hz)
+RDSon = MySymbol('R_DSon',description='Durchlasswiderstand des IRF540N',value=44e-3,unit=u.ohm)
+D = MySymbol('D',description='Tastgrad',value=0.5)
 
-| Lösung | Spitzenstrom | Flanke für 71 nC | Schaltverlust | Aufwand |
-|---|---|---|---|---|
-| Operationsverstärker (TL084) | ≈ 20 mA | ≈ 3,5 µs | ≈ 1,4 W | vorhanden |
-| Gegentakt-Emitterfolger (BC337/BC327) | ≈ 0,5 A | ≈ 0,15 µs | ≈ 60 mW | 2 Transistoren je Kanal |
-| Gate-Treiber-IC | 1 … 9 A | < 50 ns | < 20 mW | 1 IC je Halbbrücke |
+IG = MySymbol('I_G',description='Strom für die gewünschte Flanke',unit=u.A)
+trTL = MySymbol('t_rTL',description='Flanke mit dem TL084',unit=u.s)
+trSR = MySymbol('t_rSR',description='Flanke aus der Slew-Rate',unit=u.s)
+PG = MySymbol('P_G',description='mittlere Leistung am Gate',unit=u.W)
+Psw = MySymbol('P_sw',description='Schaltverlust je Transistor',unit=u.W)
+Pcond = MySymbol('P_cond',description='Durchlassverlust je Transistor',unit=u.W)
 
-: Ansteuerung im Vergleich; Verluste bei 20 V, 2 A und 10 kHz {#tbl-Gate-Treiber}
+QBookHelpers.calculate_num_value(Eq(IG,QG/tr))
+QBookHelpers.calculate_num_value(Eq(trTL,QG/ImaxTL))
+QBookHelpers.calculate_num_value(Eq(trSR,UGS/SR))
+QBookHelpers.calculate_num_value(Eq(PG,QG*UGS*fPWM))
+QBookHelpers.calculate_num_value(Eq(Psw,Uq*IM*trTL*fPWM))
+QBookHelpers.calculate_num_value(Eq(Pcond,IM**2*RDSon*D))
+
+QBookHelpers.print_equation(Eq(IG,QG/tr),label='eq-IG')
+QBookHelpers.print_equation(Eq(trTL,QG/ImaxTL),label='eq-trTL')
+QBookHelpers.print_equation(Eq(trSR,UGS/SR),label='eq-trSR')
+QBookHelpers.print_equation(Eq(PG,QG*UGS*fPWM),label='eq-PG')
+QBookHelpers.print_equation(Eq(Psw,Uq*IM*trTL*fPWM),label='eq-Psw')
+QBookHelpers.print_equation(Eq(Pcond,IM**2*RDSon*D),label='eq-Pcond')
+
+QBookHelpers.print_values([IG,trTL,trSR,PG,Psw,Pcond])
+
+```
+
+Der Vergleich der drei Wege steht in @tbl-Gate-Treiber. Flankenzeit und
+Schaltverlust sind dort für jeden Spitzenstrom mit denselben Formeln gerechnet.
+
+```{python}
+#| code-fold: true
+#| echo: false
+
+#Loesung -> (Spitzenstrom in A, Aufwand)
+treiber = [
+    ('Operationsverstärker (TL084)',ImaxTL.value,'vorhanden'),
+    ('Gegentakt-Emitterfolger (BC337/BC327)',0.5,'2 Transistoren je Kanal'),
+    ('Gate-Treiber-IC UCC27714',4.0,'1 IC je Halbbrücke'),
+]
+
+vergleich = []
+for loesung, strom, aufwand in treiber:
+    flanke = QG.value/strom
+    verlust = Uq.value*IM.value*flanke*fPWM.value
+    strom_text = (f'{als_zahl(strom,1).replace(",0","")} A' if strom >= 0.1
+                  else f'{als_zahl(strom*1e3,0)} mA')
+    vergleich.append({'Lösung':loesung,
+                      'Spitzenstrom':strom_text,
+                      'Flanke für $Q_G$':f'{als_zahl(flanke*1e6,2)} µs' if flanke > 1e-6 else f'{als_zahl(flanke*1e9,0)} ns',
+                      'Schaltverlust':f'{als_zahl(verlust*1e3,0)} mW' if verlust < 1 else f'{als_zahl(verlust,2)} W',
+                      'Aufwand':aufwand})
+
+display(Markdown(pd.DataFrame(vergleich).to_markdown(index=False, tablefmt='github') +
+                 '\n\n: Ansteuerung im Vergleich; Verluste bei 20 V, 2 A und 10 kHz {#tbl-Gate-Treiber}\n'))
+
+```
 
 Drei Wege führen aus der Notlösung:
 
@@ -564,7 +624,28 @@ Das Motormodell bildet eine echte Gleichstrommaschine ab, kein Rechenbeispiel: A
 
 : Parameter des Motormodells aus dem Datenblatt des maxon RE 25 {#tbl-Motorparameter}
 
-Die Parameter passen zueinander: Die mechanische Zeitkonstante $\tau_\mathrm{m} = J R_A / (K_T K_E)$ ergibt 4,26 ms, das Datenblatt nennt 4,25 ms. Der Parallelzweig des Modells (`Rp`, `Lp`) ist bei einer echten Maschine nicht vorhanden und liegt deshalb mit `Rp=1G` offen.
+```{python}
+#| code-fold: true
+#| echo: false
+
+#Datenblattwerte des maxon RE 25, 12 V; dieselben Werte stehen in @tbl-Motorparameter
+Ra = MySymbol('R_A',description='Ankerwiderstand',value=2.18,unit=u.ohm)
+La = MySymbol('L_A',description='Ankerinduktivität',value=238e-6,unit=u.H)
+Kt = MySymbol('K_T',description='Drehmomentkonstante',value=23.5e-3,unit=u.N*u.m/u.A)
+Ke = MySymbol('K_E',description='EMK-Konstante',value=23.5e-3,unit=u.V*u.s)
+J = MySymbol('J',description='Trägheitsmoment des Rotors',value=1.08e-6,unit=u.kg*u.m**2)
+taum = MySymbol('tau_m',description='mechanische Zeitkonstante',unit=u.s)
+
+QBookHelpers.calculate_num_value(Eq(taum,J*Ra/(Kt*Ke)))
+QBookHelpers.print_equation(Eq(taum,J*Ra/(Kt*Ke)),label='eq-tau')
+QBookHelpers.print_values([taum])
+
+```
+
+Die Parameter passen zueinander: Die mechanische Zeitkonstante nach @eq-tau
+erreicht mit diesen Werten fast genau die 4,25 ms des Datenblatts. Der
+Parallelzweig des Modells (`Rp`, `Lp`) ist bei einer echten Maschine nicht
+vorhanden und liegt deshalb mit `Rp=1G` offen.
 
 ![Zusammengeführte Schaltung ](Grafiken/Hbruecke/H-Bridge_TopSheet.svg){#fig-TopSheet}  
 
@@ -645,10 +726,43 @@ integriert das wegen seiner Ankerinduktivität: Der Strom steigt und fällt nur 
 
 $$\Delta I = \frac{U_q \, D \, (1-D)}{L_A \, f_\mathrm{PWM}}$$
 
-um seinen Mittelwert. Mit $U_q = 20$ V, $D = 0{,}5$, $L_A = 238$ µH und
-$f_\mathrm{PWM} = 10$ kHz sind das überschlägig 2,1 A Spitze-Spitze; die
-Simulation dieses Kapitels kommt auf 2,4 A, weil zusätzlich die Flussspannungen
-der Dioden und der Arbeitspunkt der Maschine mitwirken. Kleiner wird die Welligkeit
+um seinen Mittelwert. Mit den 20 V der Simulation und den 12 V des Motors
+liefert @eq-dI zwei Werte; ob die Rechnung zum Lauf passt, prüft @tbl-Welligkeit an
+den exportierten Daten.
+
+```{python}
+#| code-fold: true
+#| echo: false
+
+dI = MySymbol('Delta_I',description='Stromwelligkeit',unit=u.A)
+dI12 = MySymbol('Delta_I_12',description='Stromwelligkeit bei 12 V',unit=u.A)
+Ub = MySymbol('U_B',description='Versorgung des Freilauftests',value=12,unit=u.V)
+
+QBookHelpers.calculate_num_value(Eq(dI,Uq*D*(1-D)/(La*fPWM)))
+QBookHelpers.calculate_num_value(Eq(dI12,Ub*D*(1-D)/(La*fPWM)))
+QBookHelpers.print_equation(Eq(dI,Uq*D*(1-D)/(La*fPWM)),label='eq-dI')
+
+#Welligkeit je PWM-Periode im eingeschwungenen Rechtslauf (6 ms bis 9 ms)
+dfBruecke = pd.read_csv(simulationen['bruecke']['datei'],sep=';',decimal=',')
+tBruecke = dfBruecke['time'].values
+iBruecke = dfBruecke['i(motor)'].values
+wahl = (tBruecke >= 6e-3) & (tBruecke < 9e-3)
+kennung = np.floor(tBruecke[wahl]/(1/fPWM.value))
+welligkeit = [iBruecke[wahl][kennung == p].max()-iBruecke[wahl][kennung == p].min()
+              for p in np.unique(kennung)]
+
+zeilen = [
+    {'Versuch': 'Rechnung 20 V', 'Welligkeit in A': als_zahl(dI.value,2), 'Bemerkung': 'nach @eq-dI'},
+    {'Versuch': 'Rechnung 12 V', 'Welligkeit in A': als_zahl(dI12.value,2), 'Bemerkung': 'nach @eq-dI'},
+    {'Versuch': 'Simulation 20 V', 'Welligkeit in A': f'{als_zahl(min(welligkeit),2)} … {als_zahl(max(welligkeit),2)}',
+     'Bemerkung': 'je PWM-Periode, 6 ms bis 9 ms'},
+]
+display(Markdown(pd.DataFrame(zeilen).to_markdown(index=False, tablefmt='github') +
+                 '\n\n: Stromwelligkeit bei $D = 0{,}5$ {#tbl-Welligkeit}\n'))
+
+```
+
+Rechnung und Simulation liegen damit im selben Bereich. Kleiner wird die Welligkeit
 nur über eine höhere Frequenz oder eine größere Induktivität, nicht über den
 Tastgrad: Bei $D = 0{,}5$ ist sie am größten.
 
@@ -684,11 +798,10 @@ folgt nach Integration über das Schaltintervall
 
 $$\int_{t_1}^{t_2} u_L \,\mathrm{d}t = L_A \left( i(t_2) - i(t_1) \right).$$
 
-Vorgegeben ist damit die Fläche unter der Spannung, nicht die Spannung selbst. Mit
-den Werten des Versuchs sind das $238\ \text{µH} \cdot 1{,}76\ \text{A} =
-0{,}42\ \text{mVs}$ — der Verkettungsfluss, der abgebaut werden muss. Ob daraus
-11 V über 40 µs oder 560 V über 3 µs werden, entscheidet allein der Weg, den der
-Strom nehmen kann.
+Vorgegeben ist damit die Fläche unter der Spannung, nicht die Spannung selbst — der
+Verkettungsfluss, der abgebaut werden muss. Ob daraus wenige Volt über einige zehn
+Mikrosekunden werden oder mehrere hundert Volt über wenige Mikrosekunden,
+entscheidet allein der Weg, den der Strom nehmen kann.
 
 Am deutlichsten zeigt das ein einzelner Schalter statt einer ganzen Brücke. Die
 beiden Testaufbauten in @fig-FreilaufAufbau und @fig-FreilaufAufbauOhne enthalten
@@ -711,55 +824,124 @@ Der Aufbau braucht fünf Bauteile: `V1` erzeugt das langsame PWM-Signal mit 0 V 
 zweite Aufbau ist bis auf `D1` gleich, damit sich die beiden Läufe nur in der Diode
 unterscheiden.
 
-Bei $D = 0{,}5$ liegen während der Einschaltzeit 11,8 V am Anker — 12 V minus dem
-Abfall am Wicklungswiderstand —, in der Pause rund 1 V, die EMK der weiterlaufenden
-Maschine, und $-0{,}7$ V, solange `D1` führt. Der Mittelwert liegt damit bei 6,0
-bis 6,4 V, also bei $D \cdot U_B$, der Effektivwert bei 8,40 V
-$= U_B \sqrt{D}$.
+```{python}
+#| code-fold: true
+#| echo: false
 
-**Mit Freilaufdiode** (@fig-FreilaufMitDiode). Der Schalter öffnet bei 1,76 A.
-Die Diode übernimmt den Strom, und der Schaltknoten steigt nur auf
-$U_B + U_F \approx 12{,}5$ V, also um die Flussspannung der 1N5818 über die
-Versorgungsspannung. Die Wicklung sieht damit $-0{,}5$ V. Abgebaut wird der Strom
-trotzdem schnell, weil ihr eigener Widerstand und die Gegenspannung der
-weiterlaufenden Maschine mitwirken: Die Kurve fällt anfangs mit
-$\mathrm{d}i/\mathrm{d}t \approx -49$ kA/s, das entspricht
-$u_L = L_A \, \mathrm{d}i/\mathrm{d}t \approx -11{,}7$ V, und erreicht nach etwa
-41 µs null. Danach fällt der Knoten auf $U_B - u_\mathrm{emf} \approx 3{,}8$ V: Die
-Maschine läuft weiter, die Diode sperrt. Die Energie
-$\frac{1}{2} L_A I^2 = 0{,}37$ mJ setzt sich dabei in Diode, Wicklung und Maschine
-um.
+
+def freilauf_messwerte(datei):
+    """Kennwerte des Schaltvorgangs aus einer Exportdatei der Simulation."""
+    df = pd.read_csv(datei,sep=';',decimal=',')
+    t, sw, ia, um = (df[spalte].values for spalte in ('time','v(sw)','i(ia)','v(motor)'))
+    spitze = int(np.argmax(sw))
+    oeffnen = int(np.max(np.where(sw[:spitze] < 1.0)))      #letzter Punkt vor dem Öffnen
+    zurueck = spitze+int(np.where(sw[spitze:] < 1.0)[0][0]) #Knoten wieder unter 1 V
+    still = (t > t[oeffnen]) & (t < t[oeffnen]+5e-6)
+    steigung = np.polyfit(t[still],ia[still],1)[0]
+    null = t[(t > t[oeffnen]) & (ia <= 0.02*ia[oeffnen])]
+    return {'strom':ia[oeffnen],
+            'spitze':sw[spitze],
+            'bis_spitze':t[spitze]-t[oeffnen],
+            'freilauf':sw[spitze:zurueck].mean(),
+            'danach':sw[-1],
+            'steigung':steigung,
+            'u_L':La.value*steigung,
+            'bis_null':null.min()-t[oeffnen] if len(null) else float('nan'),
+            'flaeche':np.trapezoid(sw[oeffnen:zurueck+1]-Ub.value,t[oeffnen:zurueck+1])}
+
+
+mitD = freilauf_messwerte(simulationen['freilauf']['datei'])
+ohneD = freilauf_messwerte(simulationen['ohne_diode']['datei'])
+
+Coss = MySymbol('C_oss',description='wirksame Kapazität des Schaltknotens',value=2.3e-9,unit=u.F)
+Udss = MySymbol('U_DSS',description='Sperrspannung des IRF540N',value=100,unit=u.V)
+UF = MySymbol('U_F',description='Flussspannung der 1N5818',value=0.5,unit=u.V)
+I0 = MySymbol('I_0',description='Ankerstrom beim Öffnen',value=float(mitD['strom']),unit=u.A)
+
+psi = La.value*I0.value
+energie = 0.5*La.value*I0.value**2
+usp = I0.value*np.sqrt(La.value/Coss.value)
+
+
+def zahl(wert,stellen=1):
+    return als_zahl(wert,stellen).replace('-','−')
+
+
+zeilen = []
+for name, schluessel, stellen, faktor, seiten in [
+        ('Ankerstrom beim Öffnen in A','strom',2,1,'beide'),
+        ('Spitze am Schaltknoten in V','spitze',1,1,'beide'),
+        ('Zeit vom Öffnen bis zur Spitze in µs','bis_spitze',1,1e6,'beide'),
+        ('Schaltknoten während des Freilaufs in V','freilauf',1,1,'mit'),
+        ('Schaltknoten am Ende des Fensters in V','danach',1,1,'beide'),
+        ('Steigung des Ankerstroms in kA/s','steigung',1,1e-3,'mit'),
+        ('Spannung an der Wicklung in V','u_L',1,1,'mit'),
+        ('Zeit bis der Strom null ist in µs','bis_null',1,1e6,'mit'),
+        ('Fläche über $U_B$ während der Spitze in mVs','flaeche',2,1e3,'ohne')]:
+    zeilen.append({'Messgröße':name,
+                   'mit D1':zahl(mitD[schluessel]*faktor,stellen) if seiten != 'ohne' else '—',
+                   'ohne D1':zahl(ohneD[schluessel]*faktor,stellen) if seiten != 'mit' else '—'})
+
+display(Markdown(pd.DataFrame(zeilen).to_markdown(index=False, tablefmt='github') +
+                 '\n\n: Messwerte des Schaltvorgangs aus den Exportdateien {#tbl-Freilaufmessung}\n'))
+
+rechnung = [
+    {'Größe':'Verkettungsfluss beim Öffnen in mVs','Formel':'$L_A I_0$','Wert':zahl(psi*1e3,2)},
+    {'Größe':'Energie der Wicklung in mJ','Formel':r'$\frac{1}{2} L_A I_0^2$','Wert':zahl(energie*1e3,2)},
+    {'Größe':'Spitze ohne Freilaufweg in V','Formel':r'$I_0 \sqrt{L_A/C_\mathrm{oss}}$','Wert':zahl(usp,0)},
+    {'Größe':'Vielfaches der Sperrspannung','Formel':r'$u_\mathrm{max}/U_\mathrm{DSS}$','Wert':zahl(usp/Udss.value,1)},
+    {'Größe':'Schaltknoten mit Freilaufdiode in V','Formel':r'$U_B + U_F$','Wert':zahl(Ub.value+UF.value,1)},
+]
+display(Markdown(pd.DataFrame(rechnung).to_markdown(index=False, tablefmt='github') +
+                 '\n\n: Aus den Messwerten gerechnete Größen {#tbl-Freilaufrechnung}\n'))
+
+```
+
+Beide Läufe öffnen bei praktisch demselben Ankerstrom, und der Verkettungsfluss
+$L_A I_0$ ist damit in beiden Fällen derselbe: Es ist die Fläche, die abgebaut
+werden muss, egal auf welchem Weg.
+
+**Mit Freilaufdiode** (@fig-FreilaufMitDiode). Die Diode übernimmt den Strom, und
+der Schaltknoten steigt nur um die Flussspannung der 1N5818 über die
+Versorgungsspannung; die Wicklung sieht damit eine kleine negative Spannung. Weil
+die Diode den Strom während der ganzen Ausschaltzeit weiterführt, gilt für den
+Mittelwert weiterhin $\bar U_\mathrm{Motor} = D \cdot U_B$. Abgebaut wird der Strom
+trotzdem zügig, weil der Wicklungswiderstand und die Gegenspannung der
+weiterlaufenden Maschine mitwirken: Aus der gemessenen Steigung folgt
+$u_L = L_A \, \mathrm{d}i/\mathrm{d}t$, und der Strom erreicht nach wenigen zehn
+Mikrosekunden null. Danach fällt der Knoten auf $U_B - u_\mathrm{emf}$: Die
+Maschine läuft weiter, die Diode sperrt. Die Energie $\frac{1}{2} L_A I_0^2$ setzt
+sich dabei in Diode, Wicklung und Maschine um.
 
 **Ohne Freilaufdiode** (@fig-FreilaufOhneDiode). Derselbe Strom, aber kein Weg:
-Die Fläche von 0,42 mVs muss jetzt in der kurzen Zeit zusammenkommen, in der die
-Kapazität des Transistors den Strom übernimmt. Verteilt auf die 2,9 µs bis zur
-Spitze wären das im Mittel 150 V; die Spannung steigt aber nicht linear, sondern
-läuft in eine Spitze von 561 V. Wie hoch sie kommt, folgt aus der Energie: Die
-Wicklung gibt $\frac{1}{2} L_A I^2$ ab, und diese Energie steckt danach im
-Schaltknoten, $\frac{1}{2} C u^2 = \frac{1}{2} L_A I^2$, also
+Der Verkettungsfluss muss jetzt in der kurzen Zeit zusammenkommen, in der die
+Kapazität des Transistors den Strom übernimmt. Die Spannung steigt nicht linear an,
+sondern läuft in eine Spitze. Wie hoch sie kommt, folgt aus der Energie: Die
+Wicklung gibt $\frac{1}{2} L_A I_0^2$ ab, und diese Energie steckt danach im
+Schaltknoten, $\frac{1}{2} C u^2 = \frac{1}{2} L_A I_0^2$, also
 
-$$u = I \sqrt{\frac{L_A}{C}} = 1{,}76\ \text{A} \cdot
-\sqrt{\frac{238\ \text{µH}}{2{,}3\ \text{nF}}} \approx 565\ \text{V}.$$
+$$u = I_0 \sqrt{\frac{L_A}{C}}$$
 
 Die wirksame Kapazität von 2,3 nF ist ein Parameter des MOSFET-Modells
 ($C_\mathrm{gd}$ und $C_\mathrm{ds}$), keine Angabe aus der Schaltung; mit ihr
-trifft die Rechnung die simulierten 561 V auf wenige Prozent. Die Fläche unter der
-Messkurve, über $U_B$ integriert 0,48 mVs, ist etwas größer als $L_A I$, weil
-während der 3 µs auch der Wicklungswiderstand und die Gegenspannung der Maschine
-wirken. 561 V sind das 5,6-Fache der Sperrspannung von 100 V, die der IRF540N
-verträgt. Die Kurve beschreibt keinen Betriebszustand, sondern das Ende des
-Bauteils: In Wirklichkeit bricht der MOSFET vorher durch, und die restliche
-Energie heizt den Kristall schlagartig auf.
+trifft die Rechnung aus @tbl-Freilaufrechnung die gemessene Spitze aus
+@tbl-Freilaufmessung auf Bruchteile eines Prozents. Die Fläche unter der Messkurve
+ist etwas größer als $L_A I_0$, weil während der Flanke auch der
+Wicklungswiderstand und die Gegenspannung der Maschine wirken. Die Spitze liegt um
+das Vielfache der Sperrspannung von 100 V über dem, was der IRF540N verträgt. Die
+Kurve beschreibt keinen Betriebszustand, sondern das Ende des Bauteils: In
+Wirklichkeit bricht der MOSFET vorher durch, und die restliche Energie heizt den
+Kristall schlagartig auf.
 
 ::: {.callout-note}
-Die Spitze ist nur 2,9 µs breit, und genau daran scheitert eine zu grobe
+Die Spitze steht nur wenige Mikrosekunden, und genau daran scheitert eine zu grobe
 Schrittweite: Mit der früheren Einstellung `.tran 2u 100m 0 2u` — 2 µs maximale
 Schrittweite, also zwei Punkte über der ganzen Flanke — blieb sie bei 506 V
 stecken. Beide Blätter rechnen deshalb mit `.tran 2u 100m 0 25n`: 25 ns ergeben
-561 V, 10 ns und 1 ns ergeben 562 V, der Wert ist damit auf ein halbes Prozent
-genau. Der Fall mit Diode braucht diese Auflösung nicht — zwischen 2 µs und 10 ns
-ändert er sich um weniger als ein Prozent —, die Einstellung ist in beiden
-Blättern aber dieselbe, damit sich die Läufe nur in der Diode unterscheiden.
+die Spitze aus @tbl-Freilaufmessung, 10 ns und 1 ns ändern daran weniger als ein
+halbes Prozent. Der Fall mit Diode braucht diese Auflösung nicht — zwischen 2 µs
+und 10 ns ändert er sich um weniger als ein Prozent —, die Einstellung ist in
+beiden Blättern aber dieselbe, damit sich die Läufe nur in der Diode unterscheiden.
 ::: 
 
 Die Diode schaltet den Strom also nicht ab, sie kommutiert ihn: sie gibt ihm einen
@@ -811,15 +993,14 @@ Aus dem Vergleich folgt, was für eine echte Brücke zusätzlich nötig ist. Die
 Punkte sind nach Aufwand geordnet und mit den Bauteilen der Schulbibliothek machbar:
 
 1. **Versorgung auf 12 V.** Der Motor ist ein 12-V-Typ (maxon RE 25), die Simulation
-   fährt ihn mit 20 V. Damit dreht er rund zwei Drittel über Nenndrehzahl, und die
-   Stromwelligkeit wächst im selben Verhältnis. Sie folgt
-   $\Delta I = U_q \, D \, (1-D) / (L_A \, f_\mathrm{PWM})$; mit 20 V, $D = 0{,}5$,
-   $L_A = 238$ µH und 10 kHz Taktsignal sind das 2,1 A, bei 12 V nur 1,3 A.
+   fährt ihn mit 20 V. Damit dreht er um das Verhältnis der beiden Spannungen über
+   Nenndrehzahl, und die Stromwelligkeit wächst im selben Verhältnis. Sie folgt
+   @eq-dI; der Wert für 20 V und der für 12 V stehen in @tbl-Welligkeit.
 2. **Treiber statt Operationsverstärker.** Dem TL084 fehlt schon der Strom für
    ein zügiges Schalten (@sec-Gate-Treiber), und er läuft hier einseitig auf
-   20 V; das Datenblatt garantiert dafür nur etwa 3 V bis 17 V am Ausgang. Dann
-   bleibt am P-Kanal ein Gate-Source-Abstand von rund 3 V, und seine
-   Schwellenspannung liegt bei 3,19 V — sicher gesperrt ist er damit nicht mehr.
+   20 V; das Datenblatt garantiert dafür nur 3 V bis 17 V am Ausgang. Damit bleibt
+   am P-Kanal der Gate-Source-Abstand nach @eq-UGSmin, und die Schwellenspannung
+   des IRF9540N liegt mit 3,19 V darüber — sicher gesperrt ist er damit nicht mehr.
    Im Schaltbild fällt das nicht auf, weil das Simulationsmodell der Bibliothek
    bis 1,5 V und 18,5 V aussteuert und die Flanken nur langsam werden. Der
    LMC6484 aus derselben Bibliothek hat Rail-to-Rail-Ausgänge bei gleichem
@@ -837,6 +1018,21 @@ Punkte sind nach Aufwand geordnet und mit den Bauteilen der Schulbibliothek mach
    Fehlerausgang fehlen vollständig. Genau diese Punkte sind der Grund, in der
    Praxis einen fertigen Treiber einzusetzen, wie in @sec-Richtlinien-Leiterplatte
    gefordert.
+
+```{python}
+#| code-fold: true
+#| echo: false
+
+#Aussteuerbereich des TL084 bei 20 V Versorgung, Schwellenspannung des IRF9540N
+UOH = MySymbol('U_OH',description='garantierter Ausgangspegel des TL084',value=17,unit=u.V)
+UGSth = MySymbol('U_GSth',description='Schwellenspannung des IRF9540N',value=3.19,unit=u.V)
+UGSmin = MySymbol('U_GSmin',description='Gate-Source-Spannung im Sperrfall',unit=u.V)
+
+QBookHelpers.calculate_num_value(Eq(UGSmin,Uq-UOH))
+QBookHelpers.print_equation(Eq(UGSmin,Uq-UOH),label='eq-UGSmin')
+QBookHelpers.print_values([UGSmin,UGSth])
+
+```
 
 Konkrete Bausteine dafür gibt es von reinem Treiber bis zur vollständigen Brücke:
 
