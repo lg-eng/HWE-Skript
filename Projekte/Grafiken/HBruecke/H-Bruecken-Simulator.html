@@ -124,7 +124,7 @@ tr.bad td{color:var(--brake)}
         <h2>Schaltung</h2>
         <div class="chips">
           <span class="chip lim" id="limChip">Strombegrenzung 8 A</span>
-          <span class="chip fwd" id="modeChip">Vorlauf</span>
+          <span class="chip fwd" id="modeChip">Rechtslauf</span>
         </div>
       </div>
       <svg viewBox="0 0 560 420" role="img" aria-label="H-Brücke mit vier MOSFETs Q1 bis Q4 und Motor in der Mitte">
@@ -161,10 +161,10 @@ tr.bad td{color:var(--brake)}
       <div class="group">
         <h2>Betriebsart</h2>
         <div class="modes">
-          <button type="button" id="btn-fwd" data-mode="fwd" aria-pressed="true">Vorlauf <kbd>V</kbd></button>
-          <button type="button" id="btn-rev" data-mode="rev" aria-pressed="false">Rücklauf <kbd>R</kbd></button>
+          <button type="button" id="btn-fwd" data-mode="fwd" aria-pressed="true">Rechtslauf <kbd>R</kbd></button>
+          <button type="button" id="btn-rev" data-mode="rev" aria-pressed="false">Linkslauf <kbd>L</kbd></button>
           <button type="button" id="btn-brake" data-mode="brake" aria-pressed="false">Bremsen <kbd>B</kbd></button>
-          <button type="button" id="btn-coast" data-mode="coast" aria-pressed="false">Freilauf <kbd>F</kbd></button>
+          <button type="button" id="btn-coast" data-mode="coast" aria-pressed="false">Leerlauf <kbd>O</kbd></button>
         </div>
       </div>
 
@@ -204,10 +204,10 @@ tr.bad td{color:var(--brake)}
       <table>
         <thead><tr><th>Betriebsart</th><th>Q1 oben links</th><th>Q2 unten links</th><th>Q3 oben rechts</th><th>Q4 unten rechts</th><th>Wirkung</th></tr></thead>
         <tbody>
-          <tr data-row="fwd"><td>Vorlauf</td><td class="s">EIN</td><td class="s">AUS</td><td class="s">AUS</td><td class="s">PWM</td><td>Strom von A nach B</td></tr>
-          <tr data-row="rev"><td>Rücklauf</td><td class="s">AUS</td><td class="s">PWM</td><td class="s">EIN</td><td class="s">AUS</td><td>Strom von B nach A</td></tr>
+          <tr data-row="fwd"><td>Rechtslauf</td><td class="s">EIN</td><td class="s">AUS</td><td class="s">AUS</td><td class="s">PWM</td><td>Strom von A nach B</td></tr>
+          <tr data-row="rev"><td>Linkslauf</td><td class="s">AUS</td><td class="s">PWM</td><td class="s">EIN</td><td class="s">AUS</td><td>Strom von B nach A</td></tr>
           <tr data-row="brake"><td>Bremsen</td><td class="s">AUS</td><td class="s">EIN</td><td class="s">AUS</td><td class="s">EIN</td><td>Motor kurzgeschlossen, er bremst sich als Generator selbst</td></tr>
-          <tr data-row="coast"><td>Freilauf</td><td class="s">AUS</td><td class="s">AUS</td><td class="s">AUS</td><td class="s">AUS</td><td>Motor stromlos, läuft durch Reibung aus</td></tr>
+          <tr data-row="coast"><td>Leerlauf</td><td class="s">AUS</td><td class="s">AUS</td><td class="s">AUS</td><td class="s">AUS</td><td>Motor stromlos, läuft durch Reibung aus</td></tr>
           <tr class="bad"><td>Verboten</td><td class="s">EIN</td><td class="s">EIN</td><td class="s">–</td><td class="s">–</td><td>Kurzschluss der Versorgung über einen Zweig. Die Simulation schaltet nie beide FETs eines Zweigs ein.</td></tr>
         </tbody>
       </table>
@@ -297,10 +297,10 @@ function step(dt){
 
 // ---------- Bedienung ----------
 const MODES = {
-  fwd:  {name:"Vorlauf",  fets:{Q1:"on", Q4:"pwm"}},
-  rev:  {name:"Rücklauf", fets:{Q3:"on", Q2:"pwm"}},
+  fwd:  {name:"Rechtslauf",  fets:{Q1:"on", Q4:"pwm"}},
+  rev:  {name:"Linkslauf", fets:{Q3:"on", Q2:"pwm"}},
   brake:{name:"Bremsen",  fets:{Q2:"on", Q4:"on"}},
-  coast:{name:"Freilauf", fets:{}}
+  coast:{name:"Leerlauf", fets:{}}
 };
 const de = (x, n) => x.toFixed(n).replace(".", ",").replace("-", "−");
 
@@ -341,7 +341,7 @@ $("speed").addEventListener("input", ev => { S.speed = +ev.target.value; labels(
 $("load").addEventListener("input", ev => { S.load = +ev.target.value; labels(); });
 addEventListener("keydown", ev => {
   if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
-  const m = {v:"fwd", r:"rev", b:"brake", f:"coast"}[ev.key.toLowerCase()];
+  const m = {r:"fwd", l:"rev", b:"brake", o:"coast"}[ev.key.toLowerCase()];
   if (m){ setMode(m); ev.preventDefault(); }
 });
 
