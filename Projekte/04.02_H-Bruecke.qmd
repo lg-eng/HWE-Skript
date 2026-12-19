@@ -464,7 +464,6 @@ Die H-Brücke besteht aus P-Kanal MOSFETs und N-Kanal MOSFETs. MOSFETs werden ü
 | 0 V   | $U_q$  |
 | 5 V   | 0 V  |
 
-### Umsetzung für die Simulation
 Diese Pegelanpassung lässt sich einfach mit OPVs realisieren. Durch die Slew-Rate der OPVs entstehen dabei aber deutliche Verluste bei jedem Schaltvorgang. Für die Funktion und Simulation wird trotz der Nachteile diese Lösung gewählt. Wichtig ist dabei, dass die OPVs Ausgangsspannungen deutlich unter bzw. deutlich über der Schwellenspannung der MOSFETs ausgeben.  
 
 ![Pegelanpassung mit TL084 und Leistungsstufe ](Grafiken/Hbruecke/H-Bridge_PowerStage.svg){#fig-OPV-Schaltung}
@@ -767,8 +766,7 @@ Punkte sind nach Aufwand geordnet und mit den Bauteilen der Schulbibliothek mach
    ab statt des Durchlasswiderstands eines Kanals.
 5. **Schutz und Diagnose.** Überstrom, Übertemperatur, Unterspannung und ein
    Fehlerausgang fehlen vollständig. Genau diese Punkte sind der Grund, in der
-   Praxis einen Treiber-IC wie @DriverTLE7182EM, @LogicDriverL99H02 oder
-   @LogicDriverBridgeIFX9201SG einzusetzen, wie in @sec-Richtlinien-Leiterplatte
+   Praxis einen fertigen Treiber einzusetzen, wie in @sec-Richtlinien-Leiterplatte
    gefordert.
 
 Konkrete Bausteine dafür gibt es von reinem Treiber bis zur vollständigen Brücke:
