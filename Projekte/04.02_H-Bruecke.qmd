@@ -569,11 +569,9 @@ einmal mit und einmal ohne Freilaufdiode (@fig-FreilaufAufbau und
 und 50 % Tastgrad, die beiden Exportdateien in @tbl-Simulationsdaten zeigen
 deshalb nur das Fenster von 4,85 ms bis 5,15 ms um den Schaltzeitpunkt.
 
-::: {layout-ncol=2}
 ![Testaufbau mit Freilaufdiode D1 ](Grafiken/Hbruecke/Freilauf-Test_MitDiode.svg){#fig-FreilaufAufbau}
 
 ![Derselbe Aufbau ohne D1 ](Grafiken/Hbruecke/Freilauf-Test_OhneDiode.svg){#fig-FreilaufAufbauOhne}
-:::
 
 **Mit Freilaufdiode** (@fig-FreilaufMitDiode). Der Schalter öffnet bei 1,76 A.
 Die Diode übernimmt den Strom, und die Spannung am Schaltknoten steigt nur auf
