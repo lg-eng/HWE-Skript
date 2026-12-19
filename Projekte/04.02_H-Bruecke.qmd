@@ -344,6 +344,8 @@ labels = {
     'v(motor)': ('<i>U</i><sub>Motor</sub>', 'V', 1),
     'i(motor)': ('<i>I</i><sub>Motor</sub>', 'A', 1),
     'w(motor)': ('<i>n</i>', 'min<sup>−1</sup>', 60 / (2 * 3.141592653589793)),
+    'v(sw)': ('<i>U</i><sub>SW</sub>', 'V', 1),
+    'i(ia)': ('<i>I</i><sub>A</sub>', 'A', 1),
 }
 
 #Export der Simulation -> Titel, Abbildung, Datei und Spalten mit ihrem Teilbild
@@ -367,6 +369,18 @@ simulationen = {
         'figur': '@fig-BridgeSimPWM',
         'datei': 'Grafiken/Hbruecke/Transient AnalysisLeftRightbrake.csv',
         'spalten': {'v(pwm)': [1], 'v(motor)': [2], 'i(motor)': [3], 'w(motor)': [4]},
+    },
+    'freilauf': {
+        'titel': 'Schaltvorgang mit Freilaufdiode',
+        'figur': '@fig-FreilaufMitDiode',
+        'datei': 'Grafiken/Hbruecke/Transient AnalysisFreilaufdiode.csv',
+        'spalten': {'v(sw)': [1], 'i(ia)': [2]},
+    },
+    'ohne_diode': {
+        'titel': 'Schaltvorgang ohne Freilaufdiode',
+        'figur': '@fig-FreilaufOhneDiode',
+        'datei': 'Grafiken/Hbruecke/Transient AnalysisOhneDiode.csv',
+        'spalten': {'v(sw)': [1], 'i(ia)': [2]},
     },
 }
 ```
@@ -538,6 +552,72 @@ der obere Schalter, weil hier nur die unteren getaktet werden; die Gegenkörperd
 führt ihn nur während der kurzen Totzeit, in der keiner der beiden eingeschaltet
 ist. Aus demselben Grund braucht ein Relais oder ein einzelner MOSFET eine
 Freilaufdiode.
+
+### Was beim Abschalten der Induktivität passiert {#sec-Freilauf}
+
+Der Ankerstrom kann nicht springen. Öffnet der Schalter, treibt die Induktivität
+ihn weiter; bleibt kein Weg, steigt die Spannung so weit, bis etwas nachgibt. Wie
+hoch, hängt nur davon ab, wie schnell der Strom auf null muss:
+
+$$u = L_A \, \frac{\mathrm{d}i}{\mathrm{d}t}$$
+
+Am deutlichsten zeigt das ein einzelner Schalter statt einer ganzen Brücke. Die
+beiden Blätter in `Projekte/KiCad/Freilauf-Test` enthalten denselben Aufbau,
+einmal mit und einmal ohne Freilaufdiode (@fig-FreilaufAufbau und
+@fig-FreilaufAufbauOhne); das Motormodell ist dasselbe wie in diesem Kapitel
+($R_A = 2{,}18\,\Omega$, $L_A = 238$ µH). Der Schalter arbeitet an 12 V mit 100 Hz
+und 50 % Tastgrad, die beiden Exportdateien in @tbl-Simulationsdaten zeigen
+deshalb nur das Fenster von 4,85 ms bis 5,15 ms um den Schaltzeitpunkt.
+
+::: {layout-ncol=2}
+![Testaufbau mit Freilaufdiode D1 ](Grafiken/Hbruecke/Freilauf-Test_MitDiode.svg){#fig-FreilaufAufbau}
+
+![Derselbe Aufbau ohne D1 ](Grafiken/Hbruecke/Freilauf-Test_OhneDiode.svg){#fig-FreilaufAufbauOhne}
+:::
+
+**Mit Freilaufdiode** (@fig-FreilaufMitDiode). Der Schalter öffnet bei 1,76 A.
+Die Diode übernimmt den Strom, und die Spannung am Schaltknoten steigt nur auf
+$U_B + U_F \approx 12{,}5$ V, also um die Flussspannung der 1N5818 über die
+Versorgungsspannung. Der Strom fällt mit $\tau = L_A/R_A \approx 109$ µs und ist
+nach 40 µs auf null; danach wird er kurz negativ, weil die weiterlaufende Maschine
+als Generator über die Diode zurückspeist. Die Energie $\frac{1}{2} L_A I^2 =
+0{,}37$ mJ setzt sich dabei in Diode und Wicklung um.
+
+**Ohne Freilaufdiode** (@fig-FreilaufOhneDiode). Derselbe Strom, aber kein Weg:
+Der Schaltknoten erreicht 2,8 µs nach dem Öffnen 506 V. Das ist das Fünffache der
+Sperrspannung von 100 V, die der IRF540N verträgt. Die Kurve beschreibt keinen
+Betriebszustand, sondern das Ende des Bauteils: In Wirklichkeit bricht der MOSFET
+vorher durch, und die restliche Energie heizt den Kristall schlagartig auf.
+
+Die Diode schaltet den Strom also nicht ab, sie kommutiert ihn: sie gibt ihm einen
+Weg mit kleiner Spannung. Genau das macht in der H-Brücke der obere Transistor,
+weshalb nur die unteren getaktet werden. Bei 100 Hz ist die Periode außerdem so
+lang, dass der Strom vor dem nächsten Puls null erreicht; die Welligkeitsformel
+von oben gilt für diesen Fall nicht mehr.
+
+:::{#fig-FreilaufMitDiode}
+```{python}
+#| code-fold: true
+#| echo: false
+
+
+QBookHelpers.trans_plot(simulationen['freilauf']['datei'], simulationen['freilauf']['spalten'], labels)
+
+```
+Schaltvorgang mit Freilaufdiode: Spannung am Schaltknoten und Ankerstrom
+:::
+
+:::{#fig-FreilaufOhneDiode}
+```{python}
+#| code-fold: true
+#| echo: false
+
+
+QBookHelpers.trans_plot(simulationen['ohne_diode']['datei'], simulationen['ohne_diode']['spalten'], labels)
+
+```
+Schaltvorgang ohne Freilaufdiode: derselbe Strom, aber ohne Weg
+:::
 
 ## Von der Simulation zur realen Schaltung
 
