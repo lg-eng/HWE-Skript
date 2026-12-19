@@ -258,7 +258,7 @@ In KiCad wird immer das ganze Projekt simuliert: Der Simulator wertet die Netlis
 :::
 
 ::: {.callout-note}
-Aus wirtschaftlichen Gründen sollte eine Logikschaltung aus möglichst wenigen verschiedenen Logikgattern bestehen. Es bietet sich an, die Schaltung mit NAND oder NOR Gattern aufzubauen. Aus zeitgründen wird im Moment hier darauf verzichtet. Mit der Regel von DeMorgan kann die Schaltung in die jeweilige Schreibweise übergeführt werden.
+Aus wirtschaftlichen Gründen sollte eine Logikschaltung aus möglichst wenigen verschiedenen Logikgattern bestehen. Es bietet sich an, die Schaltung mit NAND oder NOR Gattern aufzubauen. Aus Zeitgründen wird im Moment hier darauf verzichtet. Mit der Regel von DeMorgan kann die Schaltung in die jeweilige Schreibweise übergeführt werden.
 $$\overline{A \land B} = \overline{A} \lor  \overline{B}$$
 $$\overline{A \lor B} = \overline{A} \land  \overline{B}$$
 :::
@@ -307,6 +307,12 @@ Datei und zeichnet die Kurven bei jedem Rendern neu. Abbildung und Datenbestand
 gehören damit zusammen: Ändert sich die Simulation, ändert sich die Kurve mit,
 ohne dass jemand ein Bild austauscht. Die Regel dahinter steht in
 @sec-Richtlinien-Simulation.
+
+Schaltplan und Kurven stammen aus demselben Projekt unter
+`Projekte/KiCad/H-Bridge`: Die Abbildungen sind SVG-Exporte der drei Blätter, die
+Kurven der Export der Netzliste, die KiCad zum Simulieren verwendet. Es gibt
+deshalb keine zweite Datenquelle, aus der ein Bild oder eine Kurve stammen
+könnte — beide ändern sich nur, wenn sich das Projekt ändert.
 
 Die Datei hat vier Eigenschaften, die man beim Lesen der Beispiele braucht:
 Semikolon als Spaltentrenner, Dezimalkomma, die Zeit in der Spalte `time` in
@@ -448,7 +454,7 @@ Das Motormodell bildet eine echte Gleichstrommaschine ab, kein Rechenbeispiel: A
 | Größe | Zeichen | Datenblatt | im Modell |
 |---|---|---|---|
 | Ankerwiderstand | $R_A$ | 2,18 Ω | `Ra=2.18` |
-| Ankerinduktivität | $L_A$ | 0,238 mH | `La=238u` |
+| Ankerinduktivität | $L_A$ | 238 µH | `La=238u` |
 | Drehmomentkonstante | $K_T$ | 23,5 mN·m/A | `Kt=23.5m` |
 | EMK-Konstante | $K_E$ | 23,5 mV·s/rad (aus 406 min⁻¹/V) | `Ke=23.5m` |
 | Rotorträgheit | $J$ | 10,8 g·cm² = 1,08·10⁻⁶ kg·m² | `J=1.08u` |
@@ -500,7 +506,7 @@ integriert das wegen seiner Ankerinduktivität: Der Strom steigt und fällt nur 
 
 $$\Delta I = \frac{U_q \, D \, (1-D)}{L_A \, f_\mathrm{PWM}}$$
 
-um seinen Mittelwert. Mit $U_q = 20$ V, $D = 0{,}5$, $L_A = 0{,}238$ mH und
+um seinen Mittelwert. Mit $U_q = 20$ V, $D = 0{,}5$, $L_A = 238$ µH und
 $f_\mathrm{PWM} = 10$ kHz sind das 2,1 A Spitze-Spitze. Kleiner wird die Welligkeit
 nur über eine höhere Frequenz oder eine größere Induktivität, nicht über den
 Tastgrad: Bei $D = 0{,}5$ ist sie am größten.
@@ -548,7 +554,7 @@ Punkte sind nach Aufwand geordnet und mit den Bauteilen der Schulbibliothek mach
    fährt ihn mit 20 V. Damit dreht er rund zwei Drittel über Nenndrehzahl, und die
    Stromwelligkeit wächst im selben Verhältnis. Sie folgt
    $\Delta I = U_q \, D \, (1-D) / (L_A \, f_\mathrm{PWM})$; mit 20 V, $D = 0{,}5$,
-   $L_A = 0{,}238$ mH und 10 kHz Taktsignal sind das 2,1 A, bei 12 V nur 1,3 A.
+   $L_A = 238$ µH und 10 kHz Taktsignal sind das 2,1 A, bei 12 V nur 1,3 A.
 2. **Treiber statt Operationsverstärker.** Der TL084 führt seine Versorgung
    einseitig auf 20 V und liefert am Ausgang nur 3 V bis 17 V. Damit bekommt der
    P-Kanal nie 20 V ans Gate und der N-Kanal nie 0 V: **beide sperren nicht sicher**.
