@@ -347,8 +347,9 @@ Die Kurven sind keine Bildschirmfotos des Simulatorfensters: KiCad schreibt die
 Transientenanalyse als CSV, der Kapitelcode zeichnet sie bei jedem Rendern neu.
 Kurve und Datenbestand gehören damit zusammen, und Schaltplan wie Kurve stammen aus
 demselben Projekt — beide ändern sich nur mit der Schaltung, eine zweite
-Datenquelle gibt es nicht. Die Abbildungen zeigen die Zeichnung und den Text des
-Blattes, aber keinen Blattrahmen; die Regel dahinter steht in
+Datenquelle gibt es nicht. Die Abbildungen zeigen nur die Schaltung: keinen
+Blattrahmen, keine Rahmen um Teilschaltungen und keine Notizen. Was auf den
+Blättern als Text steht, steht hier im Kapitel; die Regel zu den Kurven steht in
 @sec-Richtlinien-Simulation.
 
 Die Datei trennt mit Semikolon, schreibt Dezimalkomma, führt die Zeit in der Spalte
@@ -567,6 +568,18 @@ Die Parameter passen zueinander: Die mechanische Zeitkonstante $\tau_\mathrm{m} 
 
 ![Zusammengeführte Schaltung ](Grafiken/Hbruecke/H-Bridge_TopSheet.svg){#fig-TopSheet}  
 
+Das Motormodell ist ein Unterbaustein (`Motor_DC`); seine vier Messausgänge `w`,
+`ia`, `emf` und `tq` bleiben offen und geben Drehzahl, Ankerstrom, EMK und
+Drehmoment als Spannungen aus. Die Quellen der Eingänge liegen in fünf Blöcken
+übereinander: "Truth Table Test", "Left", "Right", "Break" und "Left Right Break".
+In die Simulation geht nur der letzte, die vier anderen sind als *exclude from
+simulation* markiert, damit ihre Quellen nicht gegen die aktiven arbeiten. Einen
+anderen Betriebszustand stellt man auf zwei Wegen ein: entweder die vier
+Gleichspannungswerte im aktiven Block ändern oder die Quellen des gewünschten
+Blocks in die Simulation nehmen und dafür die von "Left Right Break" ausschließen
+(Symbolproperties > Simulation). Die Analyse steht als Text auf dem Blatt,
+`.tran 1m 15m 0 1m uic`.
+
 Nun können die Betriebszustände simuliert werden. Die Analyse läuft über 15 ms,
 die Versorgung der Brücke ist $U_q = 20$ V, die Logik arbeitet auf 5 V:
 
@@ -580,6 +593,17 @@ die Versorgung der Brücke ist $U_q = 20$ V, die Logik arbeitet auf 5 V:
 | Betriebsarten | 0 … 5 ms Linkslauf ($D = 0$), 5 … 10 ms Rechtslauf ($D = 1$), 10 … 15 ms Bremsen ($B = 1$) |
 
 : Einstellungen der Simulation in @fig-BridgeSim und @fig-BridgeSimPWM {#tbl-SimEinstellungen}
+
+Welche Schaltzustände dabei herauskommen müssen, folgt aus der Wahrheitstabelle:
+
+| Phase | $D$ | $B$ | $S_1$ $S_2$ $S_3$ $S_4$ | Zustand |
+|---|---|---|---|---|
+| 0 … 5 ms | 0 | 0 | 0 1 1 0 | Linkslauf |
+| 5 … 10 ms | 1 | 0 | 1 0 0 1 | Rechtslauf |
+| 10 … 15 ms | egal | 1 | 0 1 0 1 | Bremsen, Anker kurzgeschlossen |
+| PWM aus ($P = 0$) | egal | 0 | 0 0 0 0 | Leerlauf, alle vier gesperrt |
+
+: Erwartete Schaltzustände während des Laufs {#tbl-Schaltzustaende}
 
 Die Simulation ist in @fig-BridgeSim dargestellt. Die Simulation zeigt, dass die H-Brücke wie gewünscht funktioniert. Die Drehzahl lässt sich mittels PWM verändern. Die Drehrichtung lässt sich mittels Direction ändern. Die Bremsfunktion lässt sich mittels brake aktivieren. Beide Abbildungen stammen aus derselben Exportdatei, aufgebaut wie in @sec-Herkunft; die Spalten und die daraus gezeichneten Größen stehen in @tbl-Simulationsdaten. 
 
@@ -678,6 +702,20 @@ danach, also fast die ganze Breite für den Schaltvorgang selbst.
 ![Testaufbau mit Freilaufdiode D1 ](Grafiken/Hbruecke/Freilauf-Test_MitDiode.svg){#fig-FreilaufAufbau}
 
 ![Derselbe Aufbau ohne D1 ](Grafiken/Hbruecke/Freilauf-Test_OhneDiode.svg){#fig-FreilaufAufbauOhne}
+
+Der Aufbau braucht fünf Bauteile: `V1` erzeugt das langsame PWM-Signal mit 0 V und
+12 V und 100 ns Flanken; `R_g1` mit 100 Ω begrenzt den Gate-Strom, `R_gs1` mit
+100 kΩ hält das Gate ohne Signal auf 0 V; `Q1` (IRF540N) schaltet die Masse; `D1`
+(1N5818, Schottky) ist die Freilaufdiode. Die Maschine hängt als Unterschaltblatt
+`MotorModell` daran, `M_In` am Pluspol von $U_B$, `M_Out` am Drain von `Q1`. Der
+zweite Aufbau ist bis auf `D1` gleich, damit sich die beiden Läufe nur in der Diode
+unterscheiden.
+
+Bei $D = 0{,}5$ liegen während der Einschaltzeit 11,8 V am Anker — 12 V minus dem
+Abfall am Wicklungswiderstand —, in der Pause rund 1 V, die EMK der weiterlaufenden
+Maschine, und $-0{,}7$ V, solange `D1` führt. Der Mittelwert liegt damit bei 6,0
+bis 6,4 V, also bei $D \cdot U_B$, der Effektivwert bei 8,40 V
+$= U_B \sqrt{D}$.
 
 **Mit Freilaufdiode** (@fig-FreilaufMitDiode). Der Schalter öffnet bei 1,76 A.
 Die Diode übernimmt den Strom, und der Schaltknoten steigt nur auf
