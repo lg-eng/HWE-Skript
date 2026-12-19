@@ -455,6 +455,55 @@ Diese Pegelanpassung lässt sich einfach mit OPVs realisieren. Durch die Slew-Ra
 
 ![Pegelanpassung mit TL084 und Leistungsstufe ](Grafiken/Hbruecke/H-Bridge_PowerStage.svg){#fig-OPV-Schaltung}
 
+### Bessere Lösungen für die Gate-Ansteuerung {#sec-Gate-Treiber}
+
+Der Operationsverstärker ist hier ein Platzhalter, kein Entwurf. Warum, zeigen
+zwei Zahlen. Das Gate des IRF540N nimmt 71 nC auf; soll es in 100 ns schalten,
+muss der Treiber kurzzeitig
+
+$$I_G = \frac{Q_G}{t_r} = \frac{71\ \text{nC}}{100\ \text{ns}} \approx 0{,}7\ \text{A}$$
+
+liefern. Der TL084 gibt etwa 20 mA ab, damit braucht dasselbe Gate
+$71\ \text{nC} / 20\ \text{mA} \approx 3{,}5$ µs; die Slew-Rate von 13 V/µs setzt
+0,77 µs als Untergrenze. Die mittlere Leistung ist dabei kein Problem, sie liegt
+bei $Q_G \, U_{GS} \, f_\mathrm{PWM} = 7{,}1$ mW, aber der Strom fehlt. Während der
+langen Flanke liegt am Transistor gleichzeitig Spannung und Strom an, und
+$\frac{1}{2} U I t_r \cdot 2 f_\mathrm{PWM}$ ergibt bei 20 V, 2 A und 3,5 µs rund
+1,4 W Verlust je Transistor — gegen 0,09 W Durchlassverlust.
+
+| Lösung | Spitzenstrom | Flanke für 71 nC | Schaltverlust | Aufwand |
+|---|---|---|---|---|
+| Operationsverstärker (TL084) | ≈ 20 mA | ≈ 3,5 µs | ≈ 1,4 W | vorhanden |
+| Gegentakt-Emitterfolger (BC337/BC327) | ≈ 0,5 A | ≈ 0,15 µs | ≈ 60 mW | 2 Transistoren je Kanal |
+| Gate-Treiber-IC | 1 … 9 A | < 50 ns | < 20 mW | 1 IC je Halbbrücke |
+
+: Ansteuerung im Vergleich; Verluste bei 20 V, 2 A und 10 kHz {#tbl-Gate-Treiber}
+
+Drei Wege führen aus der Notlösung:
+
+1. **Gegentakt-Emitterfolger.** Zwei komplementäre Transistoren hinter der
+   Pegelanpassung laden und entladen das Gate, Basiswiderstände begrenzen den
+   Basisstrom. Das ist die billigste Lösung und bleibt bei der Handverdrahtung,
+   verlangt aber weiterhin eine eigene Pegelanpassung für den P-Kanal.
+2. **Gate-Treiber-IC.** Ein Baustein mit eigenem Gegentakt-Ausgang, 1 … 9 A
+   Spitzenstrom, Unterspannungssperre und meist einer Totzeit. Er ersetzt
+   Pegelanpassung und Endstufe in einem.
+3. **Integrierte Brücke.** Treiber und MOSFETs in einem IC, wie in
+   @sec-Reale-Schaltung verglichen; dann entfällt die Ansteuerung als eigenes
+   Thema.
+
+Weil hier P-Kanal-MOSFETs oben sitzen, ist die Ansteuerung der oberen Schalter
+einfach: Ein Widerstand von Gate nach $U_q$ sperrt, ein kleiner NPN zieht das
+Gate auf Masse und schaltet ein. Eine fliegende Versorgung — Bootstrap aus Diode
+und Kondensator — braucht erst der obere N-Kanal, denn dort liegt das
+Source-Potential beim Einschalten auf $U_q$ und das Gate benötigt $U_q + 10$ V.
+Genau diese Ladungspumpe bringt ein Treiber-IC mit.
+
+Sobald beide Schalter einer Halbbrücke getaktet werden, muss zwischen ihnen eine
+Totzeit liegen, sonst leiten beide gleichzeitig. Ein Treiber-IC bringt sie mit,
+eine OPV-Stufe nicht; in dieser Schaltung ist sie unkritisch, weil nur die
+unteren Transistoren takten.
+
 ## Funktionsüberprüfung der H-Brücke
 Will man nun die Funktion der H-Brücke simulieren, muss die Logikschaltung mit der Pegelanpassung, die H-Brücke und das Motormodel zusammengeführt werden. Die Schaltung ist in @fig-TopSheet dargestellt. Das Motormodell liegt als ein Symbol auf dem Wurzelblatt; es liefert neben dem Ankerstrom auch Drehzahl und Drehmoment, damit lässt sich auch der Bremsvorgang beurteilen.
 
@@ -626,7 +675,7 @@ QBookHelpers.trans_plot(simulationen['ohne_diode']['datei'], simulationen['ohne_
 Schaltvorgang ohne Freilaufdiode: derselbe Strom, aber ohne Weg
 :::
 
-## Von der Simulation zur realen Schaltung
+## Von der Simulation zur realen Schaltung {#sec-Reale-Schaltung}
 
 Die Simulation zeigt, dass die Logik und die Betriebsarten stimmen. Sie zeigt nicht,
 dass die Schaltung halten würde: Ein Datenblatt eines integrierten H-Brückentreibers
@@ -649,14 +698,16 @@ Punkte sind nach Aufwand geordnet und mit den Bauteilen der Schulbibliothek mach
    Stromwelligkeit wächst im selben Verhältnis. Sie folgt
    $\Delta I = U_q \, D \, (1-D) / (L_A \, f_\mathrm{PWM})$; mit 20 V, $D = 0{,}5$,
    $L_A = 238$ µH und 10 kHz Taktsignal sind das 2,1 A, bei 12 V nur 1,3 A.
-2. **Treiber statt Operationsverstärker.** Der TL084 läuft hier einseitig auf
+2. **Treiber statt Operationsverstärker.** Dem TL084 fehlt schon der Strom für
+   ein zügiges Schalten (@sec-Gate-Treiber), und er läuft hier einseitig auf
    20 V; das Datenblatt garantiert dafür nur etwa 3 V bis 17 V am Ausgang. Dann
    bleibt am P-Kanal ein Gate-Source-Abstand von rund 3 V, und seine
-   Schwellspannung liegt bei 3,19 V — sicher gesperrt ist er damit nicht mehr.
+   Schwellenspannung liegt bei 3,19 V — sicher gesperrt ist er damit nicht mehr.
    Im Schaltbild fällt das nicht auf, weil das Simulationsmodell der Bibliothek
    bis 1,5 V und 18,5 V aussteuert und die Flanken nur langsam werden. Der
    LMC6484 aus derselben Bibliothek hat Rail-to-Rail-Ausgänge bei gleichem
-   DIP-14-Pinout und behebt das ohne Umverdrahten.
+   DIP-14-Pinout und behebt den Aussteuerbereich ohne Umverdrahten — den
+   fehlenden Strom aber nicht.
 3. **Gate-Widerstände.** Im ganzen Projekt liegt kein einziger Widerstand an einem
    Gate. 10 Ω in Reihe und 10 kΩ Gate-Source sind Pflicht, sonst schwingt die
    Flanke mit 71 nC Gate-Ladung bis an die 20-V-Grenze.
