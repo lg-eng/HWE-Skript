@@ -419,13 +419,20 @@ def als_zahl(wert, stellen=0):
     return f'{wert:,.{stellen}f}'.replace(',', '\u00a0').replace('.', ',')
 
 
+def als_zeit(wert):
+    #Zeit in ms mit so vielen Stellen, wie der Datensatz braucht (15 / 0,97 / 4,98);
+    #ein Fenster von 170 µs wäre mit einer Nachkommastelle nicht mehr zu erkennen
+    text = als_zahl(wert, 2)
+    return text.rstrip('0').rstrip(',') if ',' in text else text
+
+
 uebersicht = []
 zeilen = []
 for eintrag in simulationen.values():
     df = pd.read_csv(eintrag['datei'], sep=';', decimal=',')
     t_ms = df['time'].values * 1e3
     uebersicht.append(f"- {eintrag['titel']}: {als_zahl(len(df))} Stützstellen, "
-                      f"{als_zahl(t_ms.min(), 1)} ms bis {als_zahl(t_ms.max(), 1)} ms")
+                      f"{als_zeit(t_ms.min())} ms bis {als_zeit(t_ms.max())} ms")
     for spalte, reihen in eintrag['spalten'].items():
         symbol, einheit, _ = labels[spalte]
         zeilen.append({
@@ -641,8 +648,9 @@ beiden Testaufbauten in @fig-FreilaufAufbau und @fig-FreilaufAufbauOhne enthalte
 denselben Aufbau, einmal mit und einmal ohne Freilaufdiode; das Motormodell ist
 dasselbe wie in diesem Kapitel
 ($R_A = 2{,}18\,\Omega$, $L_A = 238$ µH). Der Schalter arbeitet an 12 V mit 100 Hz
-und 50 % Tastgrad, die beiden Exportdateien in @tbl-Simulationsdaten zeigen
-deshalb nur das Fenster von 4,85 ms bis 5,15 ms um den Schaltzeitpunkt.
+und 50 % Tastgrad; die beiden Exportdateien in @tbl-Simulationsdaten zeigen
+deshalb nur das Fenster von 4,98 ms bis 5,15 ms — 20 µs vor dem Öffnen und 150 µs
+danach, also fast die ganze Breite für den Schaltvorgang selbst.
 
 ![Testaufbau mit Freilaufdiode D1 ](Grafiken/Hbruecke/Freilauf-Test_MitDiode.svg){#fig-FreilaufAufbau}
 
