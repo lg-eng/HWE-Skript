@@ -273,7 +273,8 @@ class QBookHelpers():
         time_axis     -- (unit, factor) for the time axis
 
         Axes are titled "<symbol> in <unit>" and the tick labels carry a decimal
-        comma, as the Gestaltungsrichtlinien require (ISO 80000-1:2022).
+        comma, as the Gestaltungsrichtlinien require (ISO 80000-1:2022). The
+        legend is shown only if a subplot carries more than one curve.
         """
         df = pd.read_csv(filepath,sep=';',decimal=',')
 
@@ -282,6 +283,11 @@ class QBookHelpers():
         time_ticks, time_texts = _nice_ticks(np.nanmin(time), np.nanmax(time))
 
         suplotnumber_max = max(max(rows) for rows in thing_to_plot.values())
+
+        #Eine Legende braucht es nur, wenn ein Teilbild mehrere Kurven zeigt.
+        #Sonst benennt der Achsentitel die Groesse und die Legende wuerde nur
+        #den Achsentitel des untersten Teilbildes verdecken.
+        legende = any(len(rows) > 1 for rows in thing_to_plot.values())
 
         fig = make_subplots(
             rows=suplotnumber_max, cols=1,
@@ -300,6 +306,7 @@ class QBookHelpers():
 
         fig.update_layout(
             hovermode="x unified",
+            showlegend=legende,
             legend_title=None,
 
             font=dict(
@@ -309,14 +316,19 @@ class QBookHelpers():
             ),
             legend=dict(
                 orientation="h",
-                yanchor="top",
-                y=-0.15,
+                yanchor="bottom",
+                y=1.01,
                 xanchor="left",
                 x=0.01
             ),
-            height=1000/8*suplotnumber_max,
+            #Jedes Teilbild braucht Platz fuer seinen gedrehten Achsentitel,
+            #die Zeitskala steht nur unter dem untersten Teilbild
+            margin=dict(l=100, r=30, t=30, b=60),
+            height=160*suplotnumber_max + 100,
             width=800,
         )
+        fig.update_xaxes(automargin=True)
+        fig.update_yaxes(automargin=True)
 
         fig.write_image(filepath.replace('.csv','.svg'))
         fig.show()
