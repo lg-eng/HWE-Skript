@@ -7,6 +7,11 @@ project:
 license: "CC BY 4.0"
 tbl-cap-location: bottom
 
+#Links auf fremde Seiten (Datenblätter, Hersteller, Wikipedia) öffnen in einem
+#eigenen Tab, damit das Skript daneben offen bleibt; Kapitelverweise und
+#Abbildungen bleiben im selben Tab
+link-external-newwindow: true
+
 lang: de
 book:
     title: "HWE-Skript"
