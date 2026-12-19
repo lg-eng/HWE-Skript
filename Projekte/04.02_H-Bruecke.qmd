@@ -316,8 +316,11 @@ könnte — beide ändern sich nur, wenn sich das Projekt ändert.
 
 Die Datei hat vier Eigenschaften, die man beim Lesen der Beispiele braucht:
 Semikolon als Spaltentrenner, Dezimalkomma, die Zeit in der Spalte `time` in
-Sekunden und für jede simulierte Größe eine Spalte mit dem Netznamen, `v(...)`
-für Spannungen und `i(...)` für Ströme.
+Sekunden und für jede simulierte Größe eine Spalte mit dem Netznamen aus der
+Netzliste, `v(...)` für Spannungen und `i(...)` für Ströme. Drei Spalten sind
+abgeleitet: `v(motor)` ist die Differenz der beiden Brückenausgänge, `i(motor)`
+und `w(motor)` stammen aus den Beobachtungsanschlüssen des Motormodells, die
+1 V = 1 A beziehungsweise 1 V = 1 rad/s liefern.
 
 Zwei Zuordnungen im Code stellen die Verbindung zur Abbildung her: `simulationen`
 ordnet jeder Exportdatei ihre Spalten und deren Teilbild zu, `labels` ordnet jeder
@@ -330,16 +333,17 @@ stammen aus denselben Werten und können deshalb nicht auseinanderlaufen.
 
 #Spalte der CSV -> (Groessensymbol, Einheit, Faktor von SI auf die Achseneinheit)
 labels = {
-    'v(vbrake)': ('<i>U</i><sub>B</sub>', 'V', 1),
-    'v(vdirection)': ('<i>U</i><sub>D</sub>', 'V', 1),
-    'v(venable)': ('<i>U</i><sub>E</sub>', 'V', 1),
-    'v(vpwm)': ('<i>U</i><sub>P</sub>', 'V', 1),
+    'v(enable)': ('<i>U</i><sub>E</sub>', 'V', 1),
+    'v(brake)': ('<i>U</i><sub>B</sub>', 'V', 1),
+    'v(direction)': ('<i>U</i><sub>D</sub>', 'V', 1),
+    'v(pwm)': ('<i>U</i><sub>P</sub>', 'V', 1),
     'v(s1)': ('<i>U</i><sub>S1</sub>', 'V', 1),
     'v(s2)': ('<i>U</i><sub>S2</sub>', 'V', 1),
     'v(s3)': ('<i>U</i><sub>S3</sub>', 'V', 1),
     'v(s4)': ('<i>U</i><sub>S4</sub>', 'V', 1),
-    'i(l_motor)': ('<i>I</i><sub>Motor</sub>', 'A', 1),
-    'v(ul_motor)': ('<i>U</i><sub>Motor</sub>', 'V', 1),
+    'v(motor)': ('<i>U</i><sub>Motor</sub>', 'V', 1),
+    'i(motor)': ('<i>I</i><sub>Motor</sub>', 'A', 1),
+    'w(motor)': ('<i>n</i>', 'min<sup>−1</sup>', 60 / (2 * 3.141592653589793)),
 }
 
 #Export der Simulation -> Titel, Abbildung, Datei und Spalten mit ihrem Teilbild
@@ -348,22 +352,21 @@ simulationen = {
         'titel': 'Logikschaltung',
         'figur': '@fig-LogikSchaltungSim',
         'datei': 'Grafiken/Hbruecke/Transient Analysis.csv',
-        'spalten': {'v(vbrake)': [1], 'v(vdirection)': [2], 'v(venable)': [3], 'v(vpwm)': [4],
+        'spalten': {'v(enable)': [1], 'v(brake)': [2], 'v(direction)': [3], 'v(pwm)': [4],
                     'v(s1)': [5], 'v(s2)': [6], 'v(s3)': [7], 'v(s4)': [8]},
     },
     'bruecke': {
         'titel': 'H-Brücke, Linkslauf, Rechtslauf, Bremsen',
         'figur': '@fig-BridgeSim',
         'datei': 'Grafiken/Hbruecke/Transient AnalysisLeftRightbrake.csv',
-        'spalten': {'v(vbrake)': [1], 'v(vdirection)': [2], 'v(venable)': [3],
-                    'i(l_motor)': [4]},
+        'spalten': {'v(direction)': [1], 'v(brake)': [2],
+                    'i(motor)': [3], 'w(motor)': [4]},
     },
     'bruecke_pwm': {
         'titel': 'H-Brücke mit PWM',
         'figur': '@fig-BridgeSimPWM',
-        'datei': 'Grafiken/Hbruecke/Transient AnalysisLeftRightbrakePWM.csv',
-        'spalten': {'v(vbrake)': [1], 'v(vdirection)': [2], 'v(venable)': [3],
-                    'i(l_motor)': [4], 'v(ul_motor)': [5]},
+        'datei': 'Grafiken/Hbruecke/Transient AnalysisLeftRightbrake.csv',
+        'spalten': {'v(pwm)': [1], 'v(motor)': [2], 'i(motor)': [3], 'w(motor)': [4]},
     },
 }
 ```
@@ -421,7 +424,9 @@ QBookHelpers.trans_plot(simulationen['logik']['datei'], simulationen['logik']['s
 ```
 Simulation Logikschaltung mit TTL
 :::
-Der Signallaufplan passt mit der Wahrheitstabelle überein. Somit ist davon auszugehen, dass die TTL-Schaltung korrekt umgesetzt wurde.
+Der Signallaufplan enthält die Kombinationen, die der Testlauf durchfährt; alle
+stimmen mit der Wahrheitstabelle überein. Somit ist davon auszugehen, dass die
+TTL-Schaltung korrekt umgesetzt wurde.
 
 ## Ansteuerung der H-Brücke
 Die H-Brücke besteht aus P-Kanal MOSFETs und N-Kanal MOSFETs. MOSFETs werden über den Potentialunterschied zwischen Gate und Source gesteuert. Bei den N-Kanal MOSFETs S2 und S4 könnte direkt der Ausgang der Logikschaltung verwendet werden, sofern die notwendige Leistung zur Verfügung steht. Bei den P-Kanal MOSFETs S1 und S3 ist dies nicht möglich, da die Logikschaltung nicht das geeignete Potential liefern kann. Die P-Kanal MOSFETs sperren, wenn am Gate dieselbe Spannung anliegt wie am Source Eingang. Sie leiten, wenn am Gate Ground anliegt. Es muss also eine Schaltung entworfen werden, welche die Potentiale anpasst. Aus der obigen Überlegung ergibt sich folgende Anforderung an die Pegelanpassung.
@@ -466,7 +471,7 @@ Die Parameter passen zueinander: Die mechanische Zeitkonstante $\tau_\mathrm{m} 
 
 ![Zusammengeführte Schaltung ](Grafiken/Hbruecke/H-Bridge_TopSheet.svg){#fig-TopSheet}  
 
-Nun können die Betriebszustände simuliert werden. Die Simulation ist in @fig-BridgeSim dargestellt. Die Simulation zeigt, dass die H-Brücke wie gewünscht funktioniert. Die Drehzahl lässt sich mittels PWM verändern. Die Drehrichtung lässt sich mittels Direction ändern. Die Bremsfunktion lässt sich mittels brake aktivieren. Beide Abbildungen stammen aus je einer eigenen Exportdatei, aufgebaut wie in @sec-Sim2Abbildung; die Spalten und die daraus gezeichneten Größen stehen in @tbl-Simulationsdaten. 
+Nun können die Betriebszustände simuliert werden. Die Simulation ist in @fig-BridgeSim dargestellt. Die Simulation zeigt, dass die H-Brücke wie gewünscht funktioniert. Die Drehzahl lässt sich mittels PWM verändern. Die Drehrichtung lässt sich mittels Direction ändern. Die Bremsfunktion lässt sich mittels brake aktivieren. Beide Abbildungen stammen aus derselben Exportdatei, aufgebaut wie in @sec-Sim2Abbildung; die Spalten und die daraus gezeichneten Größen stehen in @tbl-Simulationsdaten. 
 
 
 :::{#fig-BridgeSim}
@@ -478,7 +483,7 @@ Nun können die Betriebszustände simuliert werden. Die Simulation ist in @fig-B
 QBookHelpers.trans_plot(simulationen['bruecke']['datei'], simulationen['bruecke']['spalten'], labels)
 
 ```
-Simulation Brücke  Linkslauf, Rechtslauf und Bremsen
+Simulation der H-Brücke mit 10 kHz PWM: Linkslauf, Rechtslauf und Bremsen
 :::
 :::{#fig-BridgeSimPWM}
 ```{python}
@@ -489,7 +494,7 @@ Simulation Brücke  Linkslauf, Rechtslauf und Bremsen
 QBookHelpers.trans_plot(simulationen['bruecke_pwm']['datei'], simulationen['bruecke_pwm']['spalten'], labels)
 
 ```
-Simulation Brücke  Linkslauf, Rechtslauf und Bremsen mit PWM
+PWM-Takt, Motorspannung, Motorstrom und Drehzahl im selben Lauf
 :::
 ## PWM und induktive Lasten
 
@@ -507,7 +512,9 @@ integriert das wegen seiner Ankerinduktivität: Der Strom steigt und fällt nur 
 $$\Delta I = \frac{U_q \, D \, (1-D)}{L_A \, f_\mathrm{PWM}}$$
 
 um seinen Mittelwert. Mit $U_q = 20$ V, $D = 0{,}5$, $L_A = 238$ µH und
-$f_\mathrm{PWM} = 10$ kHz sind das 2,1 A Spitze-Spitze. Kleiner wird die Welligkeit
+$f_\mathrm{PWM} = 10$ kHz sind das überschlägig 2,1 A Spitze-Spitze; die
+Simulation dieses Kapitels kommt auf 2,4 A, weil zusätzlich die Flussspannungen
+der Dioden und der Arbeitspunkt der Maschine mitwirken. Kleiner wird die Welligkeit
 nur über eine höhere Frequenz oder eine größere Induktivität, nicht über den
 Tastgrad: Bei $D = 0{,}5$ ist sie am größten.
 
@@ -555,10 +562,13 @@ Punkte sind nach Aufwand geordnet und mit den Bauteilen der Schulbibliothek mach
    Stromwelligkeit wächst im selben Verhältnis. Sie folgt
    $\Delta I = U_q \, D \, (1-D) / (L_A \, f_\mathrm{PWM})$; mit 20 V, $D = 0{,}5$,
    $L_A = 238$ µH und 10 kHz Taktsignal sind das 2,1 A, bei 12 V nur 1,3 A.
-2. **Treiber statt Operationsverstärker.** Der TL084 führt seine Versorgung
-   einseitig auf 20 V und liefert am Ausgang nur 3 V bis 17 V. Damit bekommt der
-   P-Kanal nie 20 V ans Gate und der N-Kanal nie 0 V: **beide sperren nicht sicher**.
-   Der LMC6484 aus derselben Bibliothek hat Rail-to-Rail-Ausgänge bei gleichem
+2. **Treiber statt Operationsverstärker.** Der TL084 läuft hier einseitig auf
+   20 V; das Datenblatt garantiert dafür nur etwa 3 V bis 17 V am Ausgang. Dann
+   bleibt am P-Kanal ein Gate-Source-Abstand von rund 3 V, und seine
+   Schwellspannung liegt bei 3,19 V — sicher gesperrt ist er damit nicht mehr.
+   Im Schaltbild fällt das nicht auf, weil das Simulationsmodell der Bibliothek
+   bis 1,5 V und 18,5 V aussteuert und die Flanken nur langsam werden. Der
+   LMC6484 aus derselben Bibliothek hat Rail-to-Rail-Ausgänge bei gleichem
    DIP-14-Pinout und behebt das ohne Umverdrahten.
 3. **Gate-Widerstände.** Im ganzen Projekt liegt kein einziger Widerstand an einem
    Gate. 10 Ω in Reihe und 10 kΩ Gate-Source sind Pflicht, sonst schwingt die
