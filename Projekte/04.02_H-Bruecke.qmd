@@ -38,7 +38,7 @@ Für die Erklärung der Funktionsweise werden die MOSFET's durch gedachte Schalt
 
 ![Ersatzschaltbild H-Brücke mit Schaltern ](Grafiken/Hbruecke/MitSchaltern.png){#fig-H-BrueckeMS}
 
-$S_1, S_2, S_ 3$ und $S_4$ stellen dabei Potentiale dar. Zur Erinnerung, ein MOSFET schaltet, wenn die Spannung zwischen Gate und Source, $U_{GS}$, die Threshold-Spannung $U_{GS,Threshold}$ überschreitet. 
+$S_1, S_2, S_3$ und $S_4$ sind dabei die Schalter, die den MOSFET ersetzen. Zur Erinnerung, ein MOSFET schaltet, wenn die Spannung zwischen Gate und Source, $U_{GS}$, die Threshold-Spannung $U_{GS,Threshold}$ überschreitet. 
 
 Der Trick ist, den Stromfluss durch den Motor für Rechtslauf und Linkslauf umzukehren. Dies gelingt wie folgt.
 
@@ -250,11 +250,11 @@ Die Tabellen stimmen überein. Die Gleichungen sind somit richtig.
 
 ### Schaltung
 Die Logik kann mit verschiedenen Technologien umgesetzt werden. Hier wurde eine Lösung mittels TTL Gattern gewählt. Die Schaltung ist in @fig-LogikSchaltung dargestellt. In einer modernen Anwendung würde die Logik mittels Mikrocontroller realisiert werden. 
-Software technisch bieten hier Quartus oder PSoC Creator Lösungen an. In Quartus lässt sich die Logik auch simulieren.
+In KiCad lässt sich die Logik direkt mit dem eingebauten Simulator prüfen, ohne ein weiteres Werkzeug.
 
 
 ::: {.callout-note}
-Für die Simulation von hierarchischen Designs in Altium muss im *Simulation Dashboard* von *Document* auf *Project* umgestellt werden.
+In KiCad wird immer das ganze Projekt simuliert: Der Simulator wertet die Netliste ab dem Wurzelblatt aus, die Unterschaltpläne kommen über ihre Blattanschlüsse mit. Die Simulationsanweisung steht als Text im Schaltplan.
 :::
 
 ::: {.callout-note}
@@ -295,14 +295,14 @@ display(logicparse(S4string, outlabel='$S4$'))
 -->
 
 
-![Logikschaltung mit TTL ](Grafiken/Hbruecke/LogicCirciut.png){#fig-LogikSchaltung}
+![Steuerlogik mit 74LS-Gattern ](Grafiken/Hbruecke/H-Bridge_ControlLogic.svg){#fig-LogikSchaltung}
 
 Mittels Simulation kann die Funktion der Schaltung überprüft werden. Dazu wird der zeitliche Verlauf mit der Wahrheitstabelle verglichen. Stimmen die Signale überein, ist die Schaltung richtig.  
 
 #### Von der Simulation zur Abbildung {#sec-Sim2Abbildung}
 
 Die Kurven in diesem Kapitel sind keine Bildschirmfotos des Simulatorfensters.
-Altium schreibt die Transientenanalyse als CSV-Datei, der Kapitelcode liest diese
+KiCad schreibt die Transientenanalyse als CSV-Datei, der Kapitelcode liest diese
 Datei und zeichnet die Kurven bei jedem Rendern neu. Abbildung und Datenbestand
 gehören damit zusammen: Ändert sich die Simulation, ändert sich die Kurve mit,
 ohne dass jemand ein Bild austauscht. Die Regel dahinter steht in
@@ -428,7 +428,7 @@ Die H-Brücke besteht aus P-Kanal MOSFETs und N-Kanal MOSFETs. MOSFETs werden ü
 ### Umsetzung für die Simulation
 Diese Pegelanpassung lässt sich einfach mit OPVs realisieren. Durch die Slew-Rate der OPVs entstehen dabei aber deutliche Verluste bei jedem Schaltvorgang. Für die Funktion und Simulation wird trotz der Nachteile diese Lösung gewählt. Wichtig ist dabei, dass die OPVs Ausgangsspannungen deutlich unter bzw. deutlich über der Threshholdspannung der MOSFETs ausgeben.  
 
-![Pegelanpassung mit OPV ](Grafiken/Hbruecke/OPV-Schaltung.png){#fig-OPV-Schaltung}
+![Pegelanpassung mit TL084 und Leistungsstufe ](Grafiken/Hbruecke/H-Bridge_PowerStage.svg){#fig-OPV-Schaltung}
 
 ### Umsetzung in der Praxis
 Wird eine H-Brücke in der Praxis verwendet, wird eine integrierte oder teilintegrierte Lösung, sogenannte H-Brückentreiber, gewählt. 
@@ -441,7 +441,7 @@ Folgende Lösungen und viele andere von verschiedenen Herstellern, sind verfügb
 Im Datenblatt der Bauteile sind Anwendungsbeispiele und *Application Notes* zu finden. Diese sind eine gute Quelle für die Entwicklung der Schaltungen.
 
 ## Funktionsüberpürfung der H-Brücke
-Will man nun die Funktion der H-Brücke simulieren, muss die Logikschaltung mit der Pegelanpassung, die H-Brücke und das Motormodel zusammengeführt werden. Die Schaltung ist in @fig-TopSheet dargestellt. Der Motor kann über das einfache Modell @fig-SimpleMotorModel simuliert werden. Das erweiterte Modell @fig-ExtendedMotorModel liefert auch Informationen über die Drehzahl und das Massenträgheitsmoment, damit kann auch der Bremsvorgang betrachtet werden.
+Will man nun die Funktion der H-Brücke simulieren, muss die Logikschaltung mit der Pegelanpassung, die H-Brücke und das Motormodel zusammengeführt werden. Die Schaltung ist in @fig-TopSheet dargestellt. Das Motormodell liegt als ein Symbol auf dem Wurzelblatt; es liefert neben dem Ankerstrom auch Drehzahl und Drehmoment, damit lässt sich auch der Bremsvorgang beurteilen.
 
 Das Motormodell bildet eine echte Gleichstrommaschine ab, kein Rechenbeispiel: Ankerwiderstand, Ankerinduktivität, EMK-Konstante, Drehmomentkonstante und Trägheit stammen aus dem Datenblatt des maxon RE 25, 12 V, Bestellnummer 118743 [@MaxonRE25].
 
@@ -458,11 +458,7 @@ Das Motormodell bildet eine echte Gleichstrommaschine ab, kein Rechenbeispiel: A
 
 Die Parameter passen zueinander: Die mechanische Zeitkonstante $\tau_\mathrm{m} = J R_A / (K_T K_E)$ ergibt 4,26 ms, das Datenblatt nennt 4,25 ms. Der Parallelzweig des Modells (`Rp`, `Lp`) ist bei einer echten Maschine nicht vorhanden und liegt deshalb mit `Rp=1G` offen.
 
-![Zusammengeführte Schaltung ](Grafiken/Hbruecke/TopSheet.png){#fig-TopSheet}  
-
-![Einfaches Motormodell ](Grafiken/Hbruecke/SimpleMotorModel.png){#fig-SimpleMotorModel height=50%}
-
-![Erweitertes Motormodell, @MotorModel ](Grafiken/Hbruecke/AdvancedMotorModel.png){#fig-ExtendedMotorModel width=80%}
+![Zusammengeführte Schaltung ](Grafiken/Hbruecke/H-Bridge_TopSheet.svg){#fig-TopSheet}  
 
 Nun können die Betriebszustände simuliert werden. Die Simulation ist in @fig-BridgeSim dargestellt. Die Simulation zeigt, dass die H-Brücke wie gewünscht funktioniert. Die Drehzahl lässt sich mittels PWM verändern. Die Drehrichtung lässt sich mittels Direction ändern. Die Bremsfunktion lässt sich mittels brake aktivieren. Beide Abbildungen stammen aus je einer eigenen Exportdatei, aufgebaut wie in @sec-Sim2Abbildung; die Spalten und die daraus gezeichneten Größen stehen in @tbl-Simulationsdaten. 
 
@@ -489,6 +485,48 @@ QBookHelpers.trans_plot(simulationen['bruecke_pwm']['datei'], simulationen['brue
 ```
 Simulation Brücke  Linkslauf, Rechtslauf und Bremsen mit PWM
 :::
-## PWM und induktive Lasten
+## Von der Simulation zur realen Schaltung
 
-**To Be Continued**
+Die Simulation zeigt, dass die Logik und die Betriebsarten stimmen. Sie zeigt nicht,
+dass die Schaltung halten würde: Ein Datenblatt eines integrierten H-Brückentreibers
+nennt Größen, die im Entwurf fehlen. Der DRV8871 von Texas Instruments ist ein
+Vergleichsmaßstab fuer eine kleine Bruecke [@DRV8871]:
+
+| Groesse | DRV8871 (Datenblatt) | diese Simulation |
+|---|---|---|
+| Durchlasswiderstand | 565 mΩ gesamt (High- und Lowside) | 4 x IRF540N/IRF9540N, je 44 bzw. 117 mΩ bei 10 V Gatehub |
+| Versorgung | 6,5 V bis 45 V, verpolgeschuetzt | 20 V, ohne Verpolschutz |
+| Schutzfunktionen | Unterspannung, Ueberstrom, Uebertemperatur, automatische Rueckkehr | keine |
+| Diagnose | Fehlerausgang, Strommessung ueber Shunt | keine |
+| Ansteuerung | zwei Logikeingaenge, interne Totzeit | TL084 als Pegelwandler, ohne Totzeit |
+
+Aus dem Vergleich folgt, was fuer eine echte Bruecke zusaetzlich noetig ist. Die
+Punkte sind nach Aufwand geordnet und mit den Bauteilen der Schulbibliothek machbar:
+
+1. **Versorgung auf 12 V.** Der Motor ist ein 12-V-Typ (maxon RE 25), die Simulation
+   faehrt ihn mit 20 V. Das kostet Lebensdauer, treibt den Rippel auf 2,1 A und die
+   Verluste um rund 40 % nach oben.
+2. **Treiber statt Operationsverstaerker.** Der TL084 fuehrt seine Versorgung
+   einseitig auf 20 V und liefert am Ausgang nur 3 V bis 17 V. Damit bekommt der
+   P-Kanal nie 20 V ans Gate und der N-Kanal nie 0 V: **beide sperren nicht sicher**.
+   Der LMC6484 aus derselben Bibliothek hat Rail-to-Rail-Ausgaenge bei gleichem
+   DIP-14-Pinout und behebt das ohne Umverdrahten.
+3. **Gate-Widerstaende.** Im ganzen Projekt liegt kein einziger Widerstand an einem
+   Gate. 10 Ω in Reihe und 10 kΩ Gate-Source sind Pflicht, sonst schwingt die
+   Flanke mit 71 nC Gate-Ladung bis an die 20-V-Grenze.
+4. **Freilauf bewusst fuehren.** Diese Simulation laesst bewusst nur die unteren
+   Schalter takten, der Strom laeuft in der Pause ueber den oberen Schalter und die
+   Gegenkoerperdiode. Ohne diese Massnahme fuehrt der Strom ueber zwei Dioden und
+   setzt rund 7 W in Waerme um statt etwa 1 W.
+5. **Schutz und Diagnose.** Ueberstrom, Uebertemperatur, Unterspannung und ein
+   Fehlerausgang fehlen vollstaendig. Genau diese Punkte sind der Grund, in der
+   Praxis einen Treiber-IC wie @DriverTLE7182EM, @LogicDriverL99H02 oder
+   @LogicDriverBridgeIFX9201SG einzusetzen, wie in @sec-Richtlinien-Leiterplatte
+   gefordert.
+
+Was noch fehlt, um daraus eine Platine zu machen: ein Schaltplan mit Treiber-IC,
+Gate-Widerstaenden, Bulk-Kondensator, Shunt und Steckverbinder, dazu Fussabdruecke,
+Layout mit kurzen Gate-Schleifen und breiten Versorgungsbahnen, Designregelpruefung
+und eine 3D-Kontrolle. Das ist ein eigenes Projekt und steht noch aus; die
+Simulationsdateien und das KiCad-Projekt dieses Kapitels liegen unter
+`Projekte/KiCad/H-Bridge`.
