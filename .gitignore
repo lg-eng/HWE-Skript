@@ -16,3 +16,9 @@ bfg.jar
 *_files/
 
 /.venv/
+
+#die KiCad-Projekte liegen außerhalb des Repos (01_Unterlagen/HWE/4_HEL)
+Projekte/KiCad/
+*.kicad_sch
+*.kicad_pro
+*.kicad_prl

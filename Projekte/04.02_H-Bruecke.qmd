@@ -308,11 +308,18 @@ gehören damit zusammen: Ändert sich die Simulation, ändert sich die Kurve mit
 ohne dass jemand ein Bild austauscht. Die Regel dahinter steht in
 @sec-Richtlinien-Simulation.
 
-Schaltplan und Kurven stammen aus demselben Projekt unter
-`Projekte/KiCad/H-Bridge`: Die Abbildungen sind SVG-Exporte der drei Blätter, die
-Kurven der Export der Netzliste, die KiCad zum Simulieren verwendet. Es gibt
-deshalb keine zweite Datenquelle, aus der ein Bild oder eine Kurve stammen
-könnte — beide ändern sich nur, wenn sich das Projekt ändert.
+Schaltplan und Kurven stammen aus demselben KiCad-Projekt `H-Bridge`: Die
+Abbildungen sind SVG-Exporte der Blätter, die Kurven der Export der Netzliste,
+die KiCad zum Simulieren verwendet. Es gibt deshalb keine zweite Datenquelle, aus
+der ein Bild oder eine Kurve stammen könnte — beide ändern sich nur, wenn sich
+das Projekt ändert.
+
+Die KiCad-Projekte liegen nicht in diesem Repository, sondern im Materialordner
+`01_Unterlagen/HWE/4_HEL/02_Brückenschaltung`; hier liegen nur die exportierten
+Abbildungen und Messdaten. Die Abbildungen zeigen die Zeichnung und den Text des
+Blattes, aber keinen Blattrahmen: Der Export lässt Rahmen und Schriftfeld weg
+(`--exclude-drawing-sheet`) und schneidet den `viewBox` auf den gezeichneten
+Inhalt plus 2 mm zu (`export_sheets.py` im selben Materialordner).
 
 Die Datei hat vier Eigenschaften, die man beim Lesen der Beispiele braucht:
 Semikolon als Spaltentrenner, Dezimalkomma, die Zeit in der Spalte `time` in
@@ -610,7 +617,7 @@ den Werten des Versuchs sind das $238\ \text{µH} \cdot 1{,}76\ \text{A} =
 Strom nehmen kann.
 
 Am deutlichsten zeigt das ein einzelner Schalter statt einer ganzen Brücke. Die
-beiden Blätter in `Projekte/KiCad/Freilauf-Test` enthalten denselben Aufbau,
+beiden Blätter im Projekt `Freilauf-Test` enthalten denselben Aufbau,
 einmal mit und einmal ohne Freilaufdiode (@fig-FreilaufAufbau und
 @fig-FreilaufAufbauOhne); das Motormodell ist dasselbe wie in diesem Kapitel
 ($R_A = 2{,}18\,\Omega$, $L_A = 238$ µH). Der Schalter arbeitet an 12 V mit 100 Hz
@@ -735,5 +742,5 @@ Was noch fehlt, um daraus eine Platine zu machen: ein Schaltplan mit Treiber-IC,
 Gate-Widerständen, Bulk-Kondensator, Shunt und Steckverbinder, dazu Fußabdrücke,
 Layout mit kurzen Gate-Schleifen und breiten Versorgungsbahnen, Designregelprüfung
 und eine 3D-Kontrolle. Das ist ein eigenes Projekt und steht noch aus; die
-Simulationsdateien und das KiCad-Projekt dieses Kapitels liegen unter
-`Projekte/KiCad/H-Bridge`.
+Messdaten liegen in `Projekte/Grafiken/HBruecke`, das KiCad-Projekt im
+Materialordner `01_Unterlagen/HWE/4_HEL/02_Brückenschaltung`.
