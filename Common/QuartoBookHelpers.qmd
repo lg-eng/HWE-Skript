@@ -26,6 +26,22 @@ from sympy.abc import s
 from sympy.physics.control.control_plots import bode_plot
 
 
+#not as an overbar instead of \neg, to match the schematics and the other chapters
+from sympy.printing.latex import LatexPrinter
+
+
+def _print_not(self, e):
+    from sympy.logic.boolalg import Equivalent, Implies
+    if isinstance(e.args[0], Equivalent):
+        return self._print_Equivalent(e.args[0], r'\not\Leftrightarrow')
+    if isinstance(e.args[0], Implies):
+        return self._print_Implies(e.args[0], r'\not\Rightarrow')
+    return r'\overline{%s}' % self._print(e.args[0])
+
+
+LatexPrinter._print_Not = _print_not
+
+
 def _tick_text(value):
     #decimal comma, no trailing zeros, thousands in groups of three
     text = f'{value:.6f}'.rstrip('0').rstrip('.')

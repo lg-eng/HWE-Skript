@@ -129,7 +129,7 @@ display(Markdown(dfS2S4.to_markdown(index=False,tablefmt="github", colalign=["ce
 Mittels KV-Diagram oder Boolescher Algebra kann aus der Wahrheitstabelle die einfachste Boolesche Gleichung ermittelt werden. 
 
 ::: {.callout-note}
-$\bar{A} = \neg A$
+Der Überstrich bedeutet NICHT: $\overline{A}$ ist 1, wenn $A$ gleich 0 ist.
 :::  
 
 ```{python}
@@ -248,22 +248,28 @@ display(Markdown(df2.to_markdown(index=False,tablefmt="github", colalign=["cente
 
 Die Tabellen stimmen überein. Die Gleichungen sind somit richtig.
 
-Die vier Gleichungen stehen hier als Produkt von Summen: jeder Ausgang ist ein UND
-aus ODER-Gliedern. Diese Form ist für die Schaltung die günstigere, weil alle vier
-Ausgänge den Faktor `E` tragen. Ein UND-Gatter mit `E` am Ausgang genügt deshalb
-für die Freigabe, und die invertierten Signale `¬B` und `¬D` werden von allen
-Zeilen gemeinsam benutzt — zwei Inverter reichen für den ganzen Plan. Die
-Schaltung in @fig-LogikSchaltung ist genau so aufgebaut: erst die ODER-Stufe,
-dann ein UND, zuletzt das UND mit `E`.
+Die vier Gleichungen haben zwei verschiedene Formen. `S2` und `S4` sind Produkte
+von Summen: je zwei ODER-Glieder, ein UND, zuletzt das UND mit `E`. `S1` und `S3`
+bestehen aus nur drei Faktoren und kommen ohne ODER-Glied aus. Das ODER mit `B`
+macht aus dem getakteten Signal ein statisches: Mit `B = 1` steht der Ausgang
+dauernd auf 1, unabhängig von PWM — das ist der Bremsbetrieb. Gemeinsam ist allen
+vier Zeilen der Faktor `E` am Ende, deshalb genügt für die Freigabe je ein
+UND-Gatter mit `E`. Die invertierten Signale `¬B` und `¬D` erzeugt je ein Inverter
+und stellt sie als Netz `nB` bzw. `nD` allen Zeilen zur Verfügung — zwei Inverter
+reichen für den ganzen Plan. Die Schaltung in @fig-LogikSchaltung folgt dieser
+Einteilung: Die Spalte *Stufe 1: ODER* bleibt bei `S1` und `S3` leer, Stufe 2
+verknüpft die beiden Summen bzw. Faktoren, Stufe 3 ist das UND mit `E`.
 
 ### Schaltung
 Die Logik kann mit verschiedenen Technologien umgesetzt werden. Hier wurde eine Lösung mittels TTL Gattern gewählt. Die Schaltung ist in @fig-LogikSchaltung dargestellt. In einer modernen Anwendung würde die Logik mittels Mikrocontroller realisiert werden. 
 Vier Bausteine genügen: ein 74LS04 für die beiden Inverter, zwei 74LS08 für die
-UND-Verknüpfungen und ein 74LS32 für die ODER-Stufe. Jeder Ausgang hat seine
-eigene Zeile mit drei Stufen — ODER, UND und zuletzt das UND mit `E`. Geführt
-werden die Signale über Netznamen statt über lange Leitungen; das hält den Plan
-kreuzungsarm, am Netz selbst ändert es nichts. Die Gleichungen und die
-Zuordnungstabelle stehen als Text auf dem Blatt.
+UND-Verknüpfungen und ein 74LS32 für die ODER-Stufe. Jeder Ausgang hat seine eigene
+Zeile: `S1` und `S3` brauchen zwei Gatter, `S2` und `S4` drei, weil bei ihnen die
+ODER-Stufe dazukommt. Damit sind die vier UND-Gatter der beiden 74LS08 und die vier
+ODER-Gatter des 74LS32 voll belegt. Geführt werden die Signale über Netznamen statt
+über lange Leitungen; das hält den Plan kreuzungsarm, am Netz selbst ändert es
+nichts. Die Gleichungen, je eine Notiz dazu und die Zuordnungstabelle
+(*Signalbeschreibung*) stehen als Text auf dem Blatt.
 In KiCad lässt sich die Logik direkt mit dem eingebauten Simulator prüfen, ohne ein weiteres Werkzeug.
 
 
