@@ -634,7 +634,7 @@ $$\int_{t_1}^{t_2} u_L \,\mathrm{d}t = L_A \left( i(t_2) - i(t_1) \right).$$
 Vorgegeben ist damit die Fläche unter der Spannung, nicht die Spannung selbst. Mit
 den Werten des Versuchs sind das $238\ \text{µH} \cdot 1{,}76\ \text{A} =
 0{,}42\ \text{mVs}$ — der Verkettungsfluss, der abgebaut werden muss. Ob daraus
-11 V über 40 µs oder 500 V über 3 µs werden, entscheidet allein der Weg, den der
+11 V über 40 µs oder 560 V über 3 µs werden, entscheidet allein der Weg, den der
 Strom nehmen kann.
 
 Am deutlichsten zeigt das ein einzelner Schalter statt einer ganzen Brücke. Die
@@ -654,24 +654,45 @@ Die Diode übernimmt den Strom, und der Schaltknoten steigt nur auf
 $U_B + U_F \approx 12{,}5$ V, also um die Flussspannung der 1N5818 über die
 Versorgungsspannung. Die Wicklung sieht damit $-0{,}5$ V. Abgebaut wird der Strom
 trotzdem schnell, weil ihr eigener Widerstand und die Gegenspannung der
-weiterlaufenden Maschine mitwirken: Die Kurve fällt mit
-$\mathrm{d}i/\mathrm{d}t \approx -46$ kA/s, das entspricht
-$u_L = L_A \, \mathrm{d}i/\mathrm{d}t \approx -11$ V, und ist nach etwa 40 µs auf
-null. Danach fällt der Knoten auf $U_B - u_\mathrm{emf} \approx 4$ V: Die Maschine
-läuft weiter, die Diode sperrt. Die Energie $\frac{1}{2} L_A I^2 = 0{,}37$ mJ setzt
-sich dabei in Diode, Wicklung und Maschine um.
+weiterlaufenden Maschine mitwirken: Die Kurve fällt anfangs mit
+$\mathrm{d}i/\mathrm{d}t \approx -49$ kA/s, das entspricht
+$u_L = L_A \, \mathrm{d}i/\mathrm{d}t \approx -11{,}7$ V, und erreicht nach etwa
+41 µs null. Danach fällt der Knoten auf $U_B - u_\mathrm{emf} \approx 3{,}8$ V: Die
+Maschine läuft weiter, die Diode sperrt. Die Energie
+$\frac{1}{2} L_A I^2 = 0{,}37$ mJ setzt sich dabei in Diode, Wicklung und Maschine
+um.
 
 **Ohne Freilaufdiode** (@fig-FreilaufOhneDiode). Derselbe Strom, aber kein Weg:
 Die Fläche von 0,42 mVs muss jetzt in der kurzen Zeit zusammenkommen, in der die
-Kapazität des Transistors den Strom übernimmt. Bei 2,8 µs wären das im Mittel
-150 V; die Spannung steigt aber nicht linear, sondern läuft in eine Spitze von
-506 V. Die Fläche unter der Messkurve, $\frac{1}{2} \cdot 506\ \text{V} \cdot
-2{,}8\ \text{µs} \approx 0{,}7$ mVs, ist größer als $L_A I$ — der Überschuss ist
-die Ladung, die in der Kapazität bleibt, bevor der Strom null ist. 506 V sind das
-Fünffache der Sperrspannung von 100 V, die der IRF540N verträgt. Die Kurve
-beschreibt keinen Betriebszustand, sondern das Ende des Bauteils: In Wirklichkeit
-bricht der MOSFET vorher durch, und die restliche Energie heizt den Kristall
-schlagartig auf.
+Kapazität des Transistors den Strom übernimmt. Verteilt auf die 2,9 µs bis zur
+Spitze wären das im Mittel 150 V; die Spannung steigt aber nicht linear, sondern
+läuft in eine Spitze von 561 V. Wie hoch sie kommt, folgt aus der Energie: Die
+Wicklung gibt $\frac{1}{2} L_A I^2$ ab, und diese Energie steckt danach im
+Schaltknoten, $\frac{1}{2} C u^2 = \frac{1}{2} L_A I^2$, also
+
+$$u = I \sqrt{\frac{L_A}{C}} = 1{,}76\ \text{A} \cdot
+\sqrt{\frac{238\ \text{µH}}{2{,}3\ \text{nF}}} \approx 565\ \text{V}.$$
+
+Die wirksame Kapazität von 2,3 nF ist ein Parameter des MOSFET-Modells
+($C_\mathrm{gd}$ und $C_\mathrm{ds}$), keine Angabe aus der Schaltung; mit ihr
+trifft die Rechnung die simulierten 561 V auf wenige Prozent. Die Fläche unter der
+Messkurve, über $U_B$ integriert 0,48 mVs, ist etwas größer als $L_A I$, weil
+während der 3 µs auch der Wicklungswiderstand und die Gegenspannung der Maschine
+wirken. 561 V sind das 5,6-Fache der Sperrspannung von 100 V, die der IRF540N
+verträgt. Die Kurve beschreibt keinen Betriebszustand, sondern das Ende des
+Bauteils: In Wirklichkeit bricht der MOSFET vorher durch, und die restliche
+Energie heizt den Kristall schlagartig auf.
+
+::: {.callout-note}
+Die Spitze ist nur 2,9 µs breit, und genau daran scheitert eine zu grobe
+Schrittweite: Mit der früheren Einstellung `.tran 2u 100m 0 2u` — 2 µs maximale
+Schrittweite, also zwei Punkte über der ganzen Flanke — blieb sie bei 506 V
+stecken. Beide Blätter rechnen deshalb mit `.tran 2u 100m 0 25n`: 25 ns ergeben
+561 V, 10 ns und 1 ns ergeben 562 V, der Wert ist damit auf ein halbes Prozent
+genau. Der Fall mit Diode braucht diese Auflösung nicht — zwischen 2 µs und 10 ns
+ändert er sich um weniger als ein Prozent —, die Einstellung ist in beiden
+Blättern aber dieselbe, damit sich die Läufe nur in der Diode unterscheiden.
+::: 
 
 Die Diode schaltet den Strom also nicht ab, sie kommutiert ihn: sie gibt ihm einen
 Weg mit kleiner Spannung. Genau das macht in der H-Brücke der obere Transistor,
