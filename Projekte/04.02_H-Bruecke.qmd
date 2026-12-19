@@ -38,7 +38,7 @@ Für die Erklärung der Funktionsweise werden die MOSFET's durch gedachte Schalt
 
 ![Ersatzschaltbild H-Brücke mit Schaltern ](Grafiken/Hbruecke/MitSchaltern.png){#fig-H-BrueckeMS}
 
-$S_1, S_2, S_3$ und $S_4$ sind dabei die Schalter, die den MOSFET ersetzen. Zur Erinnerung, ein MOSFET schaltet, wenn die Spannung zwischen Gate und Source, $U_{GS}$, die Threshold-Spannung $U_{GS,Threshold}$ überschreitet. 
+$S_1, S_2, S_3$ und $S_4$ sind dabei die Schalter, die den MOSFET ersetzen. Zur Erinnerung, ein MOSFET schaltet, wenn die Spannung zwischen Gate und Source, $U_{GS}$, die Schwellenspannung $U_{GS,\mathrm{Threshold}}$ überschreitet. 
 
 Der Trick ist, den Stromfluss durch den Motor für Rechtslauf und Linkslauf umzukehren. Dies gelingt wie folgt.
 
@@ -327,8 +327,8 @@ Die Datei trennt mit Semikolon, schreibt Dezimalkomma, führt die Zeit in der Sp
 `time` in Sekunden und für jede Größe eine Spalte mit dem Netznamen aus der
 Netzliste, `v(...)` für Spannungen und `i(...)` für Ströme. Abgeleitet sind
 `v(motor)` als Differenz der beiden Brückenausgänge sowie `i(motor)` und `w(motor)`
-aus den Beobachtungsanschlüssen des Motormodells, das 1 V = 1 A und 1 V = 1 rad/s
-liefert.
+aus den Messausgängen des Motormodells, die 1 V = 1 A und 1 V = 1 rad/s
+liefern.
 
 Zwei Zuordnungen im Code verbinden Datei und Diagramm: `simulationen` gibt jeder
 Exportdatei ihre Spalten und deren Teilbild, `labels` jeder Spalte Größenzeichen,
@@ -452,7 +452,7 @@ QBookHelpers.trans_plot(simulationen['logik']['datei'], simulationen['logik']['s
 ```
 Simulation Logikschaltung mit TTL
 :::
-Der Signallaufplan enthält die Kombinationen, die der Testlauf durchfährt; alle
+Das Zeitdiagramm enthält die Kombinationen, die der Testlauf durchfährt; alle
 stimmen mit der Wahrheitstabelle überein. Somit ist davon auszugehen, dass die
 TTL-Schaltung korrekt umgesetzt wurde.
 
@@ -782,7 +782,7 @@ In den Datenblättern dieser Bauteile stehen Anwendungsbeispiele und *Applicatio
 Sie sind die beste Quelle für die eigene Schaltung.
 
 Was noch fehlt, um daraus eine Platine zu machen: ein Schaltplan mit Treiber-IC,
-Gate-Widerständen, Bulk-Kondensator, Shunt und Steckverbinder, dazu Fußabdrücke,
-Layout mit kurzen Gate-Schleifen und breiten Versorgungsbahnen, Designregelprüfung
-und eine 3D-Kontrolle. Das ist ein eigenes Projekt und steht noch aus; die
-Messdaten liegen bei den Abbildungen dieses Kapitels.
+Gate-Widerständen, Bulk-Kondensator, Shunt und Steckverbinder, dazu Footprints,
+Layout mit kurzen Gate-Schleifen und breiten Versorgungsbahnen,
+Designregelprüfung (DRC) und eine 3D-Ansicht. Das ist ein eigenes Projekt und
+steht noch aus; die Messdaten liegen bei den Abbildungen dieses Kapitels.
