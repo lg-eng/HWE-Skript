@@ -23,8 +23,7 @@ Bei den ersten beiden Punkten soll es möglich sein, die Drehzahl mittels *Puls-
 
 **Hilfestellung**  
 
-[Video: Hierarchisches Design](https://htlanichstrasse.sharepoint.com/:v:/s/HWE_G1_GoetL_4CHEL_2324/EZasQb_YxYJFhKNIHozMHHEBL6wJfvGr8gDUHmqqvegymg?e=bt8iiY&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D)  
-[Altium Hilfe: Multi-sheet & Hierarchical Designs in Altium Designer](https://www.altium.com/documentation/altium-designer/multi-sheet-multi-channel-design?version=22)
+[KiCad Hilfe: Mehrere Blätter und hierarchische Schaltpläne](https://docs.kicad.org/10.0/en/eeschema/eeschema.html#hierarchical-schematics)
 
 ## Beschreibung der H-Brücke  
 
@@ -443,6 +442,21 @@ Im Datenblatt der Bauteile sind Anwendungsbeispiele und *Application Notes* zu f
 
 ## Funktionsüberpürfung der H-Brücke
 Will man nun die Funktion der H-Brücke simulieren, muss die Logikschaltung mit der Pegelanpassung, die H-Brücke und das Motormodel zusammengeführt werden. Die Schaltung ist in @fig-TopSheet dargestellt. Der Motor kann über das einfache Modell @fig-SimpleMotorModel simuliert werden. Das erweiterte Modell @fig-ExtendedMotorModel liefert auch Informationen über die Drehzahl und das Massenträgheitsmoment, damit kann auch der Bremsvorgang betrachtet werden.
+
+Das Motormodell bildet eine echte Gleichstrommaschine ab, kein Rechenbeispiel: Ankerwiderstand, Ankerinduktivität, EMK-Konstante, Drehmomentkonstante und Trägheit stammen aus dem Datenblatt des maxon RE 25, 12 V, Bestellnummer 118743 [@MaxonRE25].
+
+| Größe | Zeichen | Datenblatt | im Modell |
+|---|---|---|---|
+| Ankerwiderstand | $R_A$ | 2,18 Ω | `Ra=2.18` |
+| Ankerinduktivität | $L_A$ | 0,238 mH | `La=238u` |
+| Drehmomentkonstante | $K_T$ | 23,5 mN·m/A | `Kt=23.5m` |
+| EMK-Konstante | $K_E$ | 23,5 mV·s/rad (aus 406 min⁻¹/V) | `Ke=23.5m` |
+| Rotorträgheit | $J$ | 10,8 g·cm² = 1,08·10⁻⁶ kg·m² | `J=1.08u` |
+| viskose Reibung | $B$ | 1,22·10⁻⁶ N·m·s/rad (aus 26,3 mA Leerlaufstrom) | `Bfric=1.22u` |
+
+: Parameter des Motormodells aus dem Datenblatt des maxon RE 25 {#tbl-Motorparameter}
+
+Die Parameter passen zueinander: Die mechanische Zeitkonstante $\tau_\mathrm{m} = J R_A / (K_T K_E)$ ergibt 4,26 ms, das Datenblatt nennt 4,25 ms. Der Parallelzweig des Modells (`Rp`, `Lp`) ist bei einer echten Maschine nicht vorhanden und liegt deshalb mit `Rp=1G` offen.
 
 ![Zusammengeführte Schaltung ](Grafiken/Hbruecke/TopSheet.png){#fig-TopSheet}  
 
