@@ -499,7 +499,9 @@ Drei Wege führen aus der Notlösung:
    Basisstrom. Das ist die billigste Lösung und bleibt bei der Handverdrahtung,
    verlangt aber weiterhin eine eigene Pegelanpassung für den P-Kanal.
 2. **Gate-Treiber-IC.** Ein Baustein mit eigenem Gegentakt-Ausgang, 1 … 9 A
-   Spitzenstrom, Unterspannungssperre und meist einer Totzeit. Er ersetzt
+   Spitzenstrom, Unterspannungssperre und meist einer Totzeit — etwa der UCC27714
+   von Texas Instruments
+   ([Datenblatt](https://www.ti.com/lit/ds/symlink/ucc27714.pdf)). Er ersetzt
    Pegelanpassung und Endstufe in einem.
 3. **Integrierte Brücke.** Treiber und MOSFETs in einem IC, wie in
    @sec-Reale-Schaltung verglichen; dann entfällt die Ansteuerung als eigenes
