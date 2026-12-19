@@ -426,7 +426,7 @@ Die H-Brücke besteht aus P-Kanal MOSFETs und N-Kanal MOSFETs. MOSFETs werden ü
 | 5 V   | 0 V  |
 
 ### Umsetzung für die Simulation
-Diese Pegelanpassung lässt sich einfach mit OPVs realisieren. Durch die Slew-Rate der OPVs entstehen dabei aber deutliche Verluste bei jedem Schaltvorgang. Für die Funktion und Simulation wird trotz der Nachteile diese Lösung gewählt. Wichtig ist dabei, dass die OPVs Ausgangsspannungen deutlich unter bzw. deutlich über der Threshholdspannung der MOSFETs ausgeben.  
+Diese Pegelanpassung lässt sich einfach mit OPVs realisieren. Durch die Slew-Rate der OPVs entstehen dabei aber deutliche Verluste bei jedem Schaltvorgang. Für die Funktion und Simulation wird trotz der Nachteile diese Lösung gewählt. Wichtig ist dabei, dass die OPVs Ausgangsspannungen deutlich unter bzw. deutlich über der Schwellenspannung der MOSFETs ausgeben.  
 
 ![Pegelanpassung mit TL084 und Leistungsstufe ](Grafiken/Hbruecke/H-Bridge_PowerStage.svg){#fig-OPV-Schaltung}
 
@@ -440,7 +440,7 @@ Folgende Lösungen und viele andere von verschiedenen Herstellern, sind verfügb
 
 Im Datenblatt der Bauteile sind Anwendungsbeispiele und *Application Notes* zu finden. Diese sind eine gute Quelle für die Entwicklung der Schaltungen.
 
-## Funktionsüberpürfung der H-Brücke
+## Funktionsüberprüfung der H-Brücke
 Will man nun die Funktion der H-Brücke simulieren, muss die Logikschaltung mit der Pegelanpassung, die H-Brücke und das Motormodel zusammengeführt werden. Die Schaltung ist in @fig-TopSheet dargestellt. Das Motormodell liegt als ein Symbol auf dem Wurzelblatt; es liefert neben dem Ankerstrom auch Drehzahl und Drehmoment, damit lässt sich auch der Bremsvorgang beurteilen.
 
 Das Motormodell bildet eine echte Gleichstrommaschine ab, kein Rechenbeispiel: Ankerwiderstand, Ankerinduktivität, EMK-Konstante, Drehmomentkonstante und Trägheit stammen aus dem Datenblatt des maxon RE 25, 12 V, Bestellnummer 118743 [@MaxonRE25].
@@ -485,48 +485,92 @@ QBookHelpers.trans_plot(simulationen['bruecke_pwm']['datei'], simulationen['brue
 ```
 Simulation Brücke  Linkslauf, Rechtslauf und Bremsen mit PWM
 :::
+## PWM und induktive Lasten
+
+Die Drehzahl eines Gleichstrommotors folgt der mittleren Spannung am Anker. Statt
+diese Spannung stetig zu verstellen, wird in dieser Schaltung ein Schalter im Takt
+ein- und ausgeschaltet. Das Verhältnis von Einschaltzeit zu Periodendauer heißt
+Tastgrad $D$:
+
+$$D = \frac{t_\mathrm{ein}}{T}, \qquad \bar{U}_\mathrm{Motor} = D \cdot U_q$$
+
+Während der Einschaltzeit liegt die volle Spannung $U_q$ am Anker, während der
+Ausschaltzeit null, weil der obere Schalter den Strom weiterführt. Der Motor
+integriert das wegen seiner Ankerinduktivität: Der Strom steigt und fällt nur um
+
+$$\Delta I = \frac{U_q \, D \, (1-D)}{L_A \, f_\mathrm{PWM}}$$
+
+um seinen Mittelwert. Mit $U_q = 20$ V, $D = 0{,}5$, $L_A = 0{,}238$ mH und
+$f_\mathrm{PWM} = 10$ kHz sind das 2,1 A Spitze-Spitze. Kleiner wird die Welligkeit
+nur über eine höhere Frequenz oder eine größere Induktivität, nicht über den
+Tastgrad: Bei $D = 0{,}5$ ist sie am größten.
+
+Aus der Welligkeit folgt, in welchem Bereich die Schaltung sinnvoll arbeitet:
+
+* **Kontinuierlicher Betrieb:** Der Strom bleibt über die ganze Periode größer als
+  null. Der Motor sieht eine glatte Spannung, das Drehmoment ist gleichmäßig.
+* **Lückender Betrieb:** Bei kleinem Tastgrad oder kleiner Last fällt der Strom
+  jeweils auf null. Dann gilt $\bar{U}_\mathrm{Motor} = D \cdot U_q$ nicht mehr, die
+  Kennlinie wird nichtlinear und die Drehzahl lässt sich schlechter einstellen.
+
+Bei jeder Schaltfrequenz im Hörbereich, also bis etwa 16 kHz, geben die Wicklungen
+ein Pfeifen ab. In der Praxis wird deshalb oberhalb von 20 kHz getaktet. Die
+Simulation arbeitet mit 10 kHz, weil bei 20 kHz die Flanken im Zeitdiagramm von
+@fig-BridgeSimPWM nicht mehr zu erkennen wären.
+
+Induktive Lasten verlangen außerdem einen Freilaufweg. Der Ankerstrom kann nicht
+springen; schaltet der Schalter ab, während Strom fließt, entsteht ohne Freilaufweg
+eine Spannungsspitze, die den MOSFET zerstört. In der H-Brücke übernimmt den Strom
+der obere Schalter, weil hier nur die unteren getaktet werden; die Gegenkörperdiode
+führt ihn nur während der kurzen Totzeit, in der keiner der beiden eingeschaltet
+ist. Aus demselben Grund braucht ein Relais oder ein einzelner MOSFET eine
+Freilaufdiode.
+
 ## Von der Simulation zur realen Schaltung
 
 Die Simulation zeigt, dass die Logik und die Betriebsarten stimmen. Sie zeigt nicht,
 dass die Schaltung halten würde: Ein Datenblatt eines integrierten H-Brückentreibers
 nennt Größen, die im Entwurf fehlen. Der DRV8871 von Texas Instruments ist ein
-Vergleichsmaßstab fuer eine kleine Bruecke [@DRV8871]:
+Vergleichsmaßstab für eine kleine Brücke [@DRV8871]:
 
-| Groesse | DRV8871 (Datenblatt) | diese Simulation |
+| Größe | DRV8871 (Datenblatt) | diese Simulation |
 |---|---|---|
-| Durchlasswiderstand | 565 mΩ gesamt (High- und Lowside) | 4 x IRF540N/IRF9540N, je 44 bzw. 117 mΩ bei 10 V Gatehub |
-| Versorgung | 6,5 V bis 45 V, verpolgeschuetzt | 20 V, ohne Verpolschutz |
-| Schutzfunktionen | Unterspannung, Ueberstrom, Uebertemperatur, automatische Rueckkehr | keine |
-| Diagnose | Fehlerausgang, Strommessung ueber Shunt | keine |
-| Ansteuerung | zwei Logikeingaenge, interne Totzeit | TL084 als Pegelwandler, ohne Totzeit |
+| Durchlasswiderstand | 565 mΩ gesamt (High- und Lowside) | 4 × IRF540N/IRF9540N, je 44 bzw. 117 mΩ bei 10 V Gatehub |
+| Versorgung | 6,5 V bis 45 V, verpolgeschützt | 20 V, ohne Verpolschutz |
+| Schutzfunktionen | Unterspannung, Überstrom, Übertemperatur, automatische Rückkehr | keine |
+| Diagnose | Fehlerausgang, Strommessung über Shunt | keine |
+| Ansteuerung | zwei Logikeingänge, interne Totzeit | TL084 als Pegelwandler, ohne Totzeit |
 
-Aus dem Vergleich folgt, was fuer eine echte Bruecke zusaetzlich noetig ist. Die
+Aus dem Vergleich folgt, was für eine echte Brücke zusätzlich nötig ist. Die
 Punkte sind nach Aufwand geordnet und mit den Bauteilen der Schulbibliothek machbar:
 
 1. **Versorgung auf 12 V.** Der Motor ist ein 12-V-Typ (maxon RE 25), die Simulation
-   faehrt ihn mit 20 V. Das kostet Lebensdauer, treibt den Rippel auf 2,1 A und die
-   Verluste um rund 40 % nach oben.
-2. **Treiber statt Operationsverstaerker.** Der TL084 fuehrt seine Versorgung
+   fährt ihn mit 20 V. Damit dreht er rund zwei Drittel über Nenndrehzahl, und die
+   Stromwelligkeit wächst im selben Verhältnis. Sie folgt
+   $\Delta I = U_q \, D \, (1-D) / (L_A \, f_\mathrm{PWM})$; mit 20 V, $D = 0{,}5$,
+   $L_A = 0{,}238$ mH und 10 kHz Taktsignal sind das 2,1 A, bei 12 V nur 1,3 A.
+2. **Treiber statt Operationsverstärker.** Der TL084 führt seine Versorgung
    einseitig auf 20 V und liefert am Ausgang nur 3 V bis 17 V. Damit bekommt der
    P-Kanal nie 20 V ans Gate und der N-Kanal nie 0 V: **beide sperren nicht sicher**.
-   Der LMC6484 aus derselben Bibliothek hat Rail-to-Rail-Ausgaenge bei gleichem
+   Der LMC6484 aus derselben Bibliothek hat Rail-to-Rail-Ausgänge bei gleichem
    DIP-14-Pinout und behebt das ohne Umverdrahten.
-3. **Gate-Widerstaende.** Im ganzen Projekt liegt kein einziger Widerstand an einem
+3. **Gate-Widerstände.** Im ganzen Projekt liegt kein einziger Widerstand an einem
    Gate. 10 Ω in Reihe und 10 kΩ Gate-Source sind Pflicht, sonst schwingt die
    Flanke mit 71 nC Gate-Ladung bis an die 20-V-Grenze.
-4. **Freilauf bewusst fuehren.** Diese Simulation laesst bewusst nur die unteren
-   Schalter takten, der Strom laeuft in der Pause ueber den oberen Schalter und die
-   Gegenkoerperdiode. Ohne diese Massnahme fuehrt der Strom ueber zwei Dioden und
-   setzt rund 7 W in Waerme um statt etwa 1 W.
-5. **Schutz und Diagnose.** Ueberstrom, Uebertemperatur, Unterspannung und ein
-   Fehlerausgang fehlen vollstaendig. Genau diese Punkte sind der Grund, in der
+4. **Freilauf bewusst führen.** Diese Simulation lässt bewusst nur die unteren
+   Schalter takten, der Strom läuft in der Pause über den oberen Schalter und die
+   Gegenkörperdiode. Takten dagegen beide Schalter einer Halbbrücke gegeneinander,
+   führt der Strom über zwei Dioden, und es fällt die Summe beider Flussspannungen
+   ab statt des Durchlasswiderstands eines Kanals.
+5. **Schutz und Diagnose.** Überstrom, Übertemperatur, Unterspannung und ein
+   Fehlerausgang fehlen vollständig. Genau diese Punkte sind der Grund, in der
    Praxis einen Treiber-IC wie @DriverTLE7182EM, @LogicDriverL99H02 oder
    @LogicDriverBridgeIFX9201SG einzusetzen, wie in @sec-Richtlinien-Leiterplatte
    gefordert.
 
 Was noch fehlt, um daraus eine Platine zu machen: ein Schaltplan mit Treiber-IC,
-Gate-Widerstaenden, Bulk-Kondensator, Shunt und Steckverbinder, dazu Fussabdruecke,
-Layout mit kurzen Gate-Schleifen und breiten Versorgungsbahnen, Designregelpruefung
+Gate-Widerständen, Bulk-Kondensator, Shunt und Steckverbinder, dazu Fußabdrücke,
+Layout mit kurzen Gate-Schleifen und breiten Versorgungsbahnen, Designregelprüfung
 und eine 3D-Kontrolle. Das ist ein eigenes Projekt und steht noch aus; die
 Simulationsdateien und das KiCad-Projekt dieses Kapitels liegen unter
 `Projekte/KiCad/H-Bridge`.
