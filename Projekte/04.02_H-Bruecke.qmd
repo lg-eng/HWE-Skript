@@ -313,34 +313,27 @@ display(logicparse(S4string, outlabel='$S4$'))
 
 Mittels Simulation kann die Funktion der Schaltung überprüft werden. Dazu wird der zeitliche Verlauf mit der Wahrheitstabelle verglichen. Stimmen die Signale überein, ist die Schaltung richtig.  
 
-#### Von der Simulation zur Abbildung {#sec-Sim2Abbildung}
+#### Woher Schaltplan und Kurven stammen {#sec-Herkunft}
 
-Die Kurven in diesem Kapitel sind keine Bildschirmfotos des Simulatorfensters.
-KiCad schreibt die Transientenanalyse als CSV-Datei, der Kapitelcode liest diese
-Datei und zeichnet die Kurven bei jedem Rendern neu. Abbildung und Datenbestand
-gehören damit zusammen: Ändert sich die Simulation, ändert sich die Kurve mit,
-ohne dass jemand ein Bild austauscht. Die Regel dahinter steht in
+Die Kurven sind keine Bildschirmfotos des Simulatorfensters: KiCad schreibt die
+Transientenanalyse als CSV, der Kapitelcode zeichnet sie bei jedem Rendern neu.
+Kurve und Datenbestand gehören damit zusammen, und Schaltplan wie Kurve stammen aus
+demselben Projekt — beide ändern sich nur mit der Schaltung, eine zweite
+Datenquelle gibt es nicht. Die Abbildungen zeigen die Zeichnung und den Text des
+Blattes, aber keinen Blattrahmen; die Regel dahinter steht in
 @sec-Richtlinien-Simulation.
 
-Schaltplan und Kurven stammen aus derselben Quelle: Die Abbildungen zeigen die
-Schaltpläne, die Kurven die Transientenanalyse dazu. Es gibt deshalb keine
-zweite Datenquelle, aus der ein Bild oder eine Kurve stammen könnte — beide
-ändern sich nur, wenn sich die Schaltung ändert. Die Abbildungen zeigen die
-Zeichnung und den Text des Blattes, aber keinen Blattrahmen.
+Die Datei trennt mit Semikolon, schreibt Dezimalkomma, führt die Zeit in der Spalte
+`time` in Sekunden und für jede Größe eine Spalte mit dem Netznamen aus der
+Netzliste, `v(...)` für Spannungen und `i(...)` für Ströme. Abgeleitet sind
+`v(motor)` als Differenz der beiden Brückenausgänge sowie `i(motor)` und `w(motor)`
+aus den Beobachtungsanschlüssen des Motormodells, das 1 V = 1 A und 1 V = 1 rad/s
+liefert.
 
-Die Datei hat vier Eigenschaften, die man beim Lesen der Beispiele braucht:
-Semikolon als Spaltentrenner, Dezimalkomma, die Zeit in der Spalte `time` in
-Sekunden und für jede simulierte Größe eine Spalte mit dem Netznamen aus der
-Netzliste, `v(...)` für Spannungen und `i(...)` für Ströme. Drei Spalten sind
-abgeleitet: `v(motor)` ist die Differenz der beiden Brückenausgänge, `i(motor)`
-und `w(motor)` stammen aus den Beobachtungsanschlüssen des Motormodells, die
-1 V = 1 A beziehungsweise 1 V = 1 rad/s liefern.
-
-Zwei Zuordnungen im Code stellen die Verbindung zur Abbildung her: `simulationen`
-ordnet jeder Exportdatei ihre Spalten und deren Teilbild zu, `labels` ordnet jeder
-Spalte das Größenzeichen, die Einheit und den Faktor auf die Achseneinheit zu.
-Beide Angaben stehen nur an dieser einen Stelle; Übersicht, Achsentitel und Kurve
-stammen aus denselben Werten und können deshalb nicht auseinanderlaufen.
+Zwei Zuordnungen im Code verbinden Datei und Diagramm: `simulationen` gibt jeder
+Exportdatei ihre Spalten und deren Teilbild, `labels` jeder Spalte Größenzeichen,
+Einheit und Faktor auf die Achseneinheit. Beide stehen nur an dieser einen Stelle,
+damit Übersicht, Achsentitel und Kurve nicht auseinanderlaufen.
 
 ```{python}
 #| code-fold: true
@@ -399,8 +392,8 @@ simulationen = {
 }
 ```
 
-Die Übersicht zählt für jeden Export die Stützstellen und den Zeitbereich auf und
-nennt danach für jede Kurve die Spalte, aus der sie stammt:
+Die Übersicht nennt für jeden Export die Stützstellen, den Zeitbereich und die
+Spalte jeder Kurve:
 
 ```{python}
 #| code-fold: true
@@ -558,7 +551,7 @@ die Versorgung der Brücke ist $U_q = 20$ V, die Logik arbeitet auf 5 V:
 
 : Einstellungen der Simulation in @fig-BridgeSim und @fig-BridgeSimPWM {#tbl-SimEinstellungen}
 
-Die Simulation ist in @fig-BridgeSim dargestellt. Die Simulation zeigt, dass die H-Brücke wie gewünscht funktioniert. Die Drehzahl lässt sich mittels PWM verändern. Die Drehrichtung lässt sich mittels Direction ändern. Die Bremsfunktion lässt sich mittels brake aktivieren. Beide Abbildungen stammen aus derselben Exportdatei, aufgebaut wie in @sec-Sim2Abbildung; die Spalten und die daraus gezeichneten Größen stehen in @tbl-Simulationsdaten. 
+Die Simulation ist in @fig-BridgeSim dargestellt. Die Simulation zeigt, dass die H-Brücke wie gewünscht funktioniert. Die Drehzahl lässt sich mittels PWM verändern. Die Drehrichtung lässt sich mittels Direction ändern. Die Bremsfunktion lässt sich mittels brake aktivieren. Beide Abbildungen stammen aus derselben Exportdatei, aufgebaut wie in @sec-Herkunft; die Spalten und die daraus gezeichneten Größen stehen in @tbl-Simulationsdaten. 
 
 
 :::{#fig-BridgeSim}
