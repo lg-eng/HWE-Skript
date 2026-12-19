@@ -455,16 +455,6 @@ Diese Pegelanpassung lässt sich einfach mit OPVs realisieren. Durch die Slew-Ra
 
 ![Pegelanpassung mit TL084 und Leistungsstufe ](Grafiken/Hbruecke/H-Bridge_PowerStage.svg){#fig-OPV-Schaltung}
 
-### Umsetzung in der Praxis
-Wird eine H-Brücke in der Praxis verwendet, wird eine integrierte oder teilintegrierte Lösung, sogenannte H-Brückentreiber, gewählt. 
-Folgende Lösungen und viele andere von verschiedenen Herstellern, sind verfügbar:  
-
-* Treiber für H-Brücken in einem IC @DriverTLE7182EM  
-* Logik und Treiber in einem IC  @LogicDriverL99H02  
-* Logik, Treiber und H-Brücke in einem IC @LogicDriverBridgeIFX9201SG @LogicDriverBridgeL298  
-
-Im Datenblatt der Bauteile sind Anwendungsbeispiele und *Application Notes* zu finden. Diese sind eine gute Quelle für die Entwicklung der Schaltungen.
-
 ## Funktionsüberprüfung der H-Brücke
 Will man nun die Funktion der H-Brücke simulieren, muss die Logikschaltung mit der Pegelanpassung, die H-Brücke und das Motormodel zusammengeführt werden. Die Schaltung ist in @fig-TopSheet dargestellt. Das Motormodell liegt als ein Symbol auf dem Wurzelblatt; es liefert neben dem Ankerstrom auch Drehzahl und Drehmoment, damit lässt sich auch der Bremsvorgang beurteilen.
 
@@ -661,6 +651,15 @@ Punkte sind nach Aufwand geordnet und mit den Bauteilen der Schulbibliothek mach
    Praxis einen Treiber-IC wie @DriverTLE7182EM, @LogicDriverL99H02 oder
    @LogicDriverBridgeIFX9201SG einzusetzen, wie in @sec-Richtlinien-Leiterplatte
    gefordert.
+
+Konkrete Bausteine dafür gibt es von reinem Treiber bis zur vollständigen Brücke:
+
+* Treiber für H-Brücken in einem IC @DriverTLE7182EM
+* Logik und Treiber in einem IC @LogicDriverL99H02
+* Logik, Treiber und H-Brücke in einem IC @LogicDriverBridgeIFX9201SG @LogicDriverBridgeL298
+
+In den Datenblättern dieser Bauteile stehen Anwendungsbeispiele und *Application Notes*.
+Sie sind die beste Quelle für die eigene Schaltung.
 
 Was noch fehlt, um daraus eine Platine zu machen: ein Schaltplan mit Treiber-IC,
 Gate-Widerständen, Bulk-Kondensator, Shunt und Steckverbinder, dazu Fußabdrücke,
