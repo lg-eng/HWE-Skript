@@ -400,6 +400,7 @@ labels = {
     'w(motor)': ('<i>n</i>', 'min<sup>−1</sup>', 60 / (2 * 3.141592653589793)),
     'v(sw)': ('<i>U</i><sub>SW</sub>', 'V', 1),
     'i(ia)': ('<i>I</i><sub>A</sub>', 'A', 1),
+    'i(d1)': ('<i>I</i><sub>D1</sub>', 'A', 1),
 }
 
 #Export der Simulation -> Titel, Abbildung, Datei und Spalten mit ihrem Teilbild
@@ -428,7 +429,7 @@ simulationen = {
         'titel': 'Schaltvorgang mit Freilaufdiode',
         'figur': '@fig-FreilaufMitDiode',
         'datei': 'Grafiken/Hbruecke/Transient AnalysisFreilaufdiode.csv',
-        'spalten': {'v(sw)': [1], 'i(ia)': [2]},
+        'spalten': {'v(sw)': [1], 'i(ia)': [2], 'i(d1)': [2]},
     },
     'ohne_diode': {
         'titel': 'Schaltvorgang ohne Freilaufdiode',
@@ -899,8 +900,11 @@ display(Markdown(pd.DataFrame(zeilen).to_markdown(index=False, tablefmt='github'
 Transistor; `D1` sperrt. Beim Abschalten steigt die Spannung am Schaltknoten,
 bis `D1` leitet. Der Strom fließt nun im Kreis durch Motor und Diode weiter
 [@FreilaufdiodeGrundlagen; @FreilaufdiodeETSystem]. Währenddessen liegt der
-Schaltknoten ungefähr bei $U_B+U_F\approx12{,}5\,\mathrm{V}$. In der Simulation
-klingt der Strom bis auf null ab; danach sperrt die Diode wieder.
+Schaltknoten ungefähr bei $U_B+U_F\approx12{,}5\,\mathrm{V}$. Der Diodenstrom
+springt beim Öffnen auf den Ankerstrom und geht mit diesem auf null zurück
+(@fig-FreilaufMitDiode); danach sperrt die Diode wieder. Anschließend schwingen
+Spannung und Strom kurz nach, weil die Kapazitäten von Diode und Transistor mit
+der Ankerinduktivität einen Schwingkreis bilden.
 
 Für den gemessenen Strom $I_0$ beim Öffnen ergeben sich der Verkettungsfluss
 $\Psi=L_AI_0$ und die in der Ankerinduktivität gespeicherte Energie
@@ -945,7 +949,7 @@ von Strom, Energie und Temperatur ab.
 QBookHelpers.trans_plot(simulationen['freilauf']['datei'], simulationen['freilauf']['spalten'], labels)
 
 ```
-Schaltvorgang mit Freilaufdiode: Spannung am Schaltknoten und Ankerstrom
+Schaltvorgang mit Freilaufdiode: Spannung am Schaltknoten, Ankerstrom und Diodenstrom
 :::
 
 :::{#fig-FreilaufOhneDiode}

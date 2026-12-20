@@ -289,8 +289,9 @@ class QBookHelpers():
         time_axis     -- (unit, factor) for the time axis
 
         Axes are titled "<symbol> in <unit>" and the tick labels carry a decimal
-        comma, as the Gestaltungsrichtlinien require (ISO 80000-1:2022). The
-        legend is shown only if a subplot carries more than one curve.
+        comma, as the Gestaltungsrichtlinien require (ISO 80000-1:2022). A subplot
+        with several curves lists all their symbols in the axis title. The legend
+        is shown only if a subplot carries more than one curve.
         """
         df = pd.read_csv(filepath,sep=';',decimal=',')
 
@@ -300,10 +301,20 @@ class QBookHelpers():
 
         suplotnumber_max = max(max(rows) for rows in thing_to_plot.values())
 
+        #Achsentitel je Teilbild: zeigt ein Teilbild mehrere Kurven, nennt der
+        #Titel alle Groessen, sonst wuerde ihn die zuletzt gezeichnete ueberschreiben.
+        titel = {}
+        einheiten = {}
+        for column, rows in thing_to_plot.items():
+            symbol, unit, _ = labels[column]
+            for row in rows:
+                titel.setdefault(row, []).append(symbol)
+                einheiten.setdefault(row, unit)
+
         #Eine Legende braucht es nur, wenn ein Teilbild mehrere Kurven zeigt.
-        #Sonst benennt der Achsentitel die Groesse und die Legende wuerde nur
-        #den Achsentitel des untersten Teilbildes verdecken.
-        legende = any(len(rows) > 1 for rows in thing_to_plot.values())
+        #Sonst benennen Achsentitel und Symboltabelle die Groesse und die Legende
+        #wuerde nur den Achsentitel des untersten Teilbildes verdecken.
+        legende = any(len(symbole) > 1 for symbole in titel.values())
 
         fig = make_subplots(
             rows=suplotnumber_max, cols=1,
@@ -317,8 +328,8 @@ class QBookHelpers():
                 fig.add_trace(go.Scatter(x=time, y=values, name=symbol), row=row, col=1)
                 fig.update_xaxes(title_text=f'<i>t</i> in {time_unit}' if row == suplotnumber_max else '',
                                  tickvals=time_ticks, ticktext=time_texts, row=row, col=1)
-                fig.update_yaxes(title_text=f'{symbol} in {unit}', tickvals=value_ticks,
-                                 ticktext=value_texts, row=row, col=1)
+                fig.update_yaxes(title_text=f'{", ".join(titel[row])} in {einheiten[row]}',
+                                 tickvals=value_ticks, ticktext=value_texts, row=row, col=1)
 
         fig.update_layout(
             hovermode="x unified",
