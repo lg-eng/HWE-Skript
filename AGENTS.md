@@ -196,8 +196,9 @@ sie ersetzt den Plan nicht und darf ihm nicht widersprechen.
   gestrichelten Rahmen um Teilschaltungen. Was erklärt werden muss, steht im
   Kapitel.
 - Hintergrund: als SVG ohne Hintergrundrechteck (`--no-background-color`), es steht
-  im Buch auf der weißen Seite. Als PNG (3D-Ansicht, Bildschirmfoto) mit
-  deckendem, hellem Hintergrund.
+  im Buch auf der weißen Seite. Als PNG (3D-Ansicht, Bildschirmfoto) mit deckendem
+  weißen Hintergrund, wie es der Callout *Abbildungen* der Gestaltungsrichtlinien
+  verlangt.
 - Mehrere Teilbilder: Fenced Div mit ID und `layout-ncol`.
 
 ```markdown
@@ -269,6 +270,10 @@ Designregelverletzungen, Simulatorfenster, Bauteileigenschaften, Fehlerdialog. D
 No-Go *Bildschirmfoto des Simulatorfensters* gilt weiter: Eine Kurve wird aus der
 CSV gezeichnet, ein Foto zeigt nur, was sonst nirgends sichtbar ist.
 
+- Weißer Hintergrund, wie es der Callout *Abbildungen* der Gestaltungsrichtlinien
+  verlangt: helles Farbschema im Werkzeug, kein dunkles Theme, keine graue oder
+  transparente Fläche. Ein dunkler Dialog ist im Druck nicht lesbar, ein
+  transparenter wird beim Einbetten grau.
 - Nur das Fenster oder der Dialog, exakt beschnitten. Kein Desktop, keine
   Taskleiste, kein Mauszeiger, keine Benachrichtigung.
 - Vollständig, nicht angeschnitten: Der Dialog zeigt alle Zeilen, die der Text
