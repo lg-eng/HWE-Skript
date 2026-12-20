@@ -1,0 +1,280 @@
+# AGENTS.md
+
+Leitfaden für alle, die Inhalte zu diesem Buch beitragen — Menschen und Agenten.
+Er beschreibt, wie dieses Skript gebaut ist, wie Zahlen, Tabellen und Abbildungen
+entstehen und was vor einer Änderung gelesen sein muss. Er ersetzt die
+[Gestaltungsrichtlinien](Projekte/00_Gestaltungsrichtlinien.qmd) nicht, sondern
+sagt, wie man sie im Quarto-Projekt einhält.
+
+## Zuerst lesen
+
+| Datei | Warum |
+|---|---|
+| `Projekte/00_Gestaltungsrichtlinien.qmd` | Verbindliche Regeln zu Schaltplan, Netz, Simulation, Diagramm, Einheiten und No-Gos (`#sec-Gestaltungsrichtlinien`). Bei Widerspruch gilt dieses Kapitel. |
+| `CONTRIBUTING.md` | Umgebung, Build, Pull Requests. |
+| `Projekte/04.02_H-Bruecke.qmd` | Referenzkapitel: Rechnungen, Tabellen, Kurven, Abbildungen in der aktuell gültigen Form. Wer neu schreibt, kopiert die Muster von hier. |
+| `AGENTS.md` | Arbeitsweise: was man nicht anfasst und wie man prüft. |
+
+## Unverhandelbare Regeln
+
+1. **Nicht rendern.** `quarto render` und `quarto preview` startet der Autor.
+   Prüfen heißt: die Python-Chunks des Kapitels ausführen (siehe
+   [Prüfen](#prüfen)).
+2. **Fremde Änderungen nicht zurücksetzen.** Der Autor bearbeitet dieselben
+   Dateien parallel. Vor jedem Eingriff `git status` und `git diff` ansehen,
+   niemals `git checkout --` auf eine `.qmd`, niemals `git stash`. Unfertige
+   Handänderungen sind kein Fehler, sondern Arbeit.
+3. **Zahlen rechnet Python.** Jeder Wert im Fließtext oder in einer Tabelle, der
+   aus Daten, Datenblatt oder einer Formel folgt, wird im Kapitel berechnet und
+   ausgegeben; der Text zitiert das Ergebnis. Ausnahmen sind nur Zitate aus
+   Datenblättern und Normen, und die stehen als benannte Konstante im Code.
+4. **Kein Abschnitt mit genau einem Unterabschnitt.** Entweder mindestens zwei
+   Unterabschnitte oder keiner. Gilt für `#`, `##` und `###` gleichermaßen.
+5. **Deutsch.** Fließtext, Tabellenköpfe, Achsentitel und Abbildungsunterschriften
+   auf Deutsch. Englisch bleibt Fachbegriffen und Datenblattzitaten vorbehalten.
+6. **Erzeugtes getrennt committen.** Kurven-SVGs (`*Transient Analysis*.svg`) und
+   andere Render-Artefakte gehören in einen eigenen Commit, nie in denselben wie
+   eine Textänderung.
+7. **KiCad-Projekte liegen außerhalb des Repos** (`01_Unterlagen/HWE/4_HEL/…`).
+   Im Repo liegen nur die exportierten Abbildungen und CSV-Dateien. `.kicad_sch`
+   und `.kicad_pro` sind ohnehin ignoriert und werden nicht bearbeitet.
+8. **Kleiner Diff.** Nur die Stelle ändern, um die es geht. Keine Umformulierung
+   der Nachbarabsätze, keine Umsortierung, keine neuen Überschriften aus Anlass
+   einer Textkorrektur.
+
+## Aufbau des Repos
+
+| Pfad | Inhalt |
+|---|---|
+| `_quarto.yml` | Buchtitel, Kapitelreihenfolge, `lang: de`, `tbl-cap-location: bottom`. Ein Kapitel, das hier nicht steht, ist nicht Teil des Buchs. |
+| `index.qmd` | Startseite. |
+| `Common/QuartoBookHelpers.qmd` | Gemeinsamer Chunk: Plot- und sympy-Helfer, Imports. |
+| `GET/`, `Logik/`, `OPV/`, `Transistoren/`, `Projekte/` | Kapitel nach Fachgebiet und Jahrgang. |
+| `Projekte/Grafiken/<Thema>/` | Abbildungen und Simulationsdaten des jeweiligen Projekts. |
+| `references.bib`, `diabetologia.csl` | Literaturverzeichnis und Zitierstil. |
+| `styles.css` | Buchweites CSS. |
+| `_book/`, `_site/`, `*_files/`, `site_libs/` | Erzeugte Ausgabe, nicht versioniert. |
+
+## Gerüst eines Kapitels
+
+```markdown
+# Titel des Kapitels {#sec-Kurzname}
+{{< include /Common/QuartoBookHelpers.qmd >}}
+
+Einleitung: Warum das Thema, was am Ende herauskommt.
+
+## Erster Abschnitt
+
+Text, Rechnung, Abbildung.
+
+### Unterabschnitt A
+### Unterabschnitt B
+
+## Zweiter Abschnitt
+```
+
+- Die Include-Zeile steht direkt unter der Kapitelüberschrift, immer mit
+  führendem `/` (relativ zur Projektwurzel). Sie zieht `sympy`, `numpy`, `pandas`,
+  `plotly`, `scipy` und `quantiphy` mit. Ein Kapitel importiert davon nichts
+  erneut; zusätzliche Importe holen nur, was der Helper nicht mitbringt, etwa
+  `from sympy.logic.boolalg import truth_table`.
+- Jeder Chunk, der rechnet oder zeichnet, trägt `#| code-fold: true` und
+  `#| echo: false`: Der Leser sieht das Ergebnis, nicht den Code, und kann ihn
+  aufklappen.
+- Die Kapitelüberschrift trägt eine ID `{#sec-…}`; darauf verweisen andere
+  Kapitel.
+- Jedes Kapitel steht in `_quarto.yml`.
+- Dateien haben CRLF-Zeilenenden. Bearbeitungswerkzeuge, die Zeilenenden
+  erhalten, verwenden; Shell-Heredocs verstümmeln reguläre Ausdrücke und
+  Backslashes.
+
+## Rechnen: `MySymbol`, `calculate_num_value`, `print_*`
+
+Jede Größe wird einmal als `MySymbol` angelegt, mit Beschreibung, Wert und
+Einheit. Der Wert kommt aus Datenblatt, Annahme oder Messung; die Quelle steht im
+Text und in einer Tabelle.
+
+```{python}
+#| code-fold: true
+#| echo: false
+
+#Datenblattwerte des IRF540N und Einstellungen der Simulation
+QG = MySymbol('Q_G', description='Gate-Ladung des IRF540N', value=71e-9, unit=u.C)
+tr = MySymbol('t_r', description='Flankenzeit des Gates', value=100e-9, unit=u.s)
+ImaxTL = MySymbol('I_maxTL', description='Ausgangsstrom des TL084', value=20e-3, unit=u.A)
+
+IG = MySymbol('I_G', description='Strom für die gewünschte Flanke', unit=u.A)
+trTL = MySymbol('t_rTL', description='Flanke mit dem TL084', unit=u.s)
+
+QBookHelpers.calculate_num_value(Eq(IG, QG/tr))
+QBookHelpers.calculate_num_value(Eq(trTL, QG/ImaxTL))
+
+QBookHelpers.print_equation(Eq(IG, QG/tr), label='eq-IG')
+QBookHelpers.print_equation(Eq(trTL, QG/ImaxTL), label='eq-trTL')
+
+QBookHelpers.print_values([IG, trTL])
+```
+
+- `calculate_num_value` schreibt den Zahlenwert auf die linke Seite; ohne diesen
+  Aufruf bleibt `print_values` leer.
+- `print_equation(…, label='eq-…')` setzt eine Gleichung mit Label, auf das
+  `@eq-…` verweist.
+- `print_values([…])` gibt Wert und Einheit aus. Die Ausgabe ist die Wahrheit:
+  Vorsatz automatisch so, dass der Zahlenwert zwischen 1 und 999 liegt, Einheit
+  aus `unit`, Dezimalkomma.
+- **Der Fließtext übernimmt genau die ausgegebene Schreibweise.** Steht in der
+  Ausgabe `680 ps`, schreibt der Text `680 ps` und nicht `0,68 ns`. Wer umrechnet,
+  führt zwei Zahlenstände ein, die auseinanderlaufen.
+- Rohdaten (Messreihen, CSV) werden mit `pandas` gelesen und mit `np` ausgewertet;
+  die Ergebnisse laufen über dieselben `MySymbol`-Objekte.
+
+## Tabellen
+
+Tabellen, deren Inhalt aus Daten oder Rechnungen folgt, werden im Chunk gebaut und
+als Markdown ausgegeben; die Unterschrift steht darunter (`tbl-cap-location:
+bottom`).
+
+```{python}
+#| code-fold: true
+#| echo: false
+
+zeilen = [
+    {'Versuch': 'Rechnung 20 V', 'Stromwelligkeit in A': als_zahl(dI.value, 2)},
+    {'Versuch': 'Simulation 20 V',
+     'Stromwelligkeit in A': f'{als_zahl(min(welligkeit), 2)} … {als_zahl(max(welligkeit), 2)}'},
+]
+display(Markdown(pd.DataFrame(zeilen).to_markdown(index=False, tablefmt='github') +
+                 '\n\n: Stromwelligkeit bei $D = 0{,}5$ und 10 kHz {#tbl-Welligkeit}\n'))
+```
+
+- Spaltenköpfe nennen Größe und Einheit: `Stromwelligkeit in A`, nicht `ΔI` und
+  nicht `[A]`.
+- Handgeschriebene Markdown-Tabellen sind für Datenblätter, Zuordnungen und
+  Regeln in Ordnung — also für alles, was nicht gerechnet wird.
+- Jede Tabelle bekommt eine ID `{#tbl-…}` und wird im Text mit `@tbl-…`
+  referenziert.
+- Für Zahlen im Text gibt es die Helfer aus dem Referenzkapitel: `als_zahl`
+  (Dezimalkomma, geschütztes Leerzeichen bei Tausendern) und `als_zeit` (so viele
+  Stellen, wie der Datensatz braucht). Wer ein neues Kapitel beginnt, legt sie
+  dort einmal an.
+
+## Abbildungen
+
+### Schaltpläne und Layouts
+
+- Export aus KiCad als SVG nach `Grafiken/<Thema>/`, benannt nach dem Inhalt:
+  `H-Bridge_ControlLogic_S2.svg`. Die Ausschnitte entstehen außerhalb des Repos
+  aus dem KiCad-Projekt; im Repo wird nur die fertige SVG ersetzt.
+- Die Abbildung zeigt die Schaltung, keinen Blattrahmen, keine Notiztexte, keine
+  gestrichelten Rahmen um Teilschaltungen. Was erklärt werden muss, steht im
+  Kapitel.
+- Weißer Hintergrund (siehe Gestaltungsrichtlinien), keine Bildschirmfotos von
+  Dialogen außer dort, wo nur die Oberfläche die Information trägt.
+- Mehrere Teilbilder: Fenced Div mit ID und `layout-ncol`.
+
+```markdown
+::: {#fig-LogikAnschluesse layout-ncol=2}
+![Eingänge mit den Netznamen `E`, `B`, `D` und `P`](Grafiken/Hbruecke/H-Bridge_ControlLogic_Eingaenge.svg){#fig-LogikEingaenge}
+
+![Inverter U2A und U2B für die Netze `nB` und `nD`](Grafiken/Hbruecke/H-Bridge_ControlLogic_Negation.svg){#fig-LogikNegation}
+
+Eingänge, Inverter und Versorgung der Steuerlogik
+:::
+```
+
+### Kurven aus Simulationen
+
+Kurven sind keine Bildschirmfotos: KiCad schreibt die Transientenanalyse als CSV
+(Semikolon, Dezimalkomma, Zeit in `time` in Sekunden, Größen unter ihrem
+Netznamen), der Kapitelcode zeichnet daraus bei jedem Rendern neu.
+
+```python
+QBookHelpers.trans_plot(simulationen['bruecke']['datei'],
+                        simulationen['bruecke']['spalten'], labels)
+```
+
+- `labels` bildet jede CSV-Spalte auf `(Größensymbol, Einheit, Faktor)` ab,
+  `spalten` jede Spalte auf ihre Teilbildnummer. Beide Tabellen stehen genau einmal
+  im Kapitel, damit Übersicht, Achsentitel und Kurve nicht auseinanderlaufen.
+- `trans_plot(filepath, thing_to_plot, labels, time_axis=('ms', 1e3))` schreibt das
+  SVG neben die CSV und setzt Achsentitel der Form `U~S2~ in V`, Teilstriche mit
+  Dezimalkomma. Eine Legende erscheint nur, wenn ein Teilbild mehrere Kurven
+  trägt.
+- Zu jeder Kurve gehört die Angabe, aus welcher Datei und Spalte sie stammt —
+  im Referenzkapitel `@tbl-Simulationsdaten`, erzeugt aus denselben Tabellen.
+- Faktor in `labels` rechnet SI auf die Achseneinheit um, etwa
+  `60/(2π)` für rad/s auf min⁻¹.
+
+### Interaktive Simulatoren
+
+Ein interaktives HTML-Dokument (etwa `H-Bruecken-Simulator.html`) liegt neben den
+Kurven in `Grafiken/<Thema>/` und wird als `<iframe>` im Kapitel eingebettet.
+Drei Stellen gehören zusammen, sonst fehlt die Datei in der veröffentlichten
+Fassung:
+
+1. der Eintrag unter `project.resources` in `_quarto.yml`,
+2. eine Ausnahme in `.gitignore`, weil `*.html` sonst ignoriert wird,
+3. der `<iframe>` in einem Fenced Div mit ID und Unterschrift.
+
+## Verweise und IDs
+
+| Präfix | Wofür | Beispiel |
+|---|---|---|
+| `sec-` | Abschnitt | `@sec-Gate-Treiber` |
+| `fig-` | Abbildung | `@fig-BridgeSim` |
+| `tbl-` | Tabelle | `@tbl-Welligkeit` |
+| `eq-` | Gleichung | `@eq-dI` |
+
+- IDs sind sprechend und einmalig im Buch. Verweise dürfen auf später definierte
+  Ziele zeigen; Quarto löst sie beim Rendern auf.
+- Kein `#` in einer ID: `#| label: #tbl-…` erzeugt keine Referenz, sondern eine
+  ID mit Raute.
+- Chunk-Optionen immer mit `#|`. Die alten Zeilen `##| echo: false` in manchen
+  Kapiteln sind auskommentiert und wirkungslos.
+
+## Typografie
+
+- Größen kursiv, Einheiten aufrecht, dazwischen ein geschütztes Leerzeichen
+  (U+00A0), damit die Zeile nicht zwischen Zahl und Einheit umbricht:
+  `10 V` für den Leser, `$10\ \mathrm{V}$` im Formelsatz.
+- Dezimalkomma, Tausender mit geschütztem Leerzeichen; Vorsatz so, dass der
+  Zahlenwert zwischen 1 und 999 liegt.
+- `µ`, `Ω`, `¬` als Zeichen; im Formelsatz `\mu`, `\Omega`, `\overline{…}`.
+- Gedankenstrich (—) mit Leerzeichen davor und danach für Einschübe.
+- Keine Emoji, keine Autor- oder Lizenzköpfe in Dateien, keine
+  Änderungsvermerke im Text.
+
+## Prüfen
+
+Vor „fertig“ gilt: die Chunks laufen durch und liefern die Werte, die im Text
+stehen. Der Weg dorthin ohne `quarto render`:
+
+1. Den Körper von `Common/QuartoBookHelpers.qmd` als ersten Chunk ausführen.
+2. Danach jeden `{python}`-Block des Kapitels in Dokumentreihenfolge, im
+   Arbeitsverzeichnis des Kapitels (die Pfade in den Chunks sind relativ, etwa
+   `Grafiken/Hbruecke/…`).
+3. Ausgaben gegen den Fließtext halten: Zahl, Vorsatz, Einheit, Vorzeichen.
+
+Ein Wegwerf-Skript dafür im Temp-Verzeichnis genügt; es gehört nicht ins Repo.
+Zusätzlich prüfen:
+
+- [ ] Jede Zahl im Text hat eine Ausgabe im Kapitel.
+- [ ] Jede Abbildung und jede Tabelle hat eine ID und mindestens einen Verweis.
+- [ ] Kein Abschnitt mit genau einem Unterabschnitt.
+- [ ] Das Kapitel steht in `_quarto.yml`.
+- [ ] `git status` zeigt nur Dateien, die zu dieser Änderung gehören.
+
+## Commits
+
+- Ein Thema pro Commit. Betreff in der Befehlsform, deutsch, ohne Punkt:
+  `Erklärt den Nadelimpuls bei 4 ms in Abbildung 9.9`.
+- Im Rumpf das Warum, die Quelle der Zahlen und was bewusst nicht geändert wurde.
+- Kurven-SVGs aus einem Renderlauf nicht beimischen: erst zurücksetzen, dann den
+  Text committen, die Abbildungen separat.
+- Nicht committen und nicht pushen, was nicht beauftragt wurde.
+
+## Notizen des Autors
+
+Dateien wie `Projekte/04.02_H-Bruecke.review.md` sind Arbeitslisten des Autors.
+Fundstellen darin sind Vorschläge: Ein Punkt wird erst umgesetzt, wenn er
+freigegeben ist, und der Status im Dokument wird nach der Umsetzung nachgeführt.
