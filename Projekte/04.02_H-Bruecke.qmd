@@ -55,7 +55,7 @@ Bei Links- und Rechtslauf soll die Drehzahl mittels *Pulsweitenmodulation* (PWM)
 
 Ein Steuersignal, etwa von einem Mikrocontroller, kann einen Motor meist nicht direkt mit ausreichender Leistung versorgen. In @fig-n-Channel_switch schaltet deshalb ein MOSFET den Motor im Takt des Steuersignals; die Leistung liefert die Quelle $U_q$. Die Drehrichtung lässt sich damit nicht umkehren. Dafür eignet sich die H-Brücke in @fig-H-Bruecke.
 
-![H-Brücke [@HBruecke] ](Grafiken/Hbruecke/Vierquadrantensteller.svg){#fig-H-Bruecke}
+![H-Brücke; Biezl, vom Urheber als gemeinfrei freigegeben [@HBruecke]](Grafiken/Hbruecke/Vierquadrantensteller.svg){#fig-H-Bruecke}
 
 ## Funktionsweise
 Zur Erklärung werden die MOSFETs durch ideale Schalter ersetzt (siehe @sec-MOSFET).

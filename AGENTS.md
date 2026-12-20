@@ -83,6 +83,14 @@ Technische Angaben anhand belastbarer Quellen prüfen, vorzugsweise anhand von
 Datenblättern und Normen. Übernommene Erkenntnisse belegen und eigenständig
 formulieren.
 
+Abbildungen nur verwenden, wenn ihre Lizenz die beabsichtigte Veröffentlichung
+und Weiterverbreitung erlaubt. Bei fremden Abbildungen Herkunft, Urheber und
+Lizenz prüfen und die geforderten Angaben einschließlich etwaiger Änderungen
+in der Bildunterschrift nennen. Fremde Abbildungen behalten ihre eigene Lizenz
+oder ihren Gemeinfreiheitsstatus. Selbst erstellte Abbildungen stehen unter
+Creative Commons Attribution 4.0 International (CC BY 4.0), sofern keine Rechte
+Dritter entgegenstehen.
+
 ## Aufbau des Repos
 
 | Pfad | Inhalt |
