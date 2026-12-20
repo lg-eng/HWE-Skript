@@ -845,10 +845,10 @@ Simulation arbeitet mit 10 kHz, weil bei 20 kHz die Flanken im Zeitdiagramm von
 Induktive Lasten verlangen außerdem einen Freilaufweg. Der Ankerstrom kann nicht
 springen; schaltet der Schalter ab, während Strom fließt, entsteht ohne Freilaufweg
 eine Spannungsspitze, die den MOSFET zerstört. In der H-Brücke übernimmt den Strom
-der obere Schalter, weil hier nur die unteren getaktet werden; die Gegenkörperdiode
-führt ihn nur während der kurzen Totzeit, in der keiner der beiden eingeschaltet
-ist. Aus demselben Grund braucht ein Relais oder ein einzelner MOSFET eine
-Freilaufdiode.
+der obere Schalter, weil hier nur die unteren getaktet werden; die Body-Diode, die
+Diode zwischen Drain und Source, führt ihn nur während der kurzen Totzeit, in der
+keiner der beiden eingeschaltet ist. Aus demselben Grund braucht ein Relais oder
+ein einzelner MOSFET eine Freilaufdiode.
 
 ## Was beim Abschalten der Induktivität passiert {#sec-Freilauf}
 
@@ -1074,7 +1074,7 @@ Punkte sind nach Aufwand geordnet und mit den Bauteilen der Schulbibliothek mach
    Flanke mit 71 nC Gate-Ladung bis an die 20-V-Grenze.
 4. **Freilauf bewusst führen.** Diese Simulation lässt bewusst nur die unteren
    Schalter takten, der Strom läuft in der Pause über den oberen Schalter und die
-   Gegenkörperdiode. Takten dagegen beide Schalter einer Halbbrücke gegeneinander,
+   Body-Diode. Takten dagegen beide Schalter einer Halbbrücke gegeneinander,
    führt der Strom über zwei Dioden, und es fällt die Summe beider Flussspannungen
    ab statt des Durchlasswiderstands eines Kanals.
 5. **Schutz und Diagnose.** Überstrom, Übertemperatur, Unterspannung und ein
