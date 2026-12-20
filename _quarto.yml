@@ -82,10 +82,9 @@ format:
   html:
     toc: true
     toc-depth: 4
-    toc-expand: 4
+    toc-expand: true
     theme: cosmo
     css: styles.css
-    include-in-header: ai-disclaimer.html
     html-math-method:
       method: mathjax
       url: https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js
