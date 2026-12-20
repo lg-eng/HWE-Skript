@@ -462,7 +462,7 @@ def als_zahl(wert, stellen=0):
 
 def als_zeit(wert):
     #Zeit in ms mit so vielen Stellen, wie der Datensatz braucht (15 / 0,97 / 4,98);
-    #ein Fenster von 170 µs wäre mit einer Nachkommastelle nicht mehr zu erkennen
+    #ein Fenster von 120 µs wäre mit einer Nachkommastelle nicht mehr zu erkennen
     text = als_zahl(wert, 2)
     return text.rstrip('0').rstrip(',') if ',' in text else text
 

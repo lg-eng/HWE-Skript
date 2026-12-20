@@ -65,7 +65,10 @@ def _nice_ticks(low, high, count=5):
     step = next(m for m in (1, 2, 5, 10) if m * magnitude >= raw) * magnitude
     ticks = []
     value = np.ceil(low / step) * step
-    while value <= high + step * 1e-6:
+    #Die Toleranz deckt den Fall ab, dass ein Exportfenster knapp unter der runden
+    #Grenze endet (Fenster bis 5,1 ms, letzte Messzeit 5,099989 ms). Ohne sie fehlt
+    #die Marke am rechten Rand der Achse.
+    while value <= high + step * 1e-3:
         ticks.append(float(f'{value:.12g}'))
         value += step
     return ticks, [_tick_text(tick) for tick in ticks]
@@ -299,6 +302,11 @@ class QBookHelpers():
         time = df.time.values * time_factor
         time_ticks, time_texts = _nice_ticks(np.nanmin(time), np.nanmax(time))
 
+        #Die Achse reicht bis zur letzten Marke, auch wenn das Exportfenster knapp
+        #davor endet. Sonst schneidet plotly die Marke am rechten Rand weg und die
+        #Achse endet unbeschriftet.
+        time_range = [float(np.nanmin(time)), float(max(np.nanmax(time), time_ticks[-1]))]
+
         suplotnumber_max = max(max(rows) for rows in thing_to_plot.values())
 
         #Achsentitel je Teilbild: zeigt ein Teilbild mehrere Kurven, nennt der
@@ -330,7 +338,8 @@ class QBookHelpers():
             for row in rows:
                 fig.add_trace(go.Scatter(x=time, y=values, name=symbol), row=row, col=1)
                 fig.update_xaxes(title_text=f'<i>t</i> in {time_unit}' if row == suplotnumber_max else '',
-                                 tickvals=time_ticks, ticktext=time_texts, row=row, col=1)
+                                 tickvals=time_ticks, ticktext=time_texts,
+                                 range=time_range, row=row, col=1)
                 fig.update_yaxes(title_text=f'{", ".join(titel[row])} in {einheiten[row]}',
                                  tickvals=value_ticks, ticktext=value_texts, row=row, col=1)
 
