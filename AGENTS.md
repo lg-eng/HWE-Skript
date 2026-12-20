@@ -58,15 +58,24 @@ prüft ihn gegen den genannten Abschnitt, bevor er committet.
    Erklärungen knapp und verständlich halten. Wiederholungen und unwichtige
    Nebenthemen vermeiden; notwendige Voraussetzungen und hilfreiche Rechnungen
    beibehalten.
-6. **Erzeugtes getrennt committen.** Kurven-SVGs (`*Transient Analysis*.svg`) und
-   andere Render-Artefakte gehören in einen eigenen Commit, nie in denselben wie
-   eine Textänderung.
+6. **Konsistente Fachbegriffe.** Jedes Kapitel verwendet für dieselbe Sache denselben
+   Fachbegriff, dieselbe Schreibweise und dieselbe deutsche Übersetzung. Englische
+   Netznamen und unveränderte Bezeichnungen aus der Werkzeugoberfläche bleiben
+   unverändert und werden als Code gekennzeichnet, zum Beispiel `E`, `nB`,
+   `exclude from simulation` oder `Symbolproperties > Simulation`. Die deutsche
+   Erklärung steht daneben und übernimmt nicht die Bezeichnungsvariante des
+   Werkzeugs.
 7. **KiCad-Projekte liegen außerhalb des Repos** (`01_Unterlagen/HWE/4_HEL/…`).
    Im Repo liegen nur die exportierten Abbildungen und CSV-Dateien. `.kicad_sch`
    und `.kicad_pro` sind ohnehin ignoriert und werden nicht bearbeitet.
 8. **Kleiner Diff.** Nur die Stelle ändern, um die es geht. Keine Umformulierung
    der Nachbarabsätze, keine Umsortierung, keine neuen Überschriften aus Anlass
    einer Textkorrektur.
+9. **Bauteiltypen nur, wenn beauftragt.** Im Fließtext keine Typenbezeichnungen
+   und Bestellnummern nennen, etwa `IRF540N`, `74LS04` oder den maxon RE 25;
+   stattdessen beschreiben, was das Bauteil tut (`der MOSFET`, `der
+   Operationsverstärker`, `der Motor`). Eine Typenangabe steht nur, wenn der
+   Autor sie ausdrücklich verlangt.
 
 ## Quellen
 

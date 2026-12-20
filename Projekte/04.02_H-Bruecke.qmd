@@ -10,7 +10,7 @@ Die KiCad-Projekte liegen nicht im Repo, sondern im Schul-OneDrive unter
                    (Wurzelblatt, Steuerlogik, Leistungsstufe; Schaltplan und Simulation)
   Freilauf-Test/   Test_MotorModell.kicad_sch   = Aufbau mit Freilaufdiode
                    OhneFreilaufdiode.kicad_sch  = derselbe Aufbau ohne Diode
-                   (R_A = 2,18 Ω, L_A = 238 µH, IRF540N, 12 V, 100 Hz)
+                   (R_A = 2,18 Ω, L_A = 238 µH, N-Kanal-MOSFET, 12 V, 100 Hz)
 
 Die Figuren in Grafiken/Hbruecke/ schreibt export_sheets.py in diesem Ordner:
 kicad-cli sch export svg, danach Notizen (Blau) und gestrichelte Rahmen
@@ -26,7 +26,7 @@ Die CSV-Dateien der Kurven entstehen mit export_data.py im jeweiligen Projekt
 Werkzeug: kicad-cli 10.0, liegt nicht im PATH, sondern unter
 C:\Program Files\KiCad\10.0\bin\kicad-cli.exe
 -->
-Der Markt für elektrische Gleichstrommotoren wird für 2025 auf etwa 28,9 Milliarden US-Dollar geschätzt; bis 2032 soll er auf 46,1 Milliarden wachsen, mit 6,9 % Zuwachs pro Jahr [@DC-Motor_Market]. Die Studien zählen unterschiedlich ab und liegen deshalb weit auseinander, das Wachstum sehen aber alle. Jeder dieser Motoren braucht eine Ansteuerung, die Drehrichtung, Drehzahl und Bremsen beherrscht. Eine mögliche Lösung zeigt dieses Kapitel.
+Der Markt für elektrische Gleichstrommotoren wird für 2025 auf etwa 28,9 Milliarden US-Dollar geschätzt; bis 2032 soll er auf 46,1 Milliarden wachsen, mit 6,9 % Zuwachs pro Jahr [@DC-Motor_Market]. Die Studien zählen unterschiedlich ab und liegen deshalb weit auseinander, das Wachstum sehen aber alle. Jeder dieser Motoren braucht eine Ansteuerung, die Drehrichtung, Drehzahl und Bremsen beherrscht. Eine mögliche Lösung zeigt dieses Kapitel.
 
 **Ziel**  
 Eine Schaltung soll einen Gleichstrommotor in folgenden Betriebsarten betreiben:
@@ -55,12 +55,12 @@ Bei Links- und Rechtslauf soll die Drehzahl mittels *Pulsweitenmodulation* (PWM)
 
 Ein Steuersignal, etwa von einem Mikrocontroller, kann einen Motor meist nicht direkt mit ausreichender Leistung versorgen. In @fig-n-Channel_switch schaltet deshalb ein MOSFET den Motor im Takt des Steuersignals; die Leistung liefert die Quelle $U_q$. Die Drehrichtung lässt sich damit nicht umkehren. Dafür eignet sich die H-Brücke in @fig-H-Bruecke.
 
-![H-Brücke [@HBruecke] ](Grafiken/Hbruecke/Vierquadrantensteller.png){#fig-H-Bruecke}
+![H-Brücke [@HBruecke] ](Grafiken/Hbruecke/Vierquadrantensteller.svg){#fig-H-Bruecke}
 
 ## Funktionsweise
 Zur Erklärung werden die MOSFETs durch ideale Schalter ersetzt (siehe @sec-MOSFET).
 
-![Ersatzschaltbild H-Brücke mit Schaltern ](Grafiken/Hbruecke/MitSchaltern.png){#fig-H-BrueckeMS}
+![Ersatzschaltbild H-Brücke mit Schaltern ](Grafiken/Hbruecke/MitSchaltern.svg){#fig-H-BrueckeMS}
 
 $S_1, S_2, S_3$ und $S_4$ stehen für die vier MOSFETs. Ihre Ansteuerung erfolgt über die Gate-Source-Spannung $U_{GS}$. Die Schwellenspannung allein gewährleistet noch kein vollständiges Durchschalten.
 
@@ -68,14 +68,14 @@ Für Links- und Rechtslauf wird die Stromrichtung durch den Motor umgekehrt.
 
 ### Linkslauf
 
-![Ersatzschaltbild H-Brücke mit Schaltern, Linkslauf ](Grafiken/Hbruecke/MitSchalternLL.png){#fig-H-BrueckeMSLL}
+![Ersatzschaltbild H-Brücke mit Schaltern, Linkslauf ](Grafiken/Hbruecke/MitSchalternLL.svg){#fig-H-BrueckeMSLL}
 
 Die Transistoren $S_2$ und $S_3$ leiten; $S_1$ und $S_4$ sperren.
 
 
 ### Rechtslauf
 
-![Ersatzschaltbild H-Brücke mit Schaltern, Rechtslauf ](Grafiken/Hbruecke/MitSchalternRL.png){#fig-H-BrueckeMSRL}
+![Ersatzschaltbild H-Brücke mit Schaltern, Rechtslauf ](Grafiken/Hbruecke/MitSchalternRL.svg){#fig-H-BrueckeMSRL}
 
 Die Transistoren $S_1$ und $S_4$ leiten; $S_2$ und $S_3$ sperren.
 
@@ -83,11 +83,11 @@ Die Transistoren $S_1$ und $S_4$ leiten; $S_2$ und $S_3$ sperren.
 
 Zum Bremsen wird der Motor über $S_2$ und $S_4$ kurzgeschlossen; $S_1$ und $S_3$ sperren.
 
-![Ersatzschaltbild H-Brücke mit Schaltern, Bremsen ](Grafiken/Hbruecke/MitSchalternBremse.png){#fig-H-BrueckeMSBremse}
+![Ersatzschaltbild H-Brücke mit Schaltern, Bremsen ](Grafiken/Hbruecke/MitSchalternBremse.svg){#fig-H-BrueckeMSBremse}
 
 ### Interaktiver Simulator
 
-Der Simulator zeigt für die Eingänge $E$, $D$, $B$ und PWM die Schaltzustände, den Stromfluss und die Reaktion des Motors.
+Der Simulator in @fig-HBridgeSimulator zeigt für die Eingänge $E$, $D$, $B$ und PWM die Schaltzustände, den Stromfluss und die Reaktion des Motors.
 
 :::{#fig-HBridgeSimulator}
 <iframe src="Grafiken/Hbruecke/H-Bruecken-Simulator.html" style="width:100%;height:940px;border:1px solid #cfd6de;border-radius:6px;" loading="lazy" title="H-Brücken-Simulator"></iframe>
@@ -117,15 +117,13 @@ eingeschaltet; der Motorstrom kann während der PWM-Pause weiterfließen. Erst
 `E = 0` setzt alle vier Steuersignale auf null. Auch dann kann ein bereits
 fließender Strom zunächst über die Body-Dioden weiterfließen, während der
 Motor ausläuft.
-<!-- Die Wahrheitstabelle ist in @tbl-WahrheitstabelleS1S3 und @tbl-WahrheitstabelleS2S4 dargestellt. -->
+Die Wahrheitstabelle ist in @tbl-wahrheitstabelles1s3 und @tbl-wahrheitstabelles2s4 dargestellt.
 
 ```{python}
 #| code-fold: true
-##| echo: false
-#| label: #tbl-WahrheitstabelleS1S3
+#| echo: true
+#| label: tbl-wahrheitstabelles1s3
 #| tbl-cap: Wahrheitstabelle für Transistoren S1 und S3
-
-import pandas as pd
 
 dfS1S3 = pd.read_csv('HBrücke_WahrheitstabelleS1S3.csv',sep=';')
 
@@ -139,11 +137,9 @@ display(Markdown(dfS1S3.to_markdown(index=False,tablefmt="github")))
 
 ```{python}
 #| code-fold: true
-##| echo: false
-#| label: #tbl-WahrheitstabelleS2S4
+#| echo: true
+#| label: tbl-wahrheitstabelles2s4
 #| tbl-cap: Wahrheitstabelle für Transistoren S2 und S4
-
-import pandas as pd
 
 dfS2S4 = pd.read_csv('HBrücke_WahrheitstabelleS2S4.csv',sep=';')
 
@@ -158,11 +154,9 @@ Aus den Wahrheitstabellen lassen sich mittels KV-Diagramm oder Boolescher Algebr
 
 ```{python}
 #| code-fold: true
-##| echo: false
+#| echo: true
 
-
-from sympy.logic import SOPform
-from sympy.logic.boolalg import to_cnf, to_dnf, ANFform
+from sympy.logic.boolalg import truth_table
 
 
 PWM = MySymbol('P',description='PWM Eingang')
@@ -204,11 +198,9 @@ Zur Überprüfung werden aus den Gleichungen die Wahrheitstabellen erstellt und 
 
 ```{python}
 #| code-fold: true
-#| echo: false
-#| label: tbl-WahrheitstabelleKontS1S3
+#| echo: true
+#| label: tbl-wahrheitstabellekonts1s3
 #| tbl-cap: Wahrheitstabelle Kontrolle S1 und S3
-
-from sympy.logic.boolalg import truth_table
 
 #print(S1eq.rhs.free_symbols)
 
@@ -239,11 +231,9 @@ display(Markdown(df1.to_markdown(index=False,tablefmt="github")))
 
 ```{python}
 #| code-fold: true
-#| echo: false
-#| label: tbl-WahrheitstabelleKontS2S4
+#| echo: true
+#| label: tbl-wahrheitstabellekonts2s4
 #| tbl-cap: Wahrheitstabelle Kontrolle S2 und S4
-
-from sympy.logic.boolalg import truth_table
 
 #print(S1eq.rhs.free_symbols)
 tt = []
@@ -270,27 +260,28 @@ display(Markdown(df2.to_markdown(index=False,tablefmt="github", colalign=["cente
 
 ```
 
-Die Tabellen stimmen überein; die Gleichungen bilden damit die Vorgaben ab.
+Die Tabellen @tbl-wahrheitstabellekonts1s3 und
+@tbl-wahrheitstabellekonts2s4 stimmen mit den Vorgaben überein; die
+Gleichungen bilden damit die Wahrheitstabellen ab.
 
 Die vier Gleichungen haben zwei verschiedene Formen. `S2` und `S4` sind Produkte
 von Summen: je zwei ODER-Glieder, ein UND, zuletzt das UND mit `E`. `S1` und `S3`
 bestehen aus nur drei Faktoren und kommen ohne ODER-Glied aus. Das ODER mit `B`
 macht aus dem getakteten Signal ein statisches: Mit `B = 1` steht der Ausgang
-bei freigegebenem `E` auf 1, unabhängig von PWM — das ist der Bremsbetrieb. Gemeinsam ist allen
-vier Zeilen der Faktor `E` am Ende, deshalb genügt für die Freigabe je ein
-UND-Gatter mit `E`. Die invertierten Signale `¬B` und `¬D` erzeugt je ein Inverter
-und stellt sie als Netz `nB` bzw. `nD` allen Zeilen zur Verfügung — zwei Inverter
-reichen für den ganzen Plan. Die Schaltung in @fig-LogikSchaltung folgt dieser
+bei freigegebenem `E` auf 1, unabhängig von PWM — das ist der Bremsbetrieb.
+Der Faktor `E` am Ende ist allen vier Zeilen gemeinsam; deshalb genügt für die
+Freigabe je ein UND-Gatter mit `E`. Die invertierten Signale $\overline{B}$ und $\overline{D}$ erzeugt je ein Inverter
+und stellt sie als Netz `nB` bzw. `nD` allen Zeilen zur Verfügung. Die Schaltung in @fig-LogikSchaltung folgt dieser
 Einteilung: Bei `S1` und `S3` entfällt die ODER-Stufe, ihr erstes Gatter ist schon
 ein UND; danach folgt in allen vier Zeilen das UND mit `E`.
 
 ### Logik Schaltung
 Die Logik in @fig-LogikSchaltung wird mit TTL-Gattern umgesetzt; alternativ wäre beispielsweise ein Mikrocontroller möglich.
-Vier Bausteine genügen: ein 74LS04 für die beiden Inverter, zwei 74LS08 für die
-UND-Verknüpfungen und ein 74LS32 für die ODER-Stufe. Jeder Ausgang hat seine eigene
+Vier Bausteine genügen: ein Inverterbaustein für die beiden Inverter, zwei
+UND-Bausteine für die UND-Verknüpfungen und ein ODER-Baustein für die ODER-Stufe. Jeder Ausgang hat seine eigene
 Zeile: `S1` und `S3` brauchen je zwei UND-Gatter, `S2` und `S4` je zwei
-ODER- und zwei UND-Gatter. Damit sind die acht UND-Gatter der beiden 74LS08 und die vier
-ODER-Gatter des 74LS32 voll belegt. Netznamen halten den Plan übersichtlich.
+ODER- und zwei UND-Gatter. Damit sind acht UND-Gatter und vier ODER-Gatter belegt.
+Netznamen halten den Plan übersichtlich.
 @fig-LogikSchaltung zeigt die
 vier Ausgangszeilen, @fig-LogikAnschluesse die Eingänge, die Inverter und die
 Versorgung. Die Gleichungen stehen oben in diesem Kapitel, die Zuordnung der
@@ -316,7 +307,7 @@ Es handelt sich um eine automatisch generierte Schaltung mit amerikanischen Symb
 
 ```{python}
 #| code-fold: true
-#| echo: false
+#| echo: true
 #| label: fig-SchaltungS1
 #| tbl-cap: Logik Schaltung für Steuersignal S1
 #| 
@@ -349,7 +340,7 @@ display(logicparse(S4string, outlabel='$S4$'))
 
 ![Zeile für `S4`: zwei ODER-Gatter, ein UND, das UND mit `E`](Grafiken/Hbruecke/H-Bridge_ControlLogic_S4.svg){#fig-LogikSchaltungS4}
 
-Steuerlogik mit 74LS-Gattern, Ausgang für Ausgang
+Steuerlogik mit Logikgattern, Ausgang für Ausgang
 :::
 
 ::: {#fig-LogikAnschluesse layout-ncol=2}
@@ -357,7 +348,7 @@ Steuerlogik mit 74LS-Gattern, Ausgang für Ausgang
 
 ![Inverter U2A und U2B für die Netze `nB` und `nD`](Grafiken/Hbruecke/H-Bridge_ControlLogic_Negation.svg){#fig-LogikNegation}
 
-![Versorgung der vier Bausteine mit 5 V](Grafiken/Hbruecke/H-Bridge_ControlLogic_Versorgung.svg){#fig-LogikVersorgung}
+![Versorgung der vier Bausteine mit 5 V](Grafiken/Hbruecke/H-Bridge_ControlLogic_Versorgung.svg){#fig-LogikVersorgung}
 
 Eingänge, Inverter und Versorgung der Steuerlogik
 :::
@@ -371,12 +362,9 @@ gezeichnet. Nach Änderungen am Schaltplan müssen die Simulationen erneut
 ausgeführt und die CSV-Dateien aktualisiert werden. Hinweise zur Darstellung
 stehen in @sec-Richtlinien-Simulation.
 
-Die Datei trennt mit Semikolon, schreibt Dezimalkomma, führt die Zeit in der Spalte
-`time` in Sekunden und für jede Größe eine Spalte mit dem Netznamen aus der
-Netzliste, `v(...)` für Spannungen und `i(...)` für Ströme. Abgeleitet sind
-`v(motor)` als Differenz der beiden Brückenausgänge sowie `i(motor)` und `w(motor)`
-aus den Messausgängen des Motormodells. Dabei entsprechen 1 V jeweils 1 A
-beziehungsweise 1 rad/s.
+Abgeleitet sind `v(motor)` als Differenz der beiden Brückenausgänge sowie
+`i(motor)` und `w(motor)` aus den Messausgängen des Motormodells. Dabei
+entsprechen 1 V jeweils 1 A beziehungsweise 1 rad/s.
 
 Zwei Zuordnungen im Code verbinden Datei und Diagramm: `simulationen` gibt jeder
 Exportdatei ihre Spalten und deren Teilbild, `labels` jeder Spalte Größenzeichen,
@@ -384,6 +372,7 @@ Einheit und Umrechnungsfaktor für die Achse.
 
 ```{python}
 #| code-fold: true
+#| echo: true
 
 #Spalte der CSV -> (Groessensymbol, Einheit, Faktor von SI auf die Achseneinheit)
 labels = {
@@ -453,7 +442,7 @@ Spalte jeder Kurve:
 
 ```{python}
 #| code-fold: true
-#| echo: false
+#| echo: true
 
 
 def als_latex(symbol):
@@ -470,7 +459,7 @@ def als_zahl(wert, stellen=0):
 
 def als_zeit(wert):
     #Zeit in ms mit so vielen Stellen, wie der Datensatz braucht (15 / 0,97 / 4,98);
-    #ein Fenster von 120 µs wäre mit einer Nachkommastelle nicht mehr zu erkennen
+    #ein Fenster von 120 µs wäre mit einer Nachkommastelle nicht mehr zu erkennen
     text = als_zahl(wert, 2)
     return text.rstrip('0').rstrip(',') if ',' in text else text
 
@@ -503,7 +492,7 @@ display(Markdown(pd.DataFrame(zeilen).to_markdown(index=False, tablefmt='github'
 :::{#fig-LogikSchaltungSim}
 ```{python}
 #| code-fold: true
-#| echo: false
+#| echo: true
 
 
 QBookHelpers.trans_plot(simulationen['logik']['datei'], simulationen['logik']['spalten'], labels)
@@ -511,19 +500,19 @@ QBookHelpers.trans_plot(simulationen['logik']['datei'], simulationen['logik']['s
 ```
 Simulation Logikschaltung mit TTL
 :::
-Die im Testlauf durchfahrenen stationären Kombinationen stimmen mit der
-Wahrheitstabelle überein. Das stützt die korrekte Umsetzung der TTL-Schaltung.
+Die stationären Eingangskombinationen stimmen im Testlauf mit der
+Wahrheitstabelle überein. Das bestätigt die korrekte Umsetzung der TTL-Schaltung.
 
-Bei 4 ms treten auf `S2` und `S4` Nadelimpulse auf. Dort wechselt `E` von 0 V
-auf 5 V, während `B` und `D` von 5 V auf 0 V wechseln. Während der endlichen
+Bei 4 ms treten auf `S2` und `S4` Nadelimpulse auf. Dort wechselt `E` von 0 V
+auf 5 V, während `B` und `D` von 5 V auf 0 V wechseln. Während der endlichen
 Flanken wird `E` bereits als 1 und `B` noch als 1 erkannt: Kurzzeitig liegt
 damit der Bremszustand an. `S1` und `S3` bleiben in diesem Fenster gesperrt.
 
 ```{python}
 #| code-fold: true
-#| echo: false
+#| echo: true
 
-#Der Nadelimpuls bei 4 ms: S2 ist dort nur fuer die Dauer der Eingangsflanken hoch,
+#Der Nadelimpuls bei 4 ms: S2 ist dort nur fuer die Dauer der Eingangsflanken hoch,
 #weil E schon oben liegt, waehrend B noch nicht unten ist. Alle Bloecke, in denen S2
 #hoch ist, werden nach ihrer Dauer getrennt -- der kuerzeste ist der Impuls.
 dfLogik = pd.read_csv(simulationen['logik']['datei'], sep=';', decimal=',')
@@ -534,7 +523,7 @@ wechsel = np.flatnonzero(np.diff(np.r_[0, hochS2, 0]) != 0)
 bloecke = list(zip(wechsel[0::2], wechsel[1::2]))
 dauern = [tLogik[b - 1] - tLogik[a] for a, b in bloecke]
 
-#Flankendauer der Testquelle: letzte Probe mit 0 V bis erste Probe mit 5 V bei 4 ms
+#Flankendauer der Testquelle: letzte Probe mit 0 V bis erste Probe mit 5 V bei 4 ms
 iStart = int(np.searchsorted(tLogik, 4e-3))
 proben = np.arange(iStart, iStart + 10)
 i0 = proben[dfLogik['v(enable)'].values[proben] < 0.01][-1]
@@ -547,9 +536,9 @@ QBookHelpers.calculate_num_value(Eq(tFlanke, tLogik[i5] - tLogik[i0]))
 QBookHelpers.print_values([tNadel, tFlanke])
 ```
 
-Der Impuls dauert etwa 680 ps; die Flanke von `E` dauert 1 ns. Die
+Der Impuls dauert etwa 680 ps; die Flanke von `E` dauert 1 ns. Die
 Wahrheitstabelle beschreibt stationäre Zustände, nicht das Verhalten während
-gleichzeitiger Eingangswechsel. Bei 12 ms wird der entsprechende Übergang nicht
+gleichzeitiger Eingangswechsel. Bei 12 ms wird der entsprechende Übergang nicht
 als Impuls sichtbar, weil `S2` anschließend auf 1 bleibt.
 
 Die berechnete Flankenzeit der Pegelanpassung (@sec-Gate-Treiber) ist wesentlich
@@ -558,23 +547,23 @@ jedoch nicht feststellen; dazu sind Gate-Verläufe zu untersuchen. Für einen
 realen Aufbau müssen auch Übergänge zwischen den Betriebszuständen geprüft werden.
 
 ## Ansteuerung der H-Brücke
-Die Brücke verwendet oben P-Kanal- und unten N-Kanal-MOSFETs. Gesteuert werden sie über die Gate-Source-Spannung. Auch bei S2 und S4 müssen Logikausgangsspannung und Treiberstrom für den jeweiligen MOSFET ausreichen. Für S1 und S3 benötigt die 5-V-Logik eine Pegelanpassung: Zum Sperren liegt das Gate auf Source-Potential, zum Einschalten ausreichend darunter. Dabei sind die zulässigen Gate-Source-Spannungen einzuhalten.
+Die Brücke verwendet oben P-Kanal- und unten N-Kanal-MOSFETs. Gesteuert werden sie über die Gate-Source-Spannung. Auch bei S2 und S4 müssen Logikausgangsspannung und Treiberstrom für den jeweiligen MOSFET ausreichen. Für S1 und S3 benötigt die 5-V-Logik eine Pegelanpassung: Zum Sperren liegt das Gate auf Source-Potential. Zum Einschalten muss das Gate ausreichend unter dem Source-Potential liegen. Dabei sind die zulässigen Gate-Source-Spannungen einzuhalten.
 
 | Ausgang TTL S1 und S3 | benötigtes Potential am Gate von S1 und S3 |
 |----------|----------|
-| 0 V   | $U_q$  |
-| 5 V   | ausreichend unter $U_q$, innerhalb der zulässigen Gate-Source-Spannung |
+| 0 V   | $U_q$  |
+| 5 V   | ausreichend unter $U_q$, innerhalb der zulässigen Gate-Source-Spannung |
 
 Für die Simulation wird diese Pegelanpassung mit Operationsverstärkern (OPVs) umgesetzt. Ihre Ausgangsspannung und Schaltgeschwindigkeit sind für einen realen Aufbau zu prüfen; langsames Schalten erhöht die Verluste.
 
-![Pegelanpassung mit TL084 und Leistungsstufe ](Grafiken/Hbruecke/H-Bridge_PowerStage.svg){#fig-OPV-Schaltung}
+![Pegelanpassung mit Operationsverstärker und Leistungsstufe ](Grafiken/Hbruecke/H-Bridge_PowerStage.svg){#fig-OPV-Schaltung}
 
 ## Verbesserte Gate-Ansteuerung {#sec-Gate-Treiber}
 
 Der Operationsverstärker ist hier ein Platzhalter, kein Entwurf. Wie weit er vom
-Nötigen entfernt ist, folgt aus der Gate-Ladung des IRF540N und dem Ausgangsstrom
-des TL084. Soll das Gate in der Flankenzeit $t_r$ umladen, braucht der Treiber den
-Strom nach @eq-IG. Der TL084 liefert nur einen Bruchteil davon, damit wird die
+Nötigen entfernt ist, folgt aus der Gate-Ladung des N-Kanal-MOSFETs und dem Ausgangsstrom
+des Operationsverstärkers. Soll das Gate in der Flankenzeit $t_r$ umladen, braucht der Treiber den
+Strom nach @eq-IG. Der Operationsverstärker liefert nur einen Bruchteil davon, damit wird die
 Flanke nach @eq-trTL einige Mikrosekunden lang; die Slew-Rate setzt ihr nach
 @eq-trSR eine Untergrenze. Die mittlere Leistung am Gate bleibt mit @eq-PG
 unkritisch, aber während der langen Flanke liegt am Transistor gleichzeitig
@@ -585,22 +574,22 @@ verlaufende Strom-Spannungs-Überlappungen an.
 
 ```{python}
 #| code-fold: true
-#| echo: false
+#| echo: true
 
-#Datenblattwerte des IRF540N und des TL084, dazu die Einstellungen der Simulation
-QG = MySymbol('Q_G',description='Gate-Ladung des IRF540N',value=71e-9,unit=u.C)
+#Datenblattwerte des N-Kanal-MOSFETs und des Operationsverstärkers, dazu die Einstellungen der Simulation
+QG = MySymbol('Q_G',description='Gate-Ladung des N-Kanal-MOSFETs',value=71e-9,unit=u.C)
 tr = MySymbol('t_r',description='Flankenzeit des Gates',value=100e-9,unit=u.s)
-ImaxTL = MySymbol('I_maxTL',description='Ausgangsstrom des TL084',value=20e-3,unit=u.A)
-SR = MySymbol('S_R',description='Slew-Rate des TL084',value=13e6,unit=u.V/u.s)
+ImaxTL = MySymbol('I_maxTL',description='Ausgangsstrom des Operationsverstärkers',value=20e-3,unit=u.A)
+SR = MySymbol('S_R',description='Slew-Rate des Operationsverstärkers',value=13e6,unit=u.V/u.s)
 UGS = MySymbol('U_GS',description='Gate-Source-Spannung beim Einschalten',value=10,unit=u.V)
 Uq = MySymbol('U_q',description='Versorgungsspannung der Brücke',value=20,unit=u.V)
 IM = MySymbol('I_M',description='Motorstrom',value=2,unit=u.A)
 fPWM = MySymbol('f_PWM',description='Schaltfrequenz',value=10e3,unit=u.Hz)
-RDSon = MySymbol('R_DSon',description='Durchlasswiderstand des IRF540N',value=44e-3,unit=u.ohm)
+RDSon = MySymbol('R_DSon',description='Durchlasswiderstand des N-Kanal-MOSFETs',value=44e-3,unit=u.ohm)
 D = MySymbol('D',description='Tastgrad',value=0.5)
 
 IG = MySymbol('I_G',description='Strom für die gewünschte Flanke',unit=u.A)
-trTL = MySymbol('t_rTL',description='Flanke mit dem TL084',unit=u.s)
+trTL = MySymbol('t_rTL',description='Flanke mit dem Operationsverstärker',unit=u.s)
 trSR = MySymbol('t_rSR',description='Flanke aus der Slew-Rate',unit=u.s)
 PG = MySymbol('P_G',description='mittlere Leistung am Gate',unit=u.W)
 Psw = MySymbol('P_sw',description='Schaltverlust je Transistor',unit=u.W)
@@ -629,13 +618,13 @@ Schaltverlust sind dort für jeden Spitzenstrom mit denselben Formeln gerechnet.
 
 ```{python}
 #| code-fold: true
-#| echo: false
+#| echo: true
 
 #Loesung -> (Spitzenstrom in A, Aufwand)
 treiber = [
-    ('Operationsverstärker (TL084)',ImaxTL.value,'vorhanden'),
-    ('Gegentakt-Emitterfolger (BC337/BC327)',0.5,'2 Transistoren je Kanal'),
-    ('Gate-Treiber-IC UCC27714',4.0,'1 IC je Halbbrücke'),
+    ('Operationsverstärker',ImaxTL.value,'vorhanden'),
+    ('Gegentakt-Emitterfolger',0.5,'2 Transistoren je Kanal'),
+    ('Gate-Treiber-IC',4.0,'1 IC je Halbbrücke'),
 ]
 
 vergleich = []
@@ -651,7 +640,7 @@ for loesung, strom, aufwand in treiber:
                       'Aufwand':aufwand})
 
 display(Markdown(pd.DataFrame(vergleich).to_markdown(index=False, tablefmt='github') +
-                 '\n\n: Ansteuerung im Vergleich; Verluste bei 20 V, 2 A und 10 kHz {#tbl-Gate-Treiber}\n'))
+                 '\n\n: Ansteuerung im Vergleich; Verluste bei 20 V, 2 A und 10 kHz {#tbl-Gate-Treiber}\n'))
 
 ```
 
@@ -661,9 +650,8 @@ Drei Wege führen aus der Notlösung:
    Pegelanpassung laden und entladen das Gate; Basiswiderstände begrenzen den
    Basisstrom.
 2. **Gate-Treiber-IC.** Ein passender Treiber stellt den benötigten Gate-Strom
-   bereit. Der UCC27714 von Texas Instruments
-   ([Datenblatt](https://www.ti.com/lit/ds/symlink/ucc27714.pdf)) ist ein
-   Beispiel für die Ansteuerung einer Halbbrücke mit N-Kanal-MOSFETs.
+   bereit. Ein spezieller Gate-Treiber ist ein Beispiel für die Ansteuerung
+   einer Halbbrücke mit N-Kanal-MOSFETs.
 3. **Integrierte Brücke.** Treiber und MOSFETs in einem IC, wie in
    @sec-Reale-Schaltung verglichen; dann entfällt die Ansteuerung als eigenes
    Thema.
@@ -677,31 +665,30 @@ Kondensator.
 
 Beim Wechsel zwischen den Schaltern eines Brückenzweigs ist gleichzeitiges
 Leiten zu vermeiden. Die erforderliche Totzeit hängt von Ansteuerung und
-Schaltzeiten ab und muss gegebenenfalls extern erzeugt werden; der UCC27714
-enthält keine interne Totzeitverriegelung. Auch Richtungs- und Bremswechsel
-sind daraufhin zu prüfen.
+Schaltzeiten ab und muss gegebenenfalls extern erzeugt werden. Auch Richtungs-
+und Bremswechsel sind daraufhin zu prüfen.
 
 ## Funktionsüberprüfung der H-Brücke
 Zur Simulation werden Logik, Pegelanpassung, H-Brücke und Motormodell wie in @fig-TopSheet zusammengeführt. Das Motormodell liefert unter anderem Ankerstrom, Drehzahl und Drehmoment, sodass sich auch der Bremsvorgang beurteilen lässt.
 
-Das Motormodell verwendet Parameter des maxon RE 25, 12 V, Bestellnummer 118743 [@MaxonRE25]. Die viskose Reibung ist eine vereinfachte Modellannahme aus dem Leerlaufstrom.
+Das Motormodell verwendet Parameter des maxon RE 25, 12 V, Bestellnummer 118743 [@MaxonRE25]. Die viskose Reibung ist eine vereinfachte Modellannahme aus dem Leerlaufstrom.
 
 | Größe | Zeichen | Datenblatt | im Modell |
 |---|---|---|---|
-| Ankerwiderstand | $R_A$ | 2,18 Ω | `Ra=2.18` |
-| Ankerinduktivität | $L_A$ | 238 µH | `La=238u` |
-| Drehmomentkonstante | $K_T$ | 23,5 mN·m/A | `Kt=23.5m` |
-| EMK-Konstante | $K_E$ | 23,5 mV·s/rad (aus 406 min⁻¹/V) | `Ke=23.5m` |
-| Rotorträgheit | $J$ | 10,8 g·cm² = 1,08·10⁻⁶ kg·m² | `J=1.08u` |
-| viskose Reibung | $B$ | Modellannahme: 1,22·10⁻⁶ N·m·s/rad (aus 26,3 mA Leerlaufstrom) | `Bfric=1.22u` |
+| Ankerwiderstand | $R_A$ | 2,18 Ω | `Ra=2.18` |
+| Ankerinduktivität | $L_A$ | 238 µH | `La=238u` |
+| Drehmomentkonstante | $K_T$ | 23,5 mN·m/A | `Kt=23.5m` |
+| EMK-Konstante | $K_E$ | 23,5 mV·s/rad (aus 406 min⁻¹/V) | `Ke=23.5m` |
+| Rotorträgheit | $J$ | 10,8 g·cm² = 1,08·10⁻⁶ kg·m² | `J=1.08u` |
+| viskose Reibung | $B$ | Modellannahme: 1,22·10⁻⁶ N·m·s/rad (aus 26,3 mA Leerlaufstrom) | `Bfric=1.22u` |
 
 : Parameter des Motormodells nach Datenblatt und Modellannahme {#tbl-Motorparameter}
 
 ```{python}
 #| code-fold: true
-#| echo: false
+#| echo: true
 
-#Datenblattwerte des maxon RE 25, 12 V; dieselben Werte stehen in @tbl-Motorparameter
+#Datenblattwerte des maxon RE 25, 12 V; dieselben Werte stehen in @tbl-Motorparameter
 Ra = MySymbol('R_A',description='Ankerwiderstand',value=2.18,unit=u.ohm)
 La = MySymbol('L_A',description='Ankerinduktivität',value=238e-6,unit=u.H)
 Kt = MySymbol('K_T',description='Drehmomentkonstante',value=23.5e-3,unit=u.N*u.m/u.A)
@@ -716,7 +703,7 @@ QBookHelpers.print_values([taum])
 ```
 
 Die vereinfachte mechanische Zeitkonstante nach @eq-tau vernachlässigt Reibung
-und elektrische Ankerdynamik. Sie liegt nahe bei den 4,25 ms des Datenblatts.
+und elektrische Ankerdynamik. Sie liegt nahe bei den 4,25 ms des Datenblatts.
 Der zusätzliche Parallelzweig des Modells (`Rp`, `Lp`) ist mit `Rp=1G`
 praktisch offen.
 
@@ -724,27 +711,27 @@ praktisch offen.
 
 Das Motormodell ist ein Unterbaustein (`Motor_DC`); seine vier Messausgänge `w`,
 `ia`, `emf` und `tq` bleiben offen und geben Drehzahl, Ankerstrom, EMK und
-Drehmoment als Spannungen aus. Die Quellen der Eingänge liegen in fünf Blöcken
-übereinander: "Truth Table Test", "Left", "Right", "Break" und "Left Right Break".
-In die Simulation geht nur der letzte, die vier anderen sind als *exclude from
-simulation* markiert, damit ihre Quellen nicht gegen die aktiven arbeiten. Einen
-anderen Betriebszustand stellt man auf zwei Wegen ein: entweder die vier
-Gleichspannungswerte im aktiven Block ändern oder die Quellen des gewünschten
-Blocks in die Simulation nehmen und dafür die von "Left Right Break" ausschließen
-(Symbolproperties > Simulation). Die Analyse steht als Text auf dem Blatt,
+Drehmoment als Spannungen aus. Die Quellen der Eingänge liegen in fünf benannten Blöcken übereinander:
+`Truth Table Test`, `Left`, `Right`, `Break` und `Left Right Break`. Nur der
+Block `Left Right Break` wird in die Simulation aufgenommen; die vier anderen
+sind als `exclude from simulation` markiert. Einen anderen Betriebszustand stellt
+man auf zwei Wegen ein: Entweder werden die vier Gleichspannungswerte im aktiven
+Block geändert oder die Quellen des gewünschten Blocks werden in die Simulation
+aufgenommen und die Quellen des Blocks `Left Right Break` ausgeschlossen
+(Symboleigenschaften > Simulation). Die Analyse steht als Text auf dem Blatt,
 `.tran 1m 15m 0 1m uic`.
 
-Nun können die Betriebszustände simuliert werden. Die Analyse läuft über 15 ms,
-die Versorgung der Brücke ist $U_q = 20$ V, die Logik arbeitet auf 5 V:
+Nun können die Betriebszustände simuliert werden. Die Analyse läuft über 15 ms,
+die Versorgung der Brücke ist $U_q = 20$ V, die Logik arbeitet auf 5 V:
 
 | Einstellung | Wert |
 |---|---|
-| Analyse | Transientenanalyse 0 … 15 ms |
-| Versorgung $U_q$ | 20 V |
-| Logikversorgung | 5 V |
-| PWM | 10 kHz, 50 % Tastgrad (100 µs Periode, 50 µs ein) |
-| Enable | 5 V, dauernd |
-| Betriebsarten | 0 … 5 ms Linkslauf ($D = 0$), 5 … 10 ms Rechtslauf ($D = 1$), 10 … 15 ms Bremsen ($B = 1$) |
+| Analyse | Transientenanalyse 0 … 15 ms |
+| Versorgung $U_q$ | 20 V |
+| Logikversorgung | 5 V |
+| PWM | 10 kHz, 50 % Tastgrad (100 µs Periode, 50 µs ein) |
+| Enable | 5 V, dauernd |
+| Betriebsarten | 0 … 5 ms Linkslauf ($D = 0$), 5 … 10 ms Rechtslauf ($D = 1$), 10 … 15 ms Bremsen ($B = 1$) |
 
 : Einstellungen der Simulation in @fig-BridgeSim und @fig-BridgeSimPWM {#tbl-SimEinstellungen}
 
@@ -754,18 +741,18 @@ die Versorgung der Brücke ist $U_q = 20$ V, die Logik arbeitet auf 5 V:
 :::{#fig-BridgeSim}
 ```{python}
 #| code-fold: true
-#| echo: false
+#| echo: true
 
 
 QBookHelpers.trans_plot(simulationen['bruecke']['datei'], simulationen['bruecke']['spalten'], labels)
 
 ```
-Simulation der H-Brücke mit 10 kHz PWM: Linkslauf, Rechtslauf und Bremsen
+Simulation der H-Brücke mit 10 kHz PWM: Linkslauf, Rechtslauf und Bremsen
 :::
 :::{#fig-BridgeSimPWM}
 ```{python}
 #| code-fold: true
-#| echo: false
+#| echo: true
 
 
 QBookHelpers.trans_plot(simulationen['bruecke_pwm']['datei'], simulationen['bruecke_pwm']['spalten'], labels)
@@ -776,33 +763,39 @@ PWM-Takt, Motorspannung, Motorstrom und Drehzahl im selben Lauf
 
 ## Schalten induktiver Lasten {#sec-Freilauf}
 
-Der Strom in einer Induktivität kann nicht springen. Nach dem Induktionsgesetz
+Eine Induktivität kann den Strom nicht sprunghaft ändern. Nach dem
+Induktionsgesetz
 
-$$u_L=L_A\frac{\mathrm{d}i}{\mathrm{d}t}$$
+$$u_L=L_A\frac{\mathrm{d}i_L}{\mathrm{d}t}$$
 
-braucht er beim Abschalten einen Pfad; fehlt er, entsteht am Schaltknoten eine
-Spannungsspitze. Die Brücke schaltet die Motorwicklung im PWM-Takt, deshalb
-wiederholt sich der Vorgang in jeder Periode. Zuerst der einzelne Schaltvorgang,
-dann derselbe Vorgang als Takt.
+wird beim Abschalten die in der Wicklung gespeicherte magnetische Energie
+weitergeführt. Der Strom fließt daher vorerst weiter. Kann er keinen
+geschlossenen Umlaufpfad finden, erzeugt er eine hohe Induktionsspannung.
+Deshalb braucht die Wicklung einen geschlossenen Umlaufpfad, zum Beispiel eine
+Freilaufdiode.
+
+Die H-Brücke schaltet die Motorwicklung im PWM-Takt. Dadurch wiederholt sich der
+Abbau des Wicklungsstroms in jeder Abschaltphase.
 
 ### Abschalten der Wicklung
 
-Zwei gleiche Aufbauten (@fig-FreilaufAufbau, @fig-FreilaufAufbauOhne), beide mit
-dem Motormodell ($R_A=2{,}18\,\Omega$, $L_A=238\,\mu\mathrm{H}$) und einem IRF540N,
-der bei 12 V mit 100 Hz und 50 % Tastgrad schaltet; der zweite ohne Freilaufdiode
-D1 (1N5818).
+Verglichen werden zwei gleiche Aufbauten (@fig-FreilaufAufbau,
+@fig-FreilaufAufbauOhne). Beide verwenden das Motormodell
+($R_A=2{,}18\,\Omega$, $L_A=238\,\mu\mathrm{H}$) und einen N-Kanal-MOSFET,
+der bei 12 V mit 100 Hz und 50 % Tastgrad schaltet. Der erste Aufbau enthält
+die Freilaufdiode D1; im zweiten Aufbau fehlt sie.
 
 ![Aufbau mit Freilaufdiode](Grafiken/Hbruecke/Freilauf-Test_MitDiode.svg){#fig-FreilaufAufbau}
 
 ![Aufbau ohne Freilaufdiode](Grafiken/Hbruecke/Freilauf-Test_OhneDiode.svg){#fig-FreilaufAufbauOhne}
 
 @tbl-Freilaufmessung wertet beide Läufe aus. Öffnungszeitpunkt ist der letzte
-Messpunkt vor der Spitze, bei dem der Schaltknoten noch unter 1 V liegt; der
+Messpunkt vor der Spitze, bei dem der Schaltknoten noch unter 1 V liegt; der
 Stromabbau endet bei 2 % des Anfangsstroms.
 
 ```{python}
 #| code-fold: true
-#| echo: false
+#| echo: true
 
 def freilauf_messwerte(datei):
     df = pd.read_csv(datei,sep=';',decimal=',')
@@ -843,7 +836,7 @@ display(Markdown(pd.DataFrame(zeilen).to_markdown(index=False, tablefmt='github'
 :::{#fig-FreilaufMitDiode}
 ```{python}
 #| code-fold: true
-#| echo: false
+#| echo: true
 
 
 QBookHelpers.trans_plot(simulationen['freilauf']['datei'], simulationen['freilauf']['spalten'], labels)
@@ -861,7 +854,7 @@ schwingen danach mit der Ankerinduktivität kurz nach.
 :::{#fig-FreilaufOhneDiode}
 ```{python}
 #| code-fold: true
-#| echo: false
+#| echo: true
 
 
 QBookHelpers.trans_plot(simulationen['ohne_diode']['datei'], simulationen['ohne_diode']['spalten'], labels)
@@ -878,13 +871,13 @@ $$\Delta U\approx I_0\sqrt{\frac{L_A}{C}}.$$ {#eq-dU}
 
 $C=2{,}3\,\mathrm{nF}$ ist eine Annahme für die wirksame Kapazität des Modells,
 kein Datenblattwert; @tbl-Freilaufrechnung stellt Rechnung und Messung gegenüber.
-Die simulierte Spitze liegt weit über der Sperrspannung des IRF540N: Ein realer
+Die simulierte Spitze liegt weit über der Sperrspannung des verwendeten N-Kanal-MOSFETs: Ein realer
 MOSFET kann in den Lawinendurchbruch gehen, und ob er die Energie übersteht, hängt
 von Strom, Energie und Temperatur ab.
 
 ```{python}
 #| code-fold: true
-#| echo: false
+#| echo: true
 
 I0 = mitD['strom']
 C = 2.3e-9
@@ -914,15 +907,15 @@ Mittelwert und konstanter EMK beträgt die Welligkeit nach @eq-dI
 $$\Delta I=\frac{U_qD(1-D)}{L_Af_\mathrm{PWM}}.$$ {#eq-dI}
 
 @tbl-Welligkeit vergleicht die Näherung mit den Simulationsdaten; das Fenster von
-6 ms bis 9 ms enthält noch den Übergang nach der Richtungsänderung. In
+6 ms bis 9 ms enthält noch den Übergang nach der Richtungsänderung. In
 @fig-PWMZeitraum sind zwei Perioden daraus im Ausschnitt zu sehen.
 
 ```{python}
 #| code-fold: true
-#| echo: false
+#| echo: true
 
-dI = MySymbol('Delta_I',description='Stromwelligkeit bei 20 V',unit=u.A)
-dI12 = MySymbol('Delta_I_12',description='Stromwelligkeit bei 12 V',unit=u.A)
+dI = MySymbol('Delta_I',description='Stromwelligkeit bei 20 V',unit=u.A)
+dI12 = MySymbol('Delta_I_12',description='Stromwelligkeit bei 12 V',unit=u.A)
 Ub = MySymbol('U_B',description='Versorgung des Freilauftests',value=12,unit=u.V)
 
 QBookHelpers.calculate_num_value(Eq(dI,Uq*D*(1-D)/(La*fPWM)))
@@ -936,20 +929,20 @@ perioden = np.floor(tBruecke[wahl]*fPWM.value)
 welligkeit = [np.ptp(iBruecke[wahl][perioden == p]) for p in np.unique(perioden)]
 
 zeilen = [
-    {'Versuch': 'Rechnung 20 V', 'Stromwelligkeit in A': als_zahl(dI.value,2)},
-    {'Versuch': 'Rechnung 12 V', 'Stromwelligkeit in A': als_zahl(dI12.value,2)},
-    {'Versuch': 'Simulation 20 V, 6 bis 9 ms',
+    {'Versuch': 'Rechnung 20 V', 'Stromwelligkeit in A': als_zahl(dI.value,2)},
+    {'Versuch': 'Rechnung 12 V', 'Stromwelligkeit in A': als_zahl(dI12.value,2)},
+    {'Versuch': 'Simulation 20 V, 6 bis 9 ms',
      'Stromwelligkeit in A': f'{als_zahl(min(welligkeit),2)} … {als_zahl(max(welligkeit),2)}'},
 ]
 display(Markdown(pd.DataFrame(zeilen).to_markdown(index=False, tablefmt='github') +
-                 '\n\n: Stromwelligkeit bei $D = 0{,}5$ und 10 kHz {#tbl-Welligkeit}\n'))
+                 '\n\n: Stromwelligkeit bei $D = 0{,}5$ und 10 kHz {#tbl-Welligkeit}\n'))
 
 ```
 
 :::{#fig-PWMZeitraum}
 ```{python}
 #| code-fold: true
-#| echo: false
+#| echo: true
 
 
 QBookHelpers.trans_plot(simulationen['pwm_zeitraum']['datei'], simulationen['pwm_zeitraum']['spalten'], labels,
@@ -964,13 +957,13 @@ Im kontinuierlichen Betrieb behält der Strom seine Richtung, im lückenden erre
 er null; dann sagt $\bar U_\mathrm{Motor}=DU_q$ die Drehzahl nicht mehr voraus. Die
 Welligkeit ist bei $D=0{,}5$ am größten und sinkt mit $L_A$ und $f_\mathrm{PWM}$,
 Wicklungswiderstand, Gegenspannung und nichtideale Schalter verformen den Verlauf.
-Hörbares Pfeifen der Wicklung ist der Grund, Motoren oberhalb des Hörbereichs zu
-takten; die 10 kHz hier sind gewählt, damit die Flanken im Diagramm sichtbar
-bleiben.
+Motoren werden oberhalb des Hörbereichs getaktet, damit die Wicklung nicht hörbar
+pfeift. Die 10 kHz in diesem Kapitel sind gewählt, damit die Flanken im Diagramm
+sichtbar bleiben.
 
 **Rückwirkung auf die Versorgung.** Die Brücke zieht den Strom in Paketen: je
-Periode für $t_\mathrm{ein}$ aus $U_q$, im Mittel $\bar I_q=DI_A$. Bei 2 A und
-$D=0{,}5$ sind das 1 A, die Quelle sieht aber einen Rechteckstrom mit 10 kHz und
+Periode für $t_\mathrm{ein}$ aus $U_q$, im Mittel $\bar I_q=DI_A$. Bei 2 A und
+$D=0{,}5$ sind das 1 A, die Quelle sieht aber einen Rechteckstrom mit 10 kHz und
 dessen Oberwellen. Ein Kondensator neben der Brücke übernimmt die Differenz
 zwischen Paket und Mittelwert. Für eine zulässige Welligkeit $\Delta U_q$ der
 Versorgung folgt aus $I=C\,\mathrm{d}U/\mathrm{d}t$:
@@ -979,7 +972,7 @@ $$C_B=\frac{I_AD}{f_\mathrm{PWM}\Delta U_q}.$$ {#eq-CBuffer}
 
 ```{python}
 #| code-fold: true
-#| echo: false
+#| echo: true
 
 UQripple = MySymbol('Delta_U_q',description='zulässige Welligkeit der Versorgung',value=0.5,unit=u.V)
 CB = MySymbol('C_B',description='Pufferkondensator an der Brücke',unit=u.F)
@@ -989,7 +982,7 @@ QBookHelpers.print_values([CB])
 
 ```
 
-Bei $\Delta U_q=0{,}5$ V ergibt @eq-CBuffer 200 µF. Ohne Pufferung bricht die
+Bei $\Delta U_q=0{,}5$ V ergibt @eq-CBuffer 200 µF. Ohne Pufferung bricht die
 Speisespannung an den Zuleitungen ein; der Kondensator gehört unmittelbar
 an die Brücke, kurze Leistungsbahnen dazu (@sec-Reale-Schaltung).
 
@@ -998,14 +991,14 @@ an die Brücke, kurze Leistungsbahnen dazu (@sec-Reale-Schaltung).
 Die Simulation überprüft die Funktion, aber nicht die Belastbarkeit der realen
 Schaltung. Für den Aufbau sind insbesondere folgende Punkte zu beachten:
 
-* **Versorgung und Motor:** Der maxon RE 25 ist für 12 V ausgelegt; die Brücke
-  wird in der Simulation mit 20 V und 50 % Tastgrad betrieben. Im idealisierten
-  kontinuierlichen Betrieb ergibt das eine mittlere Ankerspannung von etwa 10 V.
-  Die Spannungspulse erreichen dennoch 20 V; Strom und Drehzahl sind auch bei
+* **Versorgung und Motor:** Der maxon RE 25 ist für 12 V ausgelegt; die Brücke
+  wird in der Simulation mit 20 V und 50 % Tastgrad betrieben. Im idealisierten
+  kontinuierlichen Betrieb ergibt das eine mittlere Ankerspannung von etwa 10 V.
+  Die Spannungspulse erreichen dennoch 20 V; Strom und Drehzahl sind auch bei
   Anlauf und Stillstand zu prüfen.
-* **Gate-Ansteuerung:** Der TL084 ist kein Gate-Treiber (@sec-Gate-Treiber).
+* **Gate-Ansteuerung:** Der Operationsverstärker ist kein Gate-Treiber (@sec-Gate-Treiber).
   Ausgangshub und Treiberstrom müssen für die MOSFETs ausreichen. Liegt bei
-  20 V Versorgung beispielsweise das P-Kanal-Gate im Sperrzustand nur bei 17 V,
+  20 V Versorgung beispielsweise das P-Kanal-Gate im Sperrzustand nur bei 17 V,
   ergibt sich $U_{GS}=17\,\mathrm{V}-20\,\mathrm{V}=-3\,\mathrm{V}$; das sichere
   Sperren muss anhand der Datenblattgrenzen überprüft werden. Gate-Widerstände
   sind passend zu Treiber, MOSFET und Layout zu dimensionieren.
@@ -1015,10 +1008,11 @@ Schaltung. Für den Aufbau sind insbesondere folgende Punkte zu beachten:
   müssen gegen gleichzeitiges Leiten beider Schalter eines Brückenzweigs abgesichert
   werden. Überstrom-, Übertemperatur- und Unterspannungsschutz fehlen im Entwurf.
 
-Ein integrierter Treiber wie der DRV8871 [@DRV8871] enthält eine H-Brücke,
-Stromregelung und Schutzfunktionen. Weitere Beispiele reichen vom Treiber
-[@DriverTLE7182EM] über Logik mit Treiber [@LogicDriverL99H02] bis zur integrierten
-H-Brücke [@LogicDriverBridgeIFX9201SG; @LogicDriverBridgeL298].
+Ein integrierter Treiber kann eine H-Brücke, eine Stromregelung und
+Schutzfunktionen enthalten. Ein Beispiel ist der in [@DRV8871] beschriebene
+Baustein. Weitere Beispiele reichen vom Brücken-Treiber [@DriverTLE7182EM] über
+Logik mit Treiber [@LogicDriverL99H02] bis zur integrierten H-Brücke
+[@LogicDriverBridgeIFX9201SG; @LogicDriverBridgeL298].
 
 Für eine Platine sind außerdem Versorgungskondensatoren, geeignete Anschlüsse und
 ein Layout mit kurzen Gate-Schleifen und ausreichend breiten Leistungsbahnen
