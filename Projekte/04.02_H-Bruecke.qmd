@@ -33,7 +33,7 @@ Um die oben geforderten Betriebszustände zu erreichen, bedarf es der H-Brücke,
 
 ![H-Brücke [@HBruecke] ](Grafiken/Hbruecke/Vierquadrantensteller.png){#fig-H-Bruecke}
 
-### Funktionsweise
+## Funktionsweise
 Für die Erklärung der Funktionsweise werden die MOSFET's durch gedachte Schalter ersetzt. Dies ist zulässig, da der MOSFET als Schalter betrieben werden kann. Siehe dazu @sec-MOSFET. 
 
 ![Ersatzschaltbild H-Brücke mit Schaltern ](Grafiken/Hbruecke/MitSchaltern.png){#fig-H-BrueckeMS}
@@ -42,26 +42,26 @@ $S_1, S_2, S_3$ und $S_4$ sind dabei die Schalter, die den MOSFET ersetzen. Zur 
 
 Der Trick ist, den Stromfluss durch den Motor für Rechtslauf und Linkslauf umzukehren. Dies gelingt wie folgt.
 
-#### Linkslauf
+### Linkslauf
 
 ![Ersatzschaltbild H-Brücke mit Schaltern, Linkslauf ](Grafiken/Hbruecke/MitSchalternLL.png){#fig-H-BrueckeMSLL}
 
 Transistoren $S_2$ und $S_3$ müssen durchschalten. Transistoren $S_1$ und $S_4$ müssen gesperrt sein.
 
 
-#### Rechtslauf
+### Rechtslauf
 
 ![Ersatzschaltbild H-Brücke mit Schaltern, Rechtslauf ](Grafiken/Hbruecke/MitSchalternRL.png){#fig-H-BrueckeMSRL}
 
 Transistoren $S_1$ und $S_4$ müssen durchschalten. Transistoren $S_2$ und $S_3$ müssen gesperrt sein.
 
-#### Bremsen  
+### Bremsen  
 
 Um den Motor zu bremsen, muss er kurzgeschlossen werden. Daraus ergibt sich, dass die Transistoren $S_2$ und $S_4$ durchgeschaltet sind und die Transistoren $S_1$ und $S_3$  gesperrt sind.
 
 ![Ersatzschaltbild H-Brücke mit Schaltern, Bremsen ](Grafiken/Hbruecke/MitSchalternBremse.png){#fig-H-BrueckeMSBremse}
 
-#### Interaktiver Simulator
+### Interaktiver Simulator
 
 Mit dem folgenden Simulator kann das Verhalten der H-Brücke interaktiv ausprobiert werden. Die Schaltzustände der Transistoren werden dabei von der Steuerlogik ($E$, $D$, $B$ und PWM) vorgegeben, der Simulator zeigt die resultierenden Schaltzustände, den Stromfluss und die Reaktion des Motors.
 
@@ -355,7 +355,7 @@ die den Vcc-Netzen des Blattes die Spannung gibt.
 
 Mittels Simulation kann die Funktion der Schaltung überprüft werden. Dazu wird der zeitliche Verlauf mit der Wahrheitstabelle verglichen. Stimmen die Signale überein, ist die Schaltung richtig.  
 
-#### Woher Schaltplan und Kurven stammen {#sec-Herkunft}
+### Woher Schaltplan und Kurven stammen {#sec-Herkunft}
 
 Die Kurven sind keine Bildschirmfotos des Simulatorfensters: KiCad schreibt die
 Transientenanalyse als CSV, der Kapitelcode zeichnet sie bei jedem Rendern neu.
@@ -511,7 +511,7 @@ Diese Pegelanpassung lässt sich einfach mit OPVs realisieren. Durch die Slew-Ra
 
 ![Pegelanpassung mit TL084 und Leistungsstufe ](Grafiken/Hbruecke/H-Bridge_PowerStage.svg){#fig-OPV-Schaltung}
 
-### Bessere Lösungen für die Gate-Ansteuerung {#sec-Gate-Treiber}
+## Bessere Lösungen für die Gate-Ansteuerung {#sec-Gate-Treiber}
 
 Der Operationsverstärker ist hier ein Platzhalter, kein Entwurf. Wie weit er vom
 Nötigen entfernt ist, folgt aus der Gate-Ladung des IRF540N und dem Ausgangsstrom
@@ -850,7 +850,7 @@ führt ihn nur während der kurzen Totzeit, in der keiner der beiden eingeschalt
 ist. Aus demselben Grund braucht ein Relais oder ein einzelner MOSFET eine
 Freilaufdiode.
 
-### Was beim Abschalten der Induktivität passiert {#sec-Freilauf}
+## Was beim Abschalten der Induktivität passiert {#sec-Freilauf}
 
 Öffnet der Schalter, treibt die Induktivität den Ankerstrom weiter; bleibt kein
 Weg, steigt die Spannung so weit, bis etwas nachgibt. Aus dem Induktionsgesetz
