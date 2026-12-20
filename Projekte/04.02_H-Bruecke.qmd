@@ -481,6 +481,57 @@ Das Zeitdiagramm enthält die Kombinationen, die der Testlauf durchfährt; alle
 stimmen mit der Wahrheitstabelle überein. Somit ist davon auszugehen, dass die
 TTL-Schaltung korrekt umgesetzt wurde.
 
+Eine Ausnahme im Zeitdiagramm ist keine Zeile der Wahrheitstabelle: Bei 4 ms stehen
+auf `S2` und `S4` Nadelimpulse. Dort wechseln drei Eingänge im selben Augenblick —
+`E` geht von 0 V auf 5 V, `B` und `D` gehen von 5 V auf 0 V. Weil die Quellen
+endlich schnell schalten, liegt `E` schon über der Schwelle, während `B` sie noch
+nicht verlassen hat; für diese Zeitspanne steht die Kombination `E` = 1 und
+`B` = 1 an, also die Bremszeile. `S1` und `S3` bleiben in diesem Fenster gesperrt,
+weil in ihren Gleichungen `¬B` steht — die Nadel erscheint genau auf den beiden
+Ausgängen, deren Gleichung `B` als ODER-Term führt.
+
+```{python}
+#| code-fold: true
+#| echo: false
+
+#Der Nadelimpuls bei 4 ms: S2 ist dort nur fuer die Dauer der Eingangsflanken hoch,
+#weil E schon oben liegt, waehrend B noch nicht unten ist. Alle Bloecke, in denen S2
+#hoch ist, werden nach ihrer Dauer getrennt -- der kuerzeste ist der Impuls.
+dfLogik = pd.read_csv(simulationen['logik']['datei'], sep=';', decimal=',')
+tLogik = dfLogik['time'].values
+hochS2 = (dfLogik['v(s2)'].values > 1.8).astype(int)
+
+wechsel = np.flatnonzero(np.diff(np.r_[0, hochS2, 0]) != 0)
+bloecke = list(zip(wechsel[0::2], wechsel[1::2]))
+dauern = [tLogik[b - 1] - tLogik[a] for a, b in bloecke]
+
+#Flankendauer der Testquelle: letzte Probe mit 0 V bis erste Probe mit 5 V bei 4 ms
+iStart = int(np.searchsorted(tLogik, 4e-3))
+proben = np.arange(iStart, iStart + 10)
+i0 = proben[dfLogik['v(enable)'].values[proben] < 0.01][-1]
+i5 = proben[dfLogik['v(enable)'].values[proben] > 4.99][0]
+
+tNadel = MySymbol('t_Nadel', description='Dauer des Nadelimpulses auf S2', unit=u.s)
+tFlanke = MySymbol('t_Fl', description='Flankendauer der Testquelle', unit=u.s)
+QBookHelpers.calculate_num_value(Eq(tNadel, min(dauern)))
+QBookHelpers.calculate_num_value(Eq(tFlanke, tLogik[i5] - tLogik[i0]))
+QBookHelpers.print_values([tNadel, tFlanke])
+```
+
+Der Impuls ist damit so breit wie die Flanke der Quelle selbst: 680 ps gegen die
+1 ns, in denen `E` von 0 V auf 5 V geht. Die Wahrheitstabelle beschreibt stationäre
+Zustände, über die Reihenfolge zweier Flanken sagt sie nichts — das ist ein
+Wettlauf zweier Eingänge, kein Logikfehler. Bei 12 ms wiederholt sich derselbe
+Vorgang; sichtbar ist dort nichts, weil `S2` im Anschluss ohnehin auf 1 steht.
+
+Folgenlos bleibt der Impuls aus zwei Gründen. Er würde die Brücke nicht stören,
+denn `E` = 1 und `B` = 1 ist der Bremszustand: `S2` und `S4` leiten, `S1` und `S3`
+sperren, der Anker ist kurzgeschlossen. Und er kommt gar nicht bis zum Gate, weil
+die Pegelanpassung für eine Flanke einige Mikrosekunden braucht (@sec-Gate-Treiber)
+— Größenordnungen mehr als eine Nanosekunde. Wer den Wettlauf ausschließen will,
+schaltet die Eingänge nacheinander; in einem Mikrocontroller ist das eine Zeile
+Code.
+
 ## Ansteuerung der H-Brücke
 Die H-Brücke besteht aus P-Kanal MOSFETs und N-Kanal MOSFETs. MOSFETs werden über den Potentialunterschied zwischen Gate und Source gesteuert. Bei den N-Kanal MOSFETs S2 und S4 könnte direkt der Ausgang der Logikschaltung verwendet werden, sofern die notwendige Leistung zur Verfügung steht. Bei den P-Kanal MOSFETs S1 und S3 ist dies nicht möglich, da die Logikschaltung nicht das geeignete Potential liefern kann. Die P-Kanal MOSFETs sperren, wenn am Gate dieselbe Spannung anliegt wie am Source Eingang. Sie leiten, wenn am Gate Ground anliegt. Es muss also eine Schaltung entworfen werden, welche die Potentiale anpasst. Aus der obigen Überlegung ergibt sich folgende Anforderung an die Pegelanpassung.
 
