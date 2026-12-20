@@ -599,8 +599,8 @@ Drei Wege führen aus der Notlösung:
 
 1. **Gegentakt-Emitterfolger.** Zwei komplementäre Transistoren hinter der
    Pegelanpassung laden und entladen das Gate, Basiswiderstände begrenzen den
-   Basisstrom. Das ist die billigste Lösung und bleibt bei der Handverdrahtung,
-   verlangt aber weiterhin eine eigene Pegelanpassung für den P-Kanal.
+   Basisstrom. Das ist die billigste Lösung, verlangt aber weiterhin eine eigene
+   Pegelanpassung für den P-Kanal.
 2. **Gate-Treiber-IC.** Ein Baustein mit eigenem Gegentakt-Ausgang, 1 … 9 A
    Spitzenstrom, Unterspannungssperre und meist einer Totzeit — etwa der UCC27714
    von Texas Instruments
