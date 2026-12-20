@@ -787,9 +787,10 @@ dann derselbe Vorgang als Takt.
 
 ### Abschalten der Wicklung
 
-Zwei gleiche Aufbauten, beide mit dem Motormodell ($R_A=2{,}18\,\Omega$,
-$L_A=238\,\mu\mathrm{H}$) und einem IRF540N, der bei 12 V mit 100 Hz und 50 %
-Tastgrad schaltet; der zweite ohne Freilaufdiode D1 (1N5818).
+Zwei gleiche Aufbauten (@fig-FreilaufAufbau, @fig-FreilaufAufbauOhne), beide mit
+dem Motormodell ($R_A=2{,}18\,\Omega$, $L_A=238\,\mu\mathrm{H}$) und einem IRF540N,
+der bei 12 V mit 100 Hz und 50 % Tastgrad schaltet; der zweite ohne Freilaufdiode
+D1 (1N5818).
 
 ![Aufbau mit Freilaufdiode](Grafiken/Hbruecke/Freilauf-Test_MitDiode.svg){#fig-FreilaufAufbau}
 
@@ -854,8 +855,8 @@ Schaltvorgang mit Freilaufdiode: Spannung am Schaltknoten, Ankerstrom und Dioden
 Mit `D1` steigt der Schaltknoten nur bis $U_B+U_F\approx12{,}5\,\mathrm{V}$. Die
 Diode übernimmt den Ankerstrom, führt ihn im Kreis zurück
 [@FreilaufdiodeGrundlagen; @FreilaufdiodeETSystem] und sperrt nach dem
-Nulldurchgang; Kapazitäten von Diode und Transistor schwingen danach mit der
-Ankerinduktivität kurz nach.
+Nulldurchgang (@fig-FreilaufMitDiode); Kapazitäten von Diode und Transistor
+schwingen danach mit der Ankerinduktivität kurz nach.
 
 :::{#fig-FreilaufOhneDiode}
 ```{python}
@@ -869,9 +870,9 @@ QBookHelpers.trans_plot(simulationen['ohne_diode']['datei'], simulationen['ohne_
 Schaltvorgang ohne Freilaufdiode: Spannung am Schaltknoten und Ankerstrom
 :::
 
-Ohne Diode lädt der Strom die Ausgangskapazität des MOSFETs. Die Energie der
-Wicklung, $W_L=\frac12L_AI_0^2$, geht in die Kapazität über; aus
-$\frac12C\Delta U^2=W_L$ folgt der Spannungshub nach @eq-dU
+Ohne Diode lädt der Strom die Ausgangskapazität des MOSFETs
+(@fig-FreilaufOhneDiode). Die Energie der Wicklung, $W_L=\frac12L_AI_0^2$, geht in
+die Kapazität über; aus $\frac12C\Delta U^2=W_L$ folgt der Spannungshub nach @eq-dU
 
 $$\Delta U\approx I_0\sqrt{\frac{L_A}{C}}.$$ {#eq-dU}
 
@@ -908,12 +909,13 @@ teilt jede Periode, und im idealisierten Dauerbetrieb ist die mittlere
 Ankerspannung $\bar U_\mathrm{Motor}=DU_q$. Der Abschaltvorgang von oben läuft
 damit in jeder Periode ab: Der Strom wird zwischen den beiden Brückenzweigen hin-
 und hergeschoben, die Ankerinduktivität glättet ihn. Bei annähernd konstantem
-Mittelwert und konstanter EMK beträgt die Welligkeit
+Mittelwert und konstanter EMK beträgt die Welligkeit nach @eq-dI
 
 $$\Delta I=\frac{U_qD(1-D)}{L_Af_\mathrm{PWM}}.$$ {#eq-dI}
 
 @tbl-Welligkeit vergleicht die Näherung mit den Simulationsdaten; das Fenster von
-6 ms bis 9 ms enthält noch den Übergang nach der Richtungsänderung.
+6 ms bis 9 ms enthält noch den Übergang nach der Richtungsänderung. In
+@fig-PWMZeitraum sind zwei Perioden daraus im Ausschnitt zu sehen.
 
 ```{python}
 #| code-fold: true
