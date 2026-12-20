@@ -128,10 +128,6 @@ display(Markdown(dfS2S4.to_markdown(index=False,tablefmt="github", colalign=["ce
 
 Mittels KV-Diagram oder Boolescher Algebra kann aus der Wahrheitstabelle die einfachste Boolesche Gleichung ermittelt werden. 
 
-::: {.callout-note}
-Der Überstrich bedeutet NICHT: $\overline{A}$ ist 1, wenn $A$ gleich 0 ist.
-:::  
-
 ```{python}
 #| code-fold: true
 ##| echo: false
