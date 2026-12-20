@@ -303,13 +303,16 @@ class QBookHelpers():
 
         #Achsentitel je Teilbild: zeigt ein Teilbild mehrere Kurven, nennt der
         #Titel alle Groessen, sonst wuerde ihn die zuletzt gezeichnete ueberschreiben.
+        #Eine Achse traegt nur eine Einheit, deshalb bricht der Aufruf sonst ab.
         titel = {}
         einheiten = {}
         for column, rows in thing_to_plot.items():
             symbol, unit, _ = labels[column]
             for row in rows:
                 titel.setdefault(row, []).append(symbol)
-                einheiten.setdefault(row, unit)
+                if einheiten.setdefault(row, unit) != unit:
+                    raise ValueError(f'Teilbild {row} mischt die Einheiten '
+                                     f'{einheiten[row]} und {unit}')
 
         #Eine Legende braucht es nur, wenn ein Teilbild mehrere Kurven zeigt.
         #Sonst benennen Achsentitel und Symboltabelle die Groesse und die Legende

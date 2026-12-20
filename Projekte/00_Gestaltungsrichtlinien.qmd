@@ -136,7 +136,9 @@ sind Schriftgröße, Skalierung und Beschriftung kontrollierbar.
 Für Kurven aus Simulationsdaten stellt `Common/QuartoBookHelpers.qmd` die Funktion
 `QBookHelpers.trans_plot` bereit. Sie bekommt neben der Spaltenliste eine
 Symboltabelle und setzt daraus die Achsentitel zusammen; die Teilstriche schreibt
-sie mit Dezimalkomma. Die Symboltabelle ist Pflicht: Ohne sie bricht der Aufruf ab,
+sie mit Dezimalkomma. Zeigt ein Teilbild mehrere Kurven, nennt der Achsentitel alle
+dort gezeichneten Größen (`I_A, I_D1 in A`) und eine Legende ordnet sie den Kurven
+zu. Die Symboltabelle ist Pflicht: Ohne sie bricht der Aufruf ab,
 damit die Spaltennamen der CSV nicht als Achsentitel erscheinen (siehe
 [No-Gos](#sec-Richtlinien-NoGos)):
 
