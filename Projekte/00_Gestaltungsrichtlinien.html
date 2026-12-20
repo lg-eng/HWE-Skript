@@ -36,7 +36,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../Projekte/01.01_Wechselblinker.html" rel="next">
+<link href="../Logik/KombinatorischeLogik/01.05_BoolscheAlgebra.html" rel="next">
 <link href="../index.html" rel="prev">
 <script src="../site_libs/cookie-consent/cookie-consent.js"></script>
 <link href="../site_libs/cookie-consent/cookie-consent.css" rel="stylesheet">
@@ -200,20 +200,20 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../Projekte/01.01_Wechselblinker.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Wechselblinker</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
   <a href="../Logik/KombinatorischeLogik/01.05_BoolscheAlgebra.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Boolesche Algebra</span></span></a>
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Boolesche Algebra</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../GET/KnotenSpannungsAnalyse.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Knoten- Spannungs- Analyse</span></span></a>
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Knoten- Spannungs- Analyse</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Projekte/01.01_Wechselblinker.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Wechselblinker</span></span></a>
   </div>
 </li>
       </ul>
@@ -335,7 +335,7 @@ window.Quarto = {
   <li><a href="#sec-Richtlinien-Leiterplatte" id="toc-sec-Richtlinien-Leiterplatte" class="nav-link" data-scroll-target="#sec-Richtlinien-Leiterplatte"><span class="header-section-number">1.3</span> Leiterplatte</a></li>
   <li><a href="#sec-Richtlinien-NoGos" id="toc-sec-Richtlinien-NoGos" class="nav-link" data-scroll-target="#sec-Richtlinien-NoGos"><span class="header-section-number">1.4</span> No-Gos</a></li>
   </ul>
-<div class="toc-actions"><ul><li><a href="https://github.com/lg-eng/HWE-Skript/issues/new" class="toc-action"><i class="bi bi-github"></i>Problem melden</a></li></ul></div></nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/lg-eng/HWE-Skript/edit/main/Projekte/00_Gestaltungsrichtlinien.qmd" class="toc-action"><i class="bi bi-github"></i>Seite editieren</a></li><li><a href="https://github.com/lg-eng/HWE-Skript/issues/new" class="toc-action"><i class="bi empty"></i>Problem melden</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -360,6 +360,19 @@ window.Quarto = {
 
 
 <p>Jedes Projekt hat drei Stufen: Schaltplan, Simulation und Leiterplatte. Die Regeln in diesem Kapitel gelten in allen drei Stufen und unabhängig vom verwendeten EDA-Werkzeug; sie folgen europäischen Normen. Größen, Einheiten und Zahlenwerte werden nach ISO 80000-1 geschrieben, im Detail wie im <a href="https://lg-eng.github.io/MTRS-Skript/Messtechnik/01.01_Einfuehrung.html">MTRS-Skript</a>. Die Abbildungen zeigen Schaltplan und Leiterplatte aus den Projektdateien, die Kurven sind aus den exportierten Simulationsdaten gezeichnet.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Hinweis</span>Was verbindlich ist
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Verbindlich sind die Normen der folgenden Tabelle und die Regeln dieses Kapitels. Wo beide schweigen, entscheidet die Konvention dieses Skripts; sie ist in den Tabellen als solche gekennzeichnet. Für Größen, Einheiten und Zahlenwerte gilt ISO 80000-1:2022 in der Ausführung von Kapitel 1.1 des MTRS-Skripts: Dessen Regeln sind hier Vorgabe, nicht bloß Erläuterung. Wer eine dort beschriebene Schreibweise abweichend verwendet, verstößt gegen dieses Kapitel.</p>
+</div>
+</div>
 <table class="table">
 <colgroup>
 <col style="width: 33%">
@@ -546,8 +559,14 @@ Abbildung&nbsp;1.2: Ausschnitt aus dem Schaltplan des RC-Tiefpasses (Projekt <co
 <section id="diagramme" class="level3" data-number="1.2.2">
 <h3 data-number="1.2.2" class="anchored" data-anchor-id="diagramme"><span class="header-section-number">1.2.2</span> Diagramme</h3>
 <p>Kurven werden nicht als Bildschirmfoto des Simulatorfensters übernommen, sondern aus den Simulationsdaten neu gezeichnet: Die Simulation schreibt ihre Werte in eine CSV-Datei, die Auswertung liest diese Datei und erzeugt das Diagramm. Nur so sind Schriftgröße, Skalierung und Beschriftung kontrollierbar.</p>
+<p>Für Kurven aus Simulationsdaten stellt <code>Common/QuartoBookHelpers.qmd</code> die Funktion <code>QBookHelpers.trans_plot</code> bereit. Sie bekommt neben der Spaltenliste eine Symboltabelle und setzt daraus die Achsentitel zusammen; die Teilstriche schreibt sie mit Dezimalkomma. Zeigt ein Teilbild mehrere Kurven, nennt der Achsentitel alle dort gezeichneten Größen (<code>I_A, I_D1 in A</code>) und eine Legende ordnet sie den Kurven zu. Die Symboltabelle ist Pflicht: Ohne sie bricht der Aufruf ab, damit die Spaltennamen der CSV nicht als Achsentitel erscheinen (siehe <a href="#sec-Richtlinien-NoGos">No-Gos</a>):</p>
+<pre class="text"><code>QBookHelpers.trans_plot(datei, spalten, labels)
+labels = {'v(vbrake)': ('&lt;i&gt;U&lt;/i&gt;&lt;sub&gt;B&lt;/sub&gt;', 'V', 1), ...}</code></pre>
+<p>Zu jeder Kurve gehört außerdem die Angabe, aus welcher Datei und welcher Spalte sie stammt. Diese Zuordnung steht im Kapitel als Tabelle neben den Abbildungen, im Beispiel <a href="04.02_H-Bruecke.html#tbl-Simulationsdaten" class="quarto-xref">Tabelle&nbsp;<span>9.4</span></a> in <a href="04.02_H-Bruecke.html" class="quarto-xref"><span>Kapitel 9</span></a>. Wer eine Kurve zeigt, ohne zu sagen, woher sie kommt, hat die Prüfung nicht dokumentiert.</p>
 <ul>
-<li><strong>Achsenbeschriftung:</strong> Größe und Einheit als <code>U in V</code> und <code>t in ms</code> oder als Quotient <span class="math inline">\(U\)</span>/V. Eckige Klammern sind nicht zulässig: Sie bezeichnen die Einheit einer Größe, nicht die einer Einheit, deshalb ist <code>U [V]</code> falsch (ISO 80000-1:2022; Begründung im <a href="https://lg-eng.github.io/MTRS-Skript/Messtechnik/01.01_Einfuehrung.html#sec-mt-klammern">MTRS-Skript</a>).</li>
+<li><strong>Achsenbeschriftung:</strong> Größe und Einheit als <code>U in V</code> und <code>t in ms</code>; diese Form gilt in diesem Skript durchgängig, auch in Tabellenköpfen. Die Quotientenform <span class="math inline">\(U\)</span>/V erlaubt ISO 80000-1 ebenfalls, hier wird sie nicht verwendet – einmal festgelegt und nicht gemischt. Eckige Klammern sind nicht zulässig: Sie bezeichnen die Einheit einer Größe, nicht die einer Einheit, deshalb ist <code>U [V]</code> falsch (ISO 80000-1:2022; verbindlich nach Kapitel 1.1 des <a href="https://lg-eng.github.io/MTRS-Skript/Messtechnik/01.01_Einfuehrung.html#sec-mt-klammern">MTRS-Skripts, Abschnitt Klammern</a>).</li>
+<li><strong>Einheit im Titel, nicht am Teilstrich:</strong> Die Einheit steht einmal im Achsentitel; die Teilstrichzahlen tragen weder Einheit noch Leerzeichen, also <code>5</code> unter dem Titel <code>U in V</code>, nicht <code>5V</code> und nicht <code>5 V</code>.</li>
+<li><strong>Kein Netznamen als Achsentitel:</strong> Der Titel nennt die Größe, nicht den Namen der Leitung in der Simulation. Aus der CSV-Spalte <code>v(vbrake)</code> wird der Titel <code>U~B~ in V</code>, aus <code>i(l_motor)</code> wird <code>I~Motor~ in A</code>.</li>
 <li><strong>Zeichen:</strong> Größen kursiv, Einheiten aufrecht, dazwischen ein geschütztes Leerzeichen, damit die Zeile nicht zwischen Zahl und Einheit umbricht: 10&nbsp;V, nicht 10V.</li>
 <li><strong>Zahlen:</strong> Dezimalkomma; bei vier und mehr Stellen trennt ein geschütztes Leerzeichen die Tausender: 1&nbsp;046 Stützstellen, nicht 1.046 und nicht 1,046.</li>
 <li><strong>Vorsätze</strong> so gewählt, dass der Zahlenwert zwischen 1 und 999 liegt, also höchstens drei Ziffern vor dem Komma und nie eine 0 davor: 750&nbsp;mA statt 0,75&nbsp;A, 12,5&nbsp;km statt 12&nbsp;500&nbsp;m.</li>
@@ -705,7 +724,17 @@ Abbildung&nbsp;1.5: Designregelprüfung: 0 Fehler, 22 Warnungen. Fehler werden b
 <tr class="odd">
 <td>Achsen <code>Zeit [ms]</code>, <code>Spannung [ V ]</code></td>
 <td>ISO 80000-1:2022</td>
-<td>Die Klammer bezeichnet die Einheit einer Größe, nicht die einer Einheit; richtig ist <code>U in V</code> oder <code>U/V</code></td>
+<td>Die Klammer bezeichnet die Einheit einer Größe, nicht die einer Einheit; richtig ist <code>U in V</code></td>
+</tr>
+<tr class="even">
+<td>Achsentitel <code>v(vbrake)</code>, <code>i(l_motor)</code>, <code>s1</code></td>
+<td>ISO 80000-1:2022</td>
+<td>Der Titel nennt die Größe, nicht den Netznamen der Simulation; richtig sind <code>U~B~ in V</code>, <code>I~Motor~ in A</code>, <code>U~S1~ in V</code></td>
+</tr>
+<tr class="odd">
+<td>Teilstriche <code>5V</code> oder <code>5 V</code></td>
+<td>ISO 80000-1:2022</td>
+<td>Die Einheit steht einmal im Achsentitel; die Teilstrichzahl trägt sie nicht, richtig ist <code>5</code> unter dem Titel <code>U in V</code></td>
 </tr>
 <tr class="even">
 <td><code>10V</code>, <code>12.500&nbsp;m</code>, <code>0,75&nbsp;A</code></td>
@@ -744,7 +773,7 @@ Abbildung&nbsp;1.5: Designregelprüfung: 0 Fehler, 22 Warnungen. Fehler werden b
 </tr>
 </tbody>
 </table>
-<p>Die Regeln hinter den Einheiten- und Zahlenangaben stehen ausführlich im <a href="https://lg-eng.github.io/MTRS-Skript/Messtechnik/01.01_Einfuehrung.html">MTRS-Skript, Kapitel 1.1</a>: dort ist hergeleitet, warum <code>U [V]</code> falsch ist, wie Vorsätze gewählt werden und welches Trennzeichen gilt.</p>
+<p>Die Regeln hinter den Einheiten- und Zahlenangaben stehen verbindlich im <a href="https://lg-eng.github.io/MTRS-Skript/Messtechnik/01.01_Einfuehrung.html">MTRS-Skript, Kapitel 1.1</a>: dort ist hergeleitet, warum <code>U [V]</code> falsch ist, wie Vorsätze gewählt werden und welches Trennzeichen gilt. Was dort steht, gilt hier ohne Abweichung.</p>
 <div id="cell-fig-Richtlinien-PlotFalsch" class="cell" data-execution_count="2">
 <div class="cell-output cell-output-display">
 <div id="fig-richtlinien-plotfalsch" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -851,6 +880,11 @@ Abbildung&nbsp;1.6: So nicht: Achsen in eckigen Klammern mit Leerzeichen innerha
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
         }
       }
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
@@ -1171,8 +1205,8 @@ Abbildung&nbsp;1.6: So nicht: Achsen in eckigen Klammern mit Leerzeichen innerha
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../Projekte/01.01_Wechselblinker.html" class="pagination-link" aria-label="Wechselblinker">
-        <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Wechselblinker</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../Logik/KombinatorischeLogik/01.05_BoolscheAlgebra.html" class="pagination-link" aria-label="Boolesche Algebra">
+        <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Boolesche Algebra</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
@@ -1184,7 +1218,7 @@ Abbildung&nbsp;1.6: So nicht: Achsen in eckigen Klammern mit Leerzeichen innerha
     </div>   
     <div class="nav-footer-center">
 
-<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/lg-eng/HWE-Skript/issues/new" class="toc-action"><i class="bi bi-github"></i>Problem melden</a></li></ul></div><div class="cookie-consent-footer"><a href="#" id="open_preferences_center">Cookie Preferences</a></div></div>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/lg-eng/HWE-Skript/edit/main/Projekte/00_Gestaltungsrichtlinien.qmd" class="toc-action"><i class="bi bi-github"></i>Seite editieren</a></li><li><a href="https://github.com/lg-eng/HWE-Skript/issues/new" class="toc-action"><i class="bi empty"></i>Problem melden</a></li></ul></div><div class="cookie-consent-footer"><a href="#" id="open_preferences_center">Cookie Preferences</a></div></div>
     <div class="nav-footer-right">
       &nbsp;
     </div>

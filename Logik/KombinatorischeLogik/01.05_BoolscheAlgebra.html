@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>3&nbsp; Boolesche Algebra – HWE-Skript</title>
+<title>2&nbsp; Boolesche Algebra – HWE-Skript</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -72,7 +72,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../../">
 <link href="../../GET/KnotenSpannungsAnalyse.html" rel="next">
-<link href="../../Projekte/01.01_Wechselblinker.html" rel="prev">
+<link href="../../Projekte/00_Gestaltungsrichtlinien.html" rel="prev">
 <script src="../../site_libs/cookie-consent/cookie-consent.js"></script>
 <link href="../../site_libs/cookie-consent/cookie-consent.css" rel="stylesheet">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
@@ -173,7 +173,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Seitenleiste umschalten" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../Projekte/01.01_Wechselblinker.html">1. Jahrgang</a></li><li class="breadcrumb-item"><a href="../../Logik/KombinatorischeLogik/01.05_BoolscheAlgebra.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Boolesche Algebra</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../Logik/KombinatorischeLogik/01.05_BoolscheAlgebra.html">1. Jahrgang</a></li><li class="breadcrumb-item"><a href="../../Logik/KombinatorischeLogik/01.05_BoolscheAlgebra.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Boolesche Algebra</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Seitenleiste umschalten" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Suchen" onclick="window.quartoOpenSearch();">
@@ -235,20 +235,20 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../Projekte/01.01_Wechselblinker.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Wechselblinker</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
   <a href="../../Logik/KombinatorischeLogik/01.05_BoolscheAlgebra.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Boolesche Algebra</span></span></a>
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Boolesche Algebra</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../GET/KnotenSpannungsAnalyse.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Knoten- Spannungs- Analyse</span></span></a>
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Knoten- Spannungs- Analyse</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Projekte/01.01_Wechselblinker.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Wechselblinker</span></span></a>
   </div>
 </li>
       </ul>
@@ -361,71 +361,71 @@ window.Quarto = {
     <h2 id="toc-title">Inhaltsverzeichnis</h2>
    
   <ul>
-  <li><a href="#grundregeln-der-booleschen-algebra" id="toc-grundregeln-der-booleschen-algebra" class="nav-link active" data-scroll-target="#grundregeln-der-booleschen-algebra"><span class="header-section-number">3.1</span> Grundregeln der Booleschen Algebra</a>
+  <li><a href="#grundregeln-der-booleschen-algebra" id="toc-grundregeln-der-booleschen-algebra" class="nav-link active" data-scroll-target="#grundregeln-der-booleschen-algebra"><span class="header-section-number">2.1</span> Grundregeln der Booleschen Algebra</a>
   <ul>
-  <li><a href="#basis-operationen" id="toc-basis-operationen" class="nav-link" data-scroll-target="#basis-operationen"><span class="header-section-number">3.1.1</span> Basis-Operationen</a></li>
+  <li><a href="#basis-operationen" id="toc-basis-operationen" class="nav-link" data-scroll-target="#basis-operationen"><span class="header-section-number">2.1.1</span> Basis-Operationen</a></li>
   </ul></li>
-  <li><a href="#von-der-wahrheitstabelle-zur-booleschen-gleichung" id="toc-von-der-wahrheitstabelle-zur-booleschen-gleichung" class="nav-link" data-scroll-target="#von-der-wahrheitstabelle-zur-booleschen-gleichung"><span class="header-section-number">3.2</span> Von der Wahrheitstabelle zur Booleschen Gleichung</a>
+  <li><a href="#von-der-wahrheitstabelle-zur-booleschen-gleichung" id="toc-von-der-wahrheitstabelle-zur-booleschen-gleichung" class="nav-link" data-scroll-target="#von-der-wahrheitstabelle-zur-booleschen-gleichung"><span class="header-section-number">2.2</span> Von der Wahrheitstabelle zur Booleschen Gleichung</a>
   <ul>
-  <li><a href="#wahrheitstabelle" id="toc-wahrheitstabelle" class="nav-link" data-scroll-target="#wahrheitstabelle"><span class="header-section-number">3.2.1</span> Wahrheitstabelle</a></li>
-  <li><a href="#vereinfachen-durch-vergleich-von-thermen-mit-nur-einem-unterschied" id="toc-vereinfachen-durch-vergleich-von-thermen-mit-nur-einem-unterschied" class="nav-link" data-scroll-target="#vereinfachen-durch-vergleich-von-thermen-mit-nur-einem-unterschied"><span class="header-section-number">3.2.2</span> Vereinfachen durch Vergleich von Thermen mit nur einem Unterschied</a></li>
-  <li><a href="#überprüfung" id="toc-überprüfung" class="nav-link" data-scroll-target="#überprüfung"><span class="header-section-number">3.2.3</span> Überprüfung</a></li>
-  <li><a href="#schaltung" id="toc-schaltung" class="nav-link" data-scroll-target="#schaltung"><span class="header-section-number">3.2.4</span> Schaltung</a></li>
+  <li><a href="#wahrheitstabelle" id="toc-wahrheitstabelle" class="nav-link" data-scroll-target="#wahrheitstabelle"><span class="header-section-number">2.2.1</span> Wahrheitstabelle</a></li>
+  <li><a href="#vereinfachen-durch-vergleich-von-termen-mit-nur-einem-unterschied" id="toc-vereinfachen-durch-vergleich-von-termen-mit-nur-einem-unterschied" class="nav-link" data-scroll-target="#vereinfachen-durch-vergleich-von-termen-mit-nur-einem-unterschied"><span class="header-section-number">2.2.2</span> Vereinfachen durch Vergleich von Termen mit nur einem Unterschied</a></li>
+  <li><a href="#überprüfung" id="toc-überprüfung" class="nav-link" data-scroll-target="#überprüfung"><span class="header-section-number">2.2.3</span> Überprüfung</a></li>
+  <li><a href="#schaltung" id="toc-schaltung" class="nav-link" data-scroll-target="#schaltung"><span class="header-section-number">2.2.4</span> Schaltung</a></li>
   </ul></li>
-  <li><a href="#beispiele-zur-booleschen-algebra" id="toc-beispiele-zur-booleschen-algebra" class="nav-link" data-scroll-target="#beispiele-zur-booleschen-algebra"><span class="header-section-number">3.3</span> Beispiele zur Booleschen Algebra</a>
+  <li><a href="#beispiele-zur-booleschen-algebra" id="toc-beispiele-zur-booleschen-algebra" class="nav-link" data-scroll-target="#beispiele-zur-booleschen-algebra"><span class="header-section-number">2.3</span> Beispiele zur Booleschen Algebra</a>
   <ul>
-  <li><a href="#beispiel-1-vereinfachung-mit-distributivgesetz" id="toc-beispiel-1-vereinfachung-mit-distributivgesetz" class="nav-link" data-scroll-target="#beispiel-1-vereinfachung-mit-distributivgesetz"><span class="header-section-number">3.3.1</span> Beispiel 1: Vereinfachung mit Distributivgesetz</a>
+  <li><a href="#beispiel-1-vereinfachung-mit-distributivgesetz" id="toc-beispiel-1-vereinfachung-mit-distributivgesetz" class="nav-link" data-scroll-target="#beispiel-1-vereinfachung-mit-distributivgesetz"><span class="header-section-number">2.3.1</span> Beispiel 1: Vereinfachung mit Distributivgesetz</a>
   <ul class="collapse">
-  <li><a href="#aufgabe" id="toc-aufgabe" class="nav-link" data-scroll-target="#aufgabe"><span class="header-section-number">3.3.1.1</span> Aufgabe</a></li>
-  <li><a href="#lösung" id="toc-lösung" class="nav-link" data-scroll-target="#lösung"><span class="header-section-number">3.3.1.2</span> Lösung</a></li>
-  <li><a href="#interpretation" id="toc-interpretation" class="nav-link" data-scroll-target="#interpretation"><span class="header-section-number">3.3.1.3</span> Interpretation</a></li>
+  <li><a href="#aufgabe" id="toc-aufgabe" class="nav-link" data-scroll-target="#aufgabe"><span class="header-section-number">2.3.1.1</span> Aufgabe</a></li>
+  <li><a href="#lösung" id="toc-lösung" class="nav-link" data-scroll-target="#lösung"><span class="header-section-number">2.3.1.2</span> Lösung</a></li>
+  <li><a href="#interpretation" id="toc-interpretation" class="nav-link" data-scroll-target="#interpretation"><span class="header-section-number">2.3.1.3</span> Interpretation</a></li>
   </ul></li>
-  <li><a href="#beispiel-2-vereinfachung-mit-absorption-und-komplementarität" id="toc-beispiel-2-vereinfachung-mit-absorption-und-komplementarität" class="nav-link" data-scroll-target="#beispiel-2-vereinfachung-mit-absorption-und-komplementarität"><span class="header-section-number">3.3.2</span> Beispiel 2: Vereinfachung mit Absorption und Komplementarität</a>
+  <li><a href="#beispiel-2-vereinfachung-mit-absorption-und-komplementarität" id="toc-beispiel-2-vereinfachung-mit-absorption-und-komplementarität" class="nav-link" data-scroll-target="#beispiel-2-vereinfachung-mit-absorption-und-komplementarität"><span class="header-section-number">2.3.2</span> Beispiel 2: Vereinfachung mit Absorption und Komplementarität</a>
   <ul class="collapse">
-  <li><a href="#aufgabe-1" id="toc-aufgabe-1" class="nav-link" data-scroll-target="#aufgabe-1"><span class="header-section-number">3.3.2.1</span> Aufgabe</a></li>
-  <li><a href="#lösung-1" id="toc-lösung-1" class="nav-link" data-scroll-target="#lösung-1"><span class="header-section-number">3.3.2.2</span> Lösung</a></li>
-  <li><a href="#interpretation-1" id="toc-interpretation-1" class="nav-link" data-scroll-target="#interpretation-1"><span class="header-section-number">3.3.2.3</span> Interpretation</a></li>
+  <li><a href="#aufgabe-1" id="toc-aufgabe-1" class="nav-link" data-scroll-target="#aufgabe-1"><span class="header-section-number">2.3.2.1</span> Aufgabe</a></li>
+  <li><a href="#lösung-1" id="toc-lösung-1" class="nav-link" data-scroll-target="#lösung-1"><span class="header-section-number">2.3.2.2</span> Lösung</a></li>
+  <li><a href="#interpretation-1" id="toc-interpretation-1" class="nav-link" data-scroll-target="#interpretation-1"><span class="header-section-number">2.3.2.3</span> Interpretation</a></li>
   </ul></li>
-  <li><a href="#beispiel-3-de-morgans-regeln" id="toc-beispiel-3-de-morgans-regeln" class="nav-link" data-scroll-target="#beispiel-3-de-morgans-regeln"><span class="header-section-number">3.3.3</span> Beispiel 3: De Morgans Regeln</a>
+  <li><a href="#beispiel-3-de-morgans-regeln" id="toc-beispiel-3-de-morgans-regeln" class="nav-link" data-scroll-target="#beispiel-3-de-morgans-regeln"><span class="header-section-number">2.3.3</span> Beispiel 3: De Morgans Regeln</a>
   <ul class="collapse">
-  <li><a href="#aufgabe-2" id="toc-aufgabe-2" class="nav-link" data-scroll-target="#aufgabe-2"><span class="header-section-number">3.3.3.1</span> Aufgabe</a></li>
-  <li><a href="#lösung-2" id="toc-lösung-2" class="nav-link" data-scroll-target="#lösung-2"><span class="header-section-number">3.3.3.2</span> Lösung</a></li>
-  <li><a href="#interpretation-2" id="toc-interpretation-2" class="nav-link" data-scroll-target="#interpretation-2"><span class="header-section-number">3.3.3.3</span> Interpretation</a></li>
+  <li><a href="#aufgabe-2" id="toc-aufgabe-2" class="nav-link" data-scroll-target="#aufgabe-2"><span class="header-section-number">2.3.3.1</span> Aufgabe</a></li>
+  <li><a href="#lösung-2" id="toc-lösung-2" class="nav-link" data-scroll-target="#lösung-2"><span class="header-section-number">2.3.3.2</span> Lösung</a></li>
+  <li><a href="#interpretation-2" id="toc-interpretation-2" class="nav-link" data-scroll-target="#interpretation-2"><span class="header-section-number">2.3.3.3</span> Interpretation</a></li>
   </ul></li>
-  <li><a href="#beispiel-4-komplexe-vereinfachung" id="toc-beispiel-4-komplexe-vereinfachung" class="nav-link" data-scroll-target="#beispiel-4-komplexe-vereinfachung"><span class="header-section-number">3.3.4</span> Beispiel 4: Komplexe Vereinfachung</a>
+  <li><a href="#beispiel-4-komplexe-vereinfachung" id="toc-beispiel-4-komplexe-vereinfachung" class="nav-link" data-scroll-target="#beispiel-4-komplexe-vereinfachung"><span class="header-section-number">2.3.4</span> Beispiel 4: Komplexe Vereinfachung</a>
   <ul class="collapse">
-  <li><a href="#aufgabe-3" id="toc-aufgabe-3" class="nav-link" data-scroll-target="#aufgabe-3"><span class="header-section-number">3.3.4.1</span> Aufgabe</a></li>
-  <li><a href="#lösung-3" id="toc-lösung-3" class="nav-link" data-scroll-target="#lösung-3"><span class="header-section-number">3.3.4.2</span> Lösung</a></li>
-  <li><a href="#wahrheitstabelle-zur-überprüfung" id="toc-wahrheitstabelle-zur-überprüfung" class="nav-link" data-scroll-target="#wahrheitstabelle-zur-überprüfung"><span class="header-section-number">3.3.4.3</span> Wahrheitstabelle zur Überprüfung</a></li>
+  <li><a href="#aufgabe-3" id="toc-aufgabe-3" class="nav-link" data-scroll-target="#aufgabe-3"><span class="header-section-number">2.3.4.1</span> Aufgabe</a></li>
+  <li><a href="#lösung-3" id="toc-lösung-3" class="nav-link" data-scroll-target="#lösung-3"><span class="header-section-number">2.3.4.2</span> Lösung</a></li>
+  <li><a href="#wahrheitstabelle-zur-überprüfung" id="toc-wahrheitstabelle-zur-überprüfung" class="nav-link" data-scroll-target="#wahrheitstabelle-zur-überprüfung"><span class="header-section-number">2.3.4.3</span> Wahrheitstabelle zur Überprüfung</a></li>
   </ul></li>
-  <li><a href="#beispiel-5-praktische-anwendung---fahrstuhl-logik" id="toc-beispiel-5-praktische-anwendung---fahrstuhl-logik" class="nav-link" data-scroll-target="#beispiel-5-praktische-anwendung---fahrstuhl-logik"><span class="header-section-number">3.3.5</span> Beispiel 5: Praktische Anwendung - Fahrstuhl-Logik</a>
+  <li><a href="#beispiel-5-praktische-anwendung---fahrstuhl-logik" id="toc-beispiel-5-praktische-anwendung---fahrstuhl-logik" class="nav-link" data-scroll-target="#beispiel-5-praktische-anwendung---fahrstuhl-logik"><span class="header-section-number">2.3.5</span> Beispiel 5: Praktische Anwendung - Fahrstuhl-Logik</a>
   <ul class="collapse">
-  <li><a href="#aufgabe-4" id="toc-aufgabe-4" class="nav-link" data-scroll-target="#aufgabe-4"><span class="header-section-number">3.3.5.1</span> Aufgabe</a></li>
-  <li><a href="#lösung-4" id="toc-lösung-4" class="nav-link" data-scroll-target="#lösung-4"><span class="header-section-number">3.3.5.2</span> Lösung</a></li>
-  <li><a href="#interpretation-3" id="toc-interpretation-3" class="nav-link" data-scroll-target="#interpretation-3"><span class="header-section-number">3.3.5.3</span> Interpretation</a></li>
+  <li><a href="#aufgabe-4" id="toc-aufgabe-4" class="nav-link" data-scroll-target="#aufgabe-4"><span class="header-section-number">2.3.5.1</span> Aufgabe</a></li>
+  <li><a href="#lösung-4" id="toc-lösung-4" class="nav-link" data-scroll-target="#lösung-4"><span class="header-section-number">2.3.5.2</span> Lösung</a></li>
+  <li><a href="#interpretation-3" id="toc-interpretation-3" class="nav-link" data-scroll-target="#interpretation-3"><span class="header-section-number">2.3.5.3</span> Interpretation</a></li>
   </ul></li>
-  <li><a href="#beispiel-6-disjunktive-normalform-dnf-mit-mintermen" id="toc-beispiel-6-disjunktive-normalform-dnf-mit-mintermen" class="nav-link" data-scroll-target="#beispiel-6-disjunktive-normalform-dnf-mit-mintermen"><span class="header-section-number">3.3.6</span> Beispiel 6: Disjunktive Normalform (DNF) mit Mintermen</a>
+  <li><a href="#beispiel-6-disjunktive-normalform-dnf-mit-mintermen" id="toc-beispiel-6-disjunktive-normalform-dnf-mit-mintermen" class="nav-link" data-scroll-target="#beispiel-6-disjunktive-normalform-dnf-mit-mintermen"><span class="header-section-number">2.3.6</span> Beispiel 6: Disjunktive Normalform (DNF) mit Mintermen</a>
   <ul class="collapse">
-  <li><a href="#aufgabe-5" id="toc-aufgabe-5" class="nav-link" data-scroll-target="#aufgabe-5"><span class="header-section-number">3.3.6.1</span> Aufgabe</a></li>
-  <li><a href="#lösung-5" id="toc-lösung-5" class="nav-link" data-scroll-target="#lösung-5"><span class="header-section-number">3.3.6.2</span> Lösung</a></li>
+  <li><a href="#aufgabe-5" id="toc-aufgabe-5" class="nav-link" data-scroll-target="#aufgabe-5"><span class="header-section-number">2.3.6.1</span> Aufgabe</a></li>
+  <li><a href="#lösung-5" id="toc-lösung-5" class="nav-link" data-scroll-target="#lösung-5"><span class="header-section-number">2.3.6.2</span> Lösung</a></li>
   </ul></li>
-  <li><a href="#beispiel-7-konjunktive-normalform-knf-mit-maxtermen" id="toc-beispiel-7-konjunktive-normalform-knf-mit-maxtermen" class="nav-link" data-scroll-target="#beispiel-7-konjunktive-normalform-knf-mit-maxtermen"><span class="header-section-number">3.3.7</span> Beispiel 7: Konjunktive Normalform (KNF) mit Maxtermen</a>
+  <li><a href="#beispiel-7-konjunktive-normalform-knf-mit-maxtermen" id="toc-beispiel-7-konjunktive-normalform-knf-mit-maxtermen" class="nav-link" data-scroll-target="#beispiel-7-konjunktive-normalform-knf-mit-maxtermen"><span class="header-section-number">2.3.7</span> Beispiel 7: Konjunktive Normalform (KNF) mit Maxtermen</a>
   <ul class="collapse">
-  <li><a href="#aufgabe-6" id="toc-aufgabe-6" class="nav-link" data-scroll-target="#aufgabe-6"><span class="header-section-number">3.3.7.1</span> Aufgabe</a></li>
-  <li><a href="#lösung-6" id="toc-lösung-6" class="nav-link" data-scroll-target="#lösung-6"><span class="header-section-number">3.3.7.2</span> Lösung</a></li>
-  <li><a href="#vergleich-und-interpretation" id="toc-vergleich-und-interpretation" class="nav-link" data-scroll-target="#vergleich-und-interpretation"><span class="header-section-number">3.3.7.3</span> Vergleich und Interpretation</a></li>
+  <li><a href="#aufgabe-6" id="toc-aufgabe-6" class="nav-link" data-scroll-target="#aufgabe-6"><span class="header-section-number">2.3.7.1</span> Aufgabe</a></li>
+  <li><a href="#lösung-6" id="toc-lösung-6" class="nav-link" data-scroll-target="#lösung-6"><span class="header-section-number">2.3.7.2</span> Lösung</a></li>
+  <li><a href="#vergleich-und-interpretation" id="toc-vergleich-und-interpretation" class="nav-link" data-scroll-target="#vergleich-und-interpretation"><span class="header-section-number">2.3.7.3</span> Vergleich und Interpretation</a></li>
   </ul></li>
-  <li><a href="#beispiel-8-co2-überwachung-garage" id="toc-beispiel-8-co2-überwachung-garage" class="nav-link" data-scroll-target="#beispiel-8-co2-überwachung-garage"><span class="header-section-number">3.3.8</span> Beispiel 8: CO2 Überwachung Garage</a></li>
+  <li><a href="#beispiel-8-co2-überwachung-garage" id="toc-beispiel-8-co2-überwachung-garage" class="nav-link" data-scroll-target="#beispiel-8-co2-überwachung-garage"><span class="header-section-number">2.3.8</span> Beispiel 8: CO2 Überwachung Garage</a></li>
   </ul></li>
   </ul>
-<div class="toc-actions"><ul><li><a href="https://github.com/lg-eng/HWE-Skript/issues/new" class="toc-action"><i class="bi bi-github"></i>Problem melden</a></li></ul></div></nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/lg-eng/HWE-Skript/edit/main/Logik/KombinatorischeLogik/01.05_BoolscheAlgebra.qmd" class="toc-action"><i class="bi bi-github"></i>Seite editieren</a></li><li><a href="https://github.com/lg-eng/HWE-Skript/issues/new" class="toc-action"><i class="bi empty"></i>Problem melden</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../Projekte/01.01_Wechselblinker.html">1. Jahrgang</a></li><li class="breadcrumb-item"><a href="../../Logik/KombinatorischeLogik/01.05_BoolscheAlgebra.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Boolesche Algebra</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../Logik/KombinatorischeLogik/01.05_BoolscheAlgebra.html">1. Jahrgang</a></li><li class="breadcrumb-item"><a href="../../Logik/KombinatorischeLogik/01.05_BoolscheAlgebra.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Boolesche Algebra</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Boolesche Algebra</span></h1>
+<h1 class="title"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Boolesche Algebra</span></h1>
 </div>
 
 
@@ -442,10 +442,10 @@ window.Quarto = {
 </header>
 
 
-<section id="grundregeln-der-booleschen-algebra" class="level2" data-number="3.1">
-<h2 data-number="3.1" class="anchored" data-anchor-id="grundregeln-der-booleschen-algebra"><span class="header-section-number">3.1</span> Grundregeln der Booleschen Algebra</h2>
-<section id="basis-operationen" class="level3" data-number="3.1.1">
-<h3 data-number="3.1.1" class="anchored" data-anchor-id="basis-operationen"><span class="header-section-number">3.1.1</span> Basis-Operationen</h3>
+<section id="grundregeln-der-booleschen-algebra" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="grundregeln-der-booleschen-algebra"><span class="header-section-number">2.1</span> Grundregeln der Booleschen Algebra</h2>
+<section id="basis-operationen" class="level3" data-number="2.1.1">
+<h3 data-number="2.1.1" class="anchored" data-anchor-id="basis-operationen"><span class="header-section-number">2.1.1</span> Basis-Operationen</h3>
 <table class="table">
 <colgroup>
 <col style="width: 17%">
@@ -526,11 +526,11 @@ window.Quarto = {
 </table>
 </section>
 </section>
-<section id="von-der-wahrheitstabelle-zur-booleschen-gleichung" class="level2" data-number="3.2">
-<h2 data-number="3.2" class="anchored" data-anchor-id="von-der-wahrheitstabelle-zur-booleschen-gleichung"><span class="header-section-number">3.2</span> Von der Wahrheitstabelle zur Booleschen Gleichung</h2>
+<section id="von-der-wahrheitstabelle-zur-booleschen-gleichung" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="von-der-wahrheitstabelle-zur-booleschen-gleichung"><span class="header-section-number">2.2</span> Von der Wahrheitstabelle zur Booleschen Gleichung</h2>
 <p>Es soll mittels Boolescher Algebra die einfachste Boolesche Gleichung aus der Wahrheitstabelle ermittelt werden.</p>
-<section id="wahrheitstabelle" class="level3" data-number="3.2.1">
-<h3 data-number="3.2.1" class="anchored" data-anchor-id="wahrheitstabelle"><span class="header-section-number">3.2.1</span> Wahrheitstabelle</h3>
+<section id="wahrheitstabelle" class="level3" data-number="2.2.1">
+<h3 data-number="2.2.1" class="anchored" data-anchor-id="wahrheitstabelle"><span class="header-section-number">2.2.1</span> Wahrheitstabelle</h3>
 <table class="table">
 <colgroup>
 <col style="width: 7%">
@@ -718,9 +718,9 @@ window.Quarto = {
 </tbody>
 </table>
 </section>
-<section id="vereinfachen-durch-vergleich-von-thermen-mit-nur-einem-unterschied" class="level3" data-number="3.2.2">
-<h3 data-number="3.2.2" class="anchored" data-anchor-id="vereinfachen-durch-vergleich-von-thermen-mit-nur-einem-unterschied"><span class="header-section-number">3.2.2</span> Vereinfachen durch Vergleich von Thermen mit nur einem Unterschied</h3>
-<p>Da gilt <span class="math inline">\(A \lor A = A\)</span> (Idempotenzgesetz der Disjunktion) können Therme mehrfach verwendet werden. Es muss nur so lange verglichen werden, bis alle Terme einmal benutzt wurden! Gibt es zu einem Term keinen weiteren Term mit nur einer abweichenden Negation, so ist dieser vollständig in das Ergebnis zu übernehmen.</p>
+<section id="vereinfachen-durch-vergleich-von-termen-mit-nur-einem-unterschied" class="level3" data-number="2.2.2">
+<h3 data-number="2.2.2" class="anchored" data-anchor-id="vereinfachen-durch-vergleich-von-termen-mit-nur-einem-unterschied"><span class="header-section-number">2.2.2</span> Vereinfachen durch Vergleich von Termen mit nur einem Unterschied</h3>
+<p>Da gilt <span class="math inline">\(A \lor A = A\)</span> (Idempotenzgesetz der Disjunktion) können Terme mehrfach verwendet werden. Es muss nur so lange verglichen werden, bis alle Terme einmal benutzt wurden! Gibt es zu einem Term keinen weiteren Term mit nur einer abweichenden Negation, so ist dieser vollständig in das Ergebnis zu übernehmen.</p>
 <p><span class="math inline">\((\bar{D} \land \bar{C} \land \bar{B} \land   {A}) \lor (\bar{D} \land \bar{C} \land {B} \land   {A}) = \bar{D} \land \bar{C} \land   {A}\)</span> x<br>
 <span class="math inline">\((\bar{D} \land \bar{C} \land \bar{B} \land   {A}) \lor (\bar{D} \land {C} \land \bar{B} \land   {A}) = \bar{D}  \land \bar{B} \land   {A}\)</span> y<br>
 <span class="math inline">\((\bar{D} \land \bar{C} \land \bar{B} \land   {A}) \lor ({D} \land \bar{C} \land \bar{B} \land   {A}) =  \bar{C} \land \bar{B} \land   {A}\)</span> z<br>
@@ -729,16 +729,16 @@ window.Quarto = {
 <span class="math inline">\((\bar{D} \land {C} \land {B} \land   \bar{A}) \lor (\bar{D} \land {C} \land {B} \land   {A}) = \bar{D} \land {C} \land {B}\)</span><br>
 <span class="math inline">\(({D} \land \bar{C} \land {B} \land   {A}) \lor ({D} \land \bar{C} \land \bar{B} \land   {A}) = {D} \land \bar{C}  \land   {A}\)</span> x<br>
 <span class="math inline">\(({D} \land {C} \land \bar{B} \land   \bar{A}) \lor ({D} \land {C} \land \bar{B} \land   {A}) = {D} \land {C} \land \bar{B}\)</span></p>
-<p>Nun wird erneut verglichen bis jeder Therm mindestens einmal verwendet wurde. Gibt es zu einem Term keinen weiteren Term mit nur einer abweichenden Negation, so ist dieser vollständig in das Ergebnis zu übernehmen.</p>
+<p>Nun wird erneut verglichen bis jeder Term mindestens einmal verwendet wurde. Gibt es zu einem Term keinen weiteren Term mit nur einer abweichenden Negation, so ist dieser vollständig in das Ergebnis zu übernehmen.</p>
 <p><span class="math inline">\((\bar{D} \land \bar{C} \land   {A}) \lor ({D} \land \bar{C}  \land   {A}) =  \bar{C}  \land   {A}\)</span><br>
 <span class="math inline">\((\bar{D}  \land \bar{B} \land {A}) \lor (\bar{D} \land {B} \land   {A}) = \bar{D} \land   {A}\)</span><br>
 <span class="math inline">\((\bar{C} \land \bar{B} \land   {A}) \lor (\bar{C} \land {B} \land   {A}) = \bar{C}  \land   {A}\)</span></p>
 <p>Mit dem Idempotenzgesetz der Disjunktion <span class="math inline">\(A \lor A = A\)</span> kann der letzte dieser Terme weg gelassen werden, da er bereits in der ersten Zeile vorkommt.</p>
 <p>Das Ergebnis:<br>
-<span id="eq-bool2"><span class="math display">\[Y =  (\bar{C}  \land   {A}) \lor (\bar{D} \land   {A})  \lor (\bar{D} \land {C} \land {B}) \lor ({D} \land {C} \land \bar{B}) \tag{3.1}\]</span></span></p>
+<span id="eq-bool2"><span class="math display">\[Y =  (\bar{C}  \land   {A}) \lor (\bar{D} \land   {A})  \lor (\bar{D} \land {C} \land {B}) \lor ({D} \land {C} \land \bar{B}) \tag{2.1}\]</span></span></p>
 </section>
-<section id="überprüfung" class="level3" data-number="3.2.3">
-<h3 data-number="3.2.3" class="anchored" data-anchor-id="überprüfung"><span class="header-section-number">3.2.3</span> Überprüfung</h3>
+<section id="überprüfung" class="level3" data-number="2.2.3">
+<h3 data-number="2.2.3" class="anchored" data-anchor-id="überprüfung"><span class="header-section-number">2.2.3</span> Überprüfung</h3>
 <p>Zur Überprüfung wird das Ergebnis mittels Sympy berechnet.</p>
 <div class="cell" data-execution_count="2">
 <details class="code-fold">
@@ -888,7 +888,7 @@ window.Quarto = {
 </div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-tbl" id="tbl-wahrheitstabelle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabelle&nbsp;3.1: Wahrheitstabelle
+Tabelle&nbsp;2.1: Wahrheitstabelle
 </figcaption>
 </figure>
 </div>
@@ -906,7 +906,7 @@ Hinweis
 <p><span class="math inline">\(\bar{A} = \neg A\)</span></p>
 </div>
 </div>
-<div id="5272c9e7" class="cell" data-execution_count="3">
+<div id="5ed21106" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>D <span class="op">=</span> MySymbol(<span class="st">'D'</span>,description<span class="op">=</span><span class="st">'D Eingang'</span>)</span>
@@ -927,8 +927,11 @@ Hinweis
 </details>
 <div class="cell-output cell-output-display cell-output-markdown">
 <p><span id="eq-Yeq"><span class="math display">\[
-Y = \left(A \wedge \neg C\right) \vee \left(A \wedge \neg D\right) \vee \left(B \wedge C \wedge \neg D\right) \vee \left(C \wedge D \wedge \neg B\right)
-\tag{3.2}\]</span></span></p>
+Y = \left(A \wedge \overline{C}\right) \vee \left(A \wedge \overline{D}\right) \vee \left(B \wedge C \wedge \overline{D}\right) \vee \left(C \wedge D \wedge \overline{B}\right)
+\tag{2.2}\]</span></span></p>
+</div>
+<div class="cell-output cell-output-display cell-output-markdown">
+<p><span class="math inline">\(C\)</span> … C Eingang</p>
 </div>
 <div class="cell-output cell-output-display cell-output-markdown">
 <p><span class="math inline">\(A\)</span> … A Eingang</p>
@@ -940,16 +943,13 @@ Y = \left(A \wedge \neg C\right) \vee \left(A \wedge \neg D\right) \vee \left(B 
 <p><span class="math inline">\(D\)</span> … D Eingang</p>
 </div>
 <div class="cell-output cell-output-display cell-output-markdown">
-<p><span class="math inline">\(C\)</span> … C Eingang</p>
-</div>
-<div class="cell-output cell-output-display cell-output-markdown">
 <p><span class="math inline">\(Y\)</span> … Y Ausgang</p>
 </div>
 </div>
-<p><a href="#eq-bool2" class="quarto-xref">Gleichung&nbsp;<span>3.1</span></a> und <a href="#eq-Yeq" class="quarto-xref">Gleichung&nbsp;<span>3.2</span></a> stimmen überein, daher ist davon auszugehen, dass das Ergebnis stimmt.</p>
+<p><a href="#eq-bool2" class="quarto-xref">Gleichung&nbsp;<span>2.1</span></a> und <a href="#eq-Yeq" class="quarto-xref">Gleichung&nbsp;<span>2.2</span></a> stimmen überein, daher ist davon auszugehen, dass das Ergebnis stimmt.</p>
 </section>
-<section id="schaltung" class="level3" data-number="3.2.4">
-<h3 data-number="3.2.4" class="anchored" data-anchor-id="schaltung"><span class="header-section-number">3.2.4</span> Schaltung</h3>
+<section id="schaltung" class="level3" data-number="2.2.4">
+<h3 data-number="2.2.4" class="anchored" data-anchor-id="schaltung"><span class="header-section-number">2.2.4</span> Schaltung</h3>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -981,7 +981,7 @@ Hinweis
 <img src="01.05_BoolscheAlgebra_files/figure-html/fig-schaltungs1-output-1.svg" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-schaltungs1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Abbildung&nbsp;3.1: Logik Schaltung für Ausgang Y
+Abbildung&nbsp;2.1: Logik Schaltung für Ausgang Y
 </figcaption>
 </figure>
 </div>
@@ -989,24 +989,24 @@ Abbildung&nbsp;3.1: Logik Schaltung für Ausgang Y
 </div>
 </section>
 </section>
-<section id="beispiele-zur-booleschen-algebra" class="level2" data-number="3.3">
-<h2 data-number="3.3" class="anchored" data-anchor-id="beispiele-zur-booleschen-algebra"><span class="header-section-number">3.3</span> Beispiele zur Booleschen Algebra</h2>
-<section id="beispiel-1-vereinfachung-mit-distributivgesetz" class="level3" data-number="3.3.1">
-<h3 data-number="3.3.1" class="anchored" data-anchor-id="beispiel-1-vereinfachung-mit-distributivgesetz"><span class="header-section-number">3.3.1</span> Beispiel 1: Vereinfachung mit Distributivgesetz</h3>
-<section id="aufgabe" class="level4" data-number="3.3.1.1">
-<h4 data-number="3.3.1.1" class="anchored" data-anchor-id="aufgabe"><span class="header-section-number">3.3.1.1</span> Aufgabe</h4>
+<section id="beispiele-zur-booleschen-algebra" class="level2" data-number="2.3">
+<h2 data-number="2.3" class="anchored" data-anchor-id="beispiele-zur-booleschen-algebra"><span class="header-section-number">2.3</span> Beispiele zur Booleschen Algebra</h2>
+<section id="beispiel-1-vereinfachung-mit-distributivgesetz" class="level3" data-number="2.3.1">
+<h3 data-number="2.3.1" class="anchored" data-anchor-id="beispiel-1-vereinfachung-mit-distributivgesetz"><span class="header-section-number">2.3.1</span> Beispiel 1: Vereinfachung mit Distributivgesetz</h3>
+<section id="aufgabe" class="level4" data-number="2.3.1.1">
+<h4 data-number="2.3.1.1" class="anchored" data-anchor-id="aufgabe"><span class="header-section-number">2.3.1.1</span> Aufgabe</h4>
 <p>Vereinfachen Sie folgende Boolesche Gleichung: <span class="math display">\[Y = A \land B \lor A \land C\]</span></p>
 </section>
-<section id="lösung" class="level4" data-number="3.3.1.2">
-<h4 data-number="3.3.1.2" class="anchored" data-anchor-id="lösung"><span class="header-section-number">3.3.1.2</span> Lösung</h4>
+<section id="lösung" class="level4" data-number="2.3.1.2">
+<h4 data-number="2.3.1.2" class="anchored" data-anchor-id="lösung"><span class="header-section-number">2.3.1.2</span> Lösung</h4>
 <p><strong>Schritt 1:</strong> Anwendung des Distributivgesetzes<br>
 <span class="math display">\[Y = A \land B \lor A \land C = A \land (B \lor C)\]</span></p>
 <p>Das Distributivgesetz der Konjunktion über die Disjunktion besagt: <span class="math display">\[A \land (B \lor C) = (A \land B) \lor (A \land C)\]</span></p>
 <p>Daher können wir dies in umgekehrter Richtung anwenden und das gemeinsame <span class="math inline">\(A\)</span> ausklammern.</p>
 <p><strong>Ergebnis:</strong> <span class="math display">\[Y = A \land (B \lor C)\]</span></p>
 </section>
-<section id="interpretation" class="level4" data-number="3.3.1.3">
-<h4 data-number="3.3.1.3" class="anchored" data-anchor-id="interpretation"><span class="header-section-number">3.3.1.3</span> Interpretation</h4>
+<section id="interpretation" class="level4" data-number="2.3.1.3">
+<h4 data-number="2.3.1.3" class="anchored" data-anchor-id="interpretation"><span class="header-section-number">2.3.1.3</span> Interpretation</h4>
 <ul>
 <li><strong>Vorher:</strong> AND von A und B, ODER AND von A und C (benötigt 2 AND-Gatter und 1 OR-Gatter)</li>
 <li><strong>Nachher:</strong> A AND (B OR C) (benötigt 1 OR-Gatter und 1 AND-Gatter)<br>
@@ -1014,14 +1014,14 @@ Abbildung&nbsp;3.1: Logik Schaltung für Ausgang Y
 </ul>
 </section>
 </section>
-<section id="beispiel-2-vereinfachung-mit-absorption-und-komplementarität" class="level3" data-number="3.3.2">
-<h3 data-number="3.3.2" class="anchored" data-anchor-id="beispiel-2-vereinfachung-mit-absorption-und-komplementarität"><span class="header-section-number">3.3.2</span> Beispiel 2: Vereinfachung mit Absorption und Komplementarität</h3>
-<section id="aufgabe-1" class="level4" data-number="3.3.2.1">
-<h4 data-number="3.3.2.1" class="anchored" data-anchor-id="aufgabe-1"><span class="header-section-number">3.3.2.1</span> Aufgabe</h4>
+<section id="beispiel-2-vereinfachung-mit-absorption-und-komplementarität" class="level3" data-number="2.3.2">
+<h3 data-number="2.3.2" class="anchored" data-anchor-id="beispiel-2-vereinfachung-mit-absorption-und-komplementarität"><span class="header-section-number">2.3.2</span> Beispiel 2: Vereinfachung mit Absorption und Komplementarität</h3>
+<section id="aufgabe-1" class="level4" data-number="2.3.2.1">
+<h4 data-number="2.3.2.1" class="anchored" data-anchor-id="aufgabe-1"><span class="header-section-number">2.3.2.1</span> Aufgabe</h4>
 <p>Vereinfachen Sie folgende Boolesche Gleichung: <span class="math display">\[Y = (A \lor B) \land (A \lor \bar{B})\]</span></p>
 </section>
-<section id="lösung-1" class="level4" data-number="3.3.2.2">
-<h4 data-number="3.3.2.2" class="anchored" data-anchor-id="lösung-1"><span class="header-section-number">3.3.2.2</span> Lösung</h4>
+<section id="lösung-1" class="level4" data-number="2.3.2.2">
+<h4 data-number="2.3.2.2" class="anchored" data-anchor-id="lösung-1"><span class="header-section-number">2.3.2.2</span> Lösung</h4>
 <p><strong>Schritt 1:</strong> Anwendung des Distributivgesetzes (OR über AND)<br>
 <span class="math display">\[Y = A \lor (B \land \bar{B})\]</span></p>
 <p><strong>Schritt 2:</strong> Anwendung der Komplementarität<br>
@@ -1030,27 +1030,27 @@ Da <span class="math inline">\(B \land \bar{B} = 0\)</span> (Komplementarität):
 Da <span class="math inline">\(A \lor 0 = A\)</span> (Identität): <span class="math display">\[Y = A\]</span></p>
 <p><strong>Ergebnis:</strong> <span class="math display">\[Y = A\]</span></p>
 </section>
-<section id="interpretation-1" class="level4" data-number="3.3.2.3">
-<h4 data-number="3.3.2.3" class="anchored" data-anchor-id="interpretation-1"><span class="header-section-number">3.3.2.3</span> Interpretation</h4>
+<section id="interpretation-1" class="level4" data-number="2.3.2.3">
+<h4 data-number="2.3.2.3" class="anchored" data-anchor-id="interpretation-1"><span class="header-section-number">2.3.2.3</span> Interpretation</h4>
 <p>Die gesamte Schaltung reduziert sich zu einem einfachen Draht, der das Signal A durchleitet!</p>
 </section>
 </section>
-<section id="beispiel-3-de-morgans-regeln" class="level3" data-number="3.3.3">
-<h3 data-number="3.3.3" class="anchored" data-anchor-id="beispiel-3-de-morgans-regeln"><span class="header-section-number">3.3.3</span> Beispiel 3: De Morgans Regeln</h3>
-<section id="aufgabe-2" class="level4" data-number="3.3.3.1">
-<h4 data-number="3.3.3.1" class="anchored" data-anchor-id="aufgabe-2"><span class="header-section-number">3.3.3.1</span> Aufgabe</h4>
+<section id="beispiel-3-de-morgans-regeln" class="level3" data-number="2.3.3">
+<h3 data-number="2.3.3" class="anchored" data-anchor-id="beispiel-3-de-morgans-regeln"><span class="header-section-number">2.3.3</span> Beispiel 3: De Morgans Regeln</h3>
+<section id="aufgabe-2" class="level4" data-number="2.3.3.1">
+<h4 data-number="2.3.3.1" class="anchored" data-anchor-id="aufgabe-2"><span class="header-section-number">2.3.3.1</span> Aufgabe</h4>
 <p>Vereinfachen Sie unter Verwendung von De Morgans Regeln: <span class="math display">\[Y = \overline{A \land B \land C}\]</span></p>
 </section>
-<section id="lösung-2" class="level4" data-number="3.3.3.2">
-<h4 data-number="3.3.3.2" class="anchored" data-anchor-id="lösung-2"><span class="header-section-number">3.3.3.2</span> Lösung</h4>
+<section id="lösung-2" class="level4" data-number="2.3.3.2">
+<h4 data-number="2.3.3.2" class="anchored" data-anchor-id="lösung-2"><span class="header-section-number">2.3.3.2</span> Lösung</h4>
 <p><strong>Schritt 1:</strong> Anwendung von De Morgans Regel für AND<br>
 <span class="math display">\[Y = \overline{A \land B \land C} = \bar{A} \lor \bar{B} \lor \bar{C}\]</span></p>
 <p>De Morgans Regel besagt: <span class="math inline">\(\overline{A \land B} = \bar{A} \lor \bar{B}\)</span></p>
 <p>Diese kann auf mehrere Variablen erweitert werden: Das NOT einer AND-Operation ist gleich der OR-Operation der negierten Eingänge.</p>
 <p><strong>Ergebnis:</strong> <span class="math display">\[Y = \bar{A} \lor \bar{B} \lor \bar{C}\]</span></p>
 </section>
-<section id="interpretation-2" class="level4" data-number="3.3.3.3">
-<h4 data-number="3.3.3.3" class="anchored" data-anchor-id="interpretation-2"><span class="header-section-number">3.3.3.3</span> Interpretation</h4>
+<section id="interpretation-2" class="level4" data-number="2.3.3.3">
+<h4 data-number="2.3.3.3" class="anchored" data-anchor-id="interpretation-2"><span class="header-section-number">2.3.3.3</span> Interpretation</h4>
 <ul>
 <li><strong>Vorher:</strong> Ein NAND-Gatter mit 3 Eingängen</li>
 <li><strong>Nachher:</strong> Drei NOT-Gatter und ein OR-Gatter mit 3 Eingängen<br>
@@ -1058,14 +1058,14 @@ Da <span class="math inline">\(A \lor 0 = A\)</span> (Identität): <span class="
 </ul>
 </section>
 </section>
-<section id="beispiel-4-komplexe-vereinfachung" class="level3" data-number="3.3.4">
-<h3 data-number="3.3.4" class="anchored" data-anchor-id="beispiel-4-komplexe-vereinfachung"><span class="header-section-number">3.3.4</span> Beispiel 4: Komplexe Vereinfachung</h3>
-<section id="aufgabe-3" class="level4" data-number="3.3.4.1">
-<h4 data-number="3.3.4.1" class="anchored" data-anchor-id="aufgabe-3"><span class="header-section-number">3.3.4.1</span> Aufgabe</h4>
+<section id="beispiel-4-komplexe-vereinfachung" class="level3" data-number="2.3.4">
+<h3 data-number="2.3.4" class="anchored" data-anchor-id="beispiel-4-komplexe-vereinfachung"><span class="header-section-number">2.3.4</span> Beispiel 4: Komplexe Vereinfachung</h3>
+<section id="aufgabe-3" class="level4" data-number="2.3.4.1">
+<h4 data-number="2.3.4.1" class="anchored" data-anchor-id="aufgabe-3"><span class="header-section-number">2.3.4.1</span> Aufgabe</h4>
 <p>Vereinfachen Sie: <span class="math display">\[Y = A \land B \lor A \land \bar{B} \lor \bar{A} \land B\]</span></p>
 </section>
-<section id="lösung-3" class="level4" data-number="3.3.4.2">
-<h4 data-number="3.3.4.2" class="anchored" data-anchor-id="lösung-3"><span class="header-section-number">3.3.4.2</span> Lösung</h4>
+<section id="lösung-3" class="level4" data-number="2.3.4.2">
+<h4 data-number="2.3.4.2" class="anchored" data-anchor-id="lösung-3"><span class="header-section-number">2.3.4.2</span> Lösung</h4>
 <p><strong>Schritt 1:</strong> Gruppieren Sie die ersten zwei Terme (Distributivgesetz)<br>
 <span class="math display">\[Y = A \land (B \lor \bar{B}) \lor \bar{A} \land B\]</span></p>
 <p><strong>Schritt 2:</strong> Komplementarität anwenden<br>
@@ -1077,8 +1077,8 @@ Das Absorptionsgesetz besagt: <span class="math inline">\(A \lor \bar{A} \land B
 <p><span class="math display">\[Y = A \lor B\]</span></p>
 <p><strong>Ergebnis:</strong> <span class="math display">\[Y = A \lor B\]</span></p>
 </section>
-<section id="wahrheitstabelle-zur-überprüfung" class="level4" data-number="3.3.4.3">
-<h4 data-number="3.3.4.3" class="anchored" data-anchor-id="wahrheitstabelle-zur-überprüfung"><span class="header-section-number">3.3.4.3</span> Wahrheitstabelle zur Überprüfung</h4>
+<section id="wahrheitstabelle-zur-überprüfung" class="level4" data-number="2.3.4.3">
+<h4 data-number="2.3.4.3" class="anchored" data-anchor-id="wahrheitstabelle-zur-überprüfung"><span class="header-section-number">2.3.4.3</span> Wahrheitstabelle zur Überprüfung</h4>
 <table class="table">
 <colgroup>
 <col style="width: 3%">
@@ -1142,17 +1142,17 @@ Das Absorptionsgesetz besagt: <span class="math inline">\(A \lor \bar{A} \land B
 <p>Wie zu sehen ist, sind die Ergebnisse identisch - die Vereinfachung ist korrekt!</p>
 </section>
 </section>
-<section id="beispiel-5-praktische-anwendung---fahrstuhl-logik" class="level3" data-number="3.3.5">
-<h3 data-number="3.3.5" class="anchored" data-anchor-id="beispiel-5-praktische-anwendung---fahrstuhl-logik"><span class="header-section-number">3.3.5</span> Beispiel 5: Praktische Anwendung - Fahrstuhl-Logik</h3>
-<section id="aufgabe-4" class="level4" data-number="3.3.5.1">
-<h4 data-number="3.3.5.1" class="anchored" data-anchor-id="aufgabe-4"><span class="header-section-number">3.3.5.1</span> Aufgabe</h4>
+<section id="beispiel-5-praktische-anwendung---fahrstuhl-logik" class="level3" data-number="2.3.5">
+<h3 data-number="2.3.5" class="anchored" data-anchor-id="beispiel-5-praktische-anwendung---fahrstuhl-logik"><span class="header-section-number">2.3.5</span> Beispiel 5: Praktische Anwendung - Fahrstuhl-Logik</h3>
+<section id="aufgabe-4" class="level4" data-number="2.3.5.1">
+<h4 data-number="2.3.5.1" class="anchored" data-anchor-id="aufgabe-4"><span class="header-section-number">2.3.5.1</span> Aufgabe</h4>
 <p>Ein Fahrstuhl darf sich nur bewegen, wenn: - <strong>Fall 1:</strong> Der Notfallknopf NICHT gedrückt ist ODER - <strong>Fall 2:</strong> Der Notfallknopf gedrückt ist UND die Türe offen ist (sollte nicht passieren, aber sicherheitshalber verhindert)</p>
 <p>Gegeben: - <span class="math inline">\(N\)</span> = Notfallknopf gedrückt (1 = gedrückt) - <span class="math inline">\(T\)</span> = Türe offen (1 = offen) - <span class="math inline">\(B\)</span> = Bewegung erlaubt (1 = ja)</p>
 <p>Die Logik: <span class="math inline">\(B = \bar{N} \lor (N \land T)\)</span></p>
 <p>Vereinfachen Sie diese Gleichung!</p>
 </section>
-<section id="lösung-4" class="level4" data-number="3.3.5.2">
-<h4 data-number="3.3.5.2" class="anchored" data-anchor-id="lösung-4"><span class="header-section-number">3.3.5.2</span> Lösung</h4>
+<section id="lösung-4" class="level4" data-number="2.3.5.2">
+<h4 data-number="2.3.5.2" class="anchored" data-anchor-id="lösung-4"><span class="header-section-number">2.3.5.2</span> Lösung</h4>
 <p><strong>Schritt 1:</strong> Absorption-ähnliche Vereinfachung<br>
 <span class="math display">\[B = \bar{N} \lor (N \land T)\]</span></p>
 <p>Wir wenden folgende Logik an: Wenn <span class="math inline">\(\bar{N}\)</span> wahr ist, ist der gesamte OR-Term bereits erfüllt, daher:</p>
@@ -1207,15 +1207,15 @@ Das Absorptionsgesetz besagt: <span class="math inline">\(A \lor \bar{A} \land B
 </table>
 <p><strong>Ergebnis:</strong> <span class="math display">\[B = \bar{N} \lor T\]</span></p>
 </section>
-<section id="interpretation-3" class="level4" data-number="3.3.5.3">
-<h4 data-number="3.3.5.3" class="anchored" data-anchor-id="interpretation-3"><span class="header-section-number">3.3.5.3</span> Interpretation</h4>
+<section id="interpretation-3" class="level4" data-number="2.3.5.3">
+<h4 data-number="2.3.5.3" class="anchored" data-anchor-id="interpretation-3"><span class="header-section-number">2.3.5.3</span> Interpretation</h4>
 <p>Die Bewegung ist erlaubt, wenn entweder der Notfallknopf nicht gedrückt ist ODER die Türe offen ist. Dies ist logischer und sicherer als die ursprüngliche Formulierung.</p>
 </section>
 </section>
-<section id="beispiel-6-disjunktive-normalform-dnf-mit-mintermen" class="level3" data-number="3.3.6">
-<h3 data-number="3.3.6" class="anchored" data-anchor-id="beispiel-6-disjunktive-normalform-dnf-mit-mintermen"><span class="header-section-number">3.3.6</span> Beispiel 6: Disjunktive Normalform (DNF) mit Mintermen</h3>
-<section id="aufgabe-5" class="level4" data-number="3.3.6.1">
-<h4 data-number="3.3.6.1" class="anchored" data-anchor-id="aufgabe-5"><span class="header-section-number">3.3.6.1</span> Aufgabe</h4>
+<section id="beispiel-6-disjunktive-normalform-dnf-mit-mintermen" class="level3" data-number="2.3.6">
+<h3 data-number="2.3.6" class="anchored" data-anchor-id="beispiel-6-disjunktive-normalform-dnf-mit-mintermen"><span class="header-section-number">2.3.6</span> Beispiel 6: Disjunktive Normalform (DNF) mit Mintermen</h3>
+<section id="aufgabe-5" class="level4" data-number="2.3.6.1">
+<h4 data-number="2.3.6.1" class="anchored" data-anchor-id="aufgabe-5"><span class="header-section-number">2.3.6.1</span> Aufgabe</h4>
 <p>Gegeben ist folgende Wahrheitstabelle. Erstellen Sie die DNF und vereinfachen Sie diese mit Boolescher Algebra:</p>
 <table class="table">
 <thead>
@@ -1254,8 +1254,8 @@ Das Absorptionsgesetz besagt: <span class="math inline">\(A \lor \bar{A} \land B
 </tbody>
 </table>
 </section>
-<section id="lösung-5" class="level4" data-number="3.3.6.2">
-<h4 data-number="3.3.6.2" class="anchored" data-anchor-id="lösung-5"><span class="header-section-number">3.3.6.2</span> Lösung</h4>
+<section id="lösung-5" class="level4" data-number="2.3.6.2">
+<h4 data-number="2.3.6.2" class="anchored" data-anchor-id="lösung-5"><span class="header-section-number">2.3.6.2</span> Lösung</h4>
 <p><strong>Schritt 1: Minterme identifizieren</strong><br>
 Ein <strong>Minterm</strong> ist eine AND-Verknüpfung aller Variablen. Die Variable wird negiert, wenn sie 0 ist.</p>
 <p>Aus der Tabelle sehen wir die Minterme für alle Zeilen mit Y = 1.</p>
@@ -1271,10 +1271,10 @@ Die <strong>Disjunktive Normalform (DNF)</strong> ist die OR-Verknüpfung aller 
 <p><strong>Ergebnis:</strong> <span class="math display">\[Y = A \lor B\]</span></p>
 </section>
 </section>
-<section id="beispiel-7-konjunktive-normalform-knf-mit-maxtermen" class="level3" data-number="3.3.7">
-<h3 data-number="3.3.7" class="anchored" data-anchor-id="beispiel-7-konjunktive-normalform-knf-mit-maxtermen"><span class="header-section-number">3.3.7</span> Beispiel 7: Konjunktive Normalform (KNF) mit Maxtermen</h3>
-<section id="aufgabe-6" class="level4" data-number="3.3.7.1">
-<h4 data-number="3.3.7.1" class="anchored" data-anchor-id="aufgabe-6"><span class="header-section-number">3.3.7.1</span> Aufgabe</h4>
+<section id="beispiel-7-konjunktive-normalform-knf-mit-maxtermen" class="level3" data-number="2.3.7">
+<h3 data-number="2.3.7" class="anchored" data-anchor-id="beispiel-7-konjunktive-normalform-knf-mit-maxtermen"><span class="header-section-number">2.3.7</span> Beispiel 7: Konjunktive Normalform (KNF) mit Maxtermen</h3>
+<section id="aufgabe-6" class="level4" data-number="2.3.7.1">
+<h4 data-number="2.3.7.1" class="anchored" data-anchor-id="aufgabe-6"><span class="header-section-number">2.3.7.1</span> Aufgabe</h4>
 <p>Verwenden Sie dieselbe Wahrheitstabelle und erstellen Sie die KNF. Vereinfachen Sie und zeigen Sie, dass das Ergebnis identisch zur DNF ist:</p>
 <table class="table">
 <thead>
@@ -1313,8 +1313,8 @@ Die <strong>Disjunktive Normalform (DNF)</strong> ist die OR-Verknüpfung aller 
 </tbody>
 </table>
 </section>
-<section id="lösung-6" class="level4" data-number="3.3.7.2">
-<h4 data-number="3.3.7.2" class="anchored" data-anchor-id="lösung-6"><span class="header-section-number">3.3.7.2</span> Lösung</h4>
+<section id="lösung-6" class="level4" data-number="2.3.7.2">
+<h4 data-number="2.3.7.2" class="anchored" data-anchor-id="lösung-6"><span class="header-section-number">2.3.7.2</span> Lösung</h4>
 <p><strong>Schritt 1: Maxterme identifizieren</strong><br>
 Ein <strong>Maxterm</strong> ist eine OR-Verknüpfung aller Variablen. Die Variable wird negiert, wenn sie 1 ist.</p>
 <p>Aus der Tabelle sehen wir den Maxterm für die Zeile mit Y = 0.</p>
@@ -1323,8 +1323,8 @@ Die <strong>Konjunktive Normalform (KNF)</strong> ist die AND-Verknüpfung aller
 <p><span class="math display">\[Y_{KNF} = A \lor B\]</span></p>
 <p><strong>Ergebnis:</strong> <span class="math display">\[Y = A \lor B\]</span></p>
 </section>
-<section id="vergleich-und-interpretation" class="level4" data-number="3.3.7.3">
-<h4 data-number="3.3.7.3" class="anchored" data-anchor-id="vergleich-und-interpretation"><span class="header-section-number">3.3.7.3</span> Vergleich und Interpretation</h4>
+<section id="vergleich-und-interpretation" class="level4" data-number="2.3.7.3">
+<h4 data-number="2.3.7.3" class="anchored" data-anchor-id="vergleich-und-interpretation"><span class="header-section-number">2.3.7.3</span> Vergleich und Interpretation</h4>
 <p>Beide Normalformen führen zum <strong>gleichen Ergebnis</strong>:</p>
 <p><span class="math display">\[Y_{DNF} = A \lor B\]</span> <span class="math display">\[Y_{KNF} = A \lor B\]</span></p>
 <p><strong>Wahrheitstabelle zur Verifikation:</strong></p>
@@ -1412,8 +1412,8 @@ Die <strong>Konjunktive Normalform (KNF)</strong> ist die AND-Verknüpfung aller
 <p><strong>Faustregel:</strong> - Viele 1en in Wahrheitstabelle → KNF ist kürzer (weniger Maxterme) - Viele 0en in Wahrheitstabelle → DNF ist kürzer (weniger Minterme)</p>
 </section>
 </section>
-<section id="beispiel-8-co2-überwachung-garage" class="level3" data-number="3.3.8">
-<h3 data-number="3.3.8" class="anchored" data-anchor-id="beispiel-8-co2-überwachung-garage"><span class="header-section-number">3.3.8</span> Beispiel 8: CO2 Überwachung Garage</h3>
+<section id="beispiel-8-co2-überwachung-garage" class="level3" data-number="2.3.8">
+<h3 data-number="2.3.8" class="anchored" data-anchor-id="beispiel-8-co2-überwachung-garage"><span class="header-section-number">2.3.8</span> Beispiel 8: CO2 Überwachung Garage</h3>
 <!-- {{< include 01.05.01_Garagen_CO2_Ueberwachung.qmd >}} -->
 
 
@@ -1508,6 +1508,11 @@ Die <strong>Konjunktive Normalform (KNF)</strong> ist die AND-Verknüpfung aller
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
         }
       }
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
@@ -1823,13 +1828,13 @@ Die <strong>Konjunktive Normalform (KNF)</strong> ist die AND-Verknüpfung aller
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="../../Projekte/01.01_Wechselblinker.html" class="pagination-link" aria-label="Wechselblinker">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Wechselblinker</span></span>
+      <a href="../../Projekte/00_Gestaltungsrichtlinien.html" class="pagination-link" aria-label="Gestaltungsrichtlinien">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Gestaltungsrichtlinien</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
       <a href="../../GET/KnotenSpannungsAnalyse.html" class="pagination-link" aria-label="Knoten- Spannungs- Analyse">
-        <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Knoten- Spannungs- Analyse</span></span> <i class="bi bi-arrow-right-short"></i>
+        <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Knoten- Spannungs- Analyse</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
@@ -1841,7 +1846,7 @@ Die <strong>Konjunktive Normalform (KNF)</strong> ist die AND-Verknüpfung aller
     </div>   
     <div class="nav-footer-center">
 
-<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/lg-eng/HWE-Skript/issues/new" class="toc-action"><i class="bi bi-github"></i>Problem melden</a></li></ul></div><div class="cookie-consent-footer"><a href="#" id="open_preferences_center">Cookie Preferences</a></div></div>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/lg-eng/HWE-Skript/edit/main/Logik/KombinatorischeLogik/01.05_BoolscheAlgebra.qmd" class="toc-action"><i class="bi bi-github"></i>Seite editieren</a></li><li><a href="https://github.com/lg-eng/HWE-Skript/issues/new" class="toc-action"><i class="bi empty"></i>Problem melden</a></li></ul></div><div class="cookie-consent-footer"><a href="#" id="open_preferences_center">Cookie Preferences</a></div></div>
     <div class="nav-footer-right">
       &nbsp;
     </div>

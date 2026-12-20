@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>2&nbsp; Wechselblinker – HWE-Skript</title>
+<title>4&nbsp; Wechselblinker – HWE-Skript</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -36,8 +36,8 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../Logik/KombinatorischeLogik/01.05_BoolscheAlgebra.html" rel="next">
-<link href="../Projekte/00_Gestaltungsrichtlinien.html" rel="prev">
+<link href="../Logik/SequentielleLogik/02.01_SequentielleLogik.html" rel="next">
+<link href="../GET/KnotenSpannungsAnalyse.html" rel="prev">
 <script src="../site_libs/cookie-consent/cookie-consent.js"></script>
 <link href="../site_libs/cookie-consent/cookie-consent.css" rel="stylesheet">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
@@ -138,7 +138,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Seitenleiste umschalten" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../Projekte/01.01_Wechselblinker.html">1. Jahrgang</a></li><li class="breadcrumb-item"><a href="../Projekte/01.01_Wechselblinker.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Wechselblinker</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../Logik/KombinatorischeLogik/01.05_BoolscheAlgebra.html">1. Jahrgang</a></li><li class="breadcrumb-item"><a href="../Projekte/01.01_Wechselblinker.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Wechselblinker</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Seitenleiste umschalten" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Suchen" onclick="window.quartoOpenSearch();">
@@ -200,20 +200,20 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../Projekte/01.01_Wechselblinker.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Wechselblinker</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
   <a href="../Logik/KombinatorischeLogik/01.05_BoolscheAlgebra.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Boolesche Algebra</span></span></a>
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Boolesche Algebra</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../GET/KnotenSpannungsAnalyse.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Knoten- Spannungs- Analyse</span></span></a>
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Knoten- Spannungs- Analyse</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Projekte/01.01_Wechselblinker.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Wechselblinker</span></span></a>
   </div>
 </li>
       </ul>
@@ -326,27 +326,27 @@ window.Quarto = {
     <h2 id="toc-title">Inhaltsverzeichnis</h2>
    
   <ul>
-  <li><a href="#sec-Wechselblinker-Schaltung" id="toc-sec-Wechselblinker-Schaltung" class="nav-link active" data-scroll-target="#sec-Wechselblinker-Schaltung"><span class="header-section-number">2.1</span> Schaltung</a>
+  <li><a href="#sec-Wechselblinker-Schaltung" id="toc-sec-Wechselblinker-Schaltung" class="nav-link active" data-scroll-target="#sec-Wechselblinker-Schaltung"><span class="header-section-number">4.1</span> Schaltung</a>
   <ul>
-  <li><a href="#wirkungsweise" id="toc-wirkungsweise" class="nav-link" data-scroll-target="#wirkungsweise"><span class="header-section-number">2.1.1</span> Wirkungsweise</a></li>
+  <li><a href="#wirkungsweise" id="toc-wirkungsweise" class="nav-link" data-scroll-target="#wirkungsweise"><span class="header-section-number">4.1.1</span> Wirkungsweise</a></li>
   </ul></li>
-  <li><a href="#sec-Wechselblinker-Bemessung" id="toc-sec-Wechselblinker-Bemessung" class="nav-link" data-scroll-target="#sec-Wechselblinker-Bemessung"><span class="header-section-number">2.2</span> Bemessung</a></li>
-  <li><a href="#sec-Wechselblinker-Simulation" id="toc-sec-Wechselblinker-Simulation" class="nav-link" data-scroll-target="#sec-Wechselblinker-Simulation"><span class="header-section-number">2.3</span> Simulation</a>
+  <li><a href="#sec-Wechselblinker-Bemessung" id="toc-sec-Wechselblinker-Bemessung" class="nav-link" data-scroll-target="#sec-Wechselblinker-Bemessung"><span class="header-section-number">4.2</span> Bemessung</a></li>
+  <li><a href="#sec-Wechselblinker-Simulation" id="toc-sec-Wechselblinker-Simulation" class="nav-link" data-scroll-target="#sec-Wechselblinker-Simulation"><span class="header-section-number">4.3</span> Simulation</a>
   <ul>
-  <li><a href="#angaben-zur-simulation" id="toc-angaben-zur-simulation" class="nav-link" data-scroll-target="#angaben-zur-simulation"><span class="header-section-number">2.3.1</span> Angaben zur Simulation</a></li>
-  <li><a href="#interaktiver-simulator" id="toc-interaktiver-simulator" class="nav-link" data-scroll-target="#interaktiver-simulator"><span class="header-section-number">2.3.2</span> Interaktiver Simulator</a></li>
-  <li><a href="#ergebnis" id="toc-ergebnis" class="nav-link" data-scroll-target="#ergebnis"><span class="header-section-number">2.3.3</span> Ergebnis</a></li>
+  <li><a href="#angaben-zur-simulation" id="toc-angaben-zur-simulation" class="nav-link" data-scroll-target="#angaben-zur-simulation"><span class="header-section-number">4.3.1</span> Angaben zur Simulation</a></li>
+  <li><a href="#interaktiver-simulator" id="toc-interaktiver-simulator" class="nav-link" data-scroll-target="#interaktiver-simulator"><span class="header-section-number">4.3.2</span> Interaktiver Simulator</a></li>
+  <li><a href="#ergebnis" id="toc-ergebnis" class="nav-link" data-scroll-target="#ergebnis"><span class="header-section-number">4.3.3</span> Ergebnis</a></li>
   </ul></li>
-  <li><a href="#sec-Wechselblinker-Grenzen" id="toc-sec-Wechselblinker-Grenzen" class="nav-link" data-scroll-target="#sec-Wechselblinker-Grenzen"><span class="header-section-number">2.4</span> Grenzen der Schaltung</a></li>
+  <li><a href="#sec-Wechselblinker-Grenzen" id="toc-sec-Wechselblinker-Grenzen" class="nav-link" data-scroll-target="#sec-Wechselblinker-Grenzen"><span class="header-section-number">4.4</span> Grenzen der Schaltung</a></li>
   </ul>
-<div class="toc-actions"><ul><li><a href="https://github.com/lg-eng/HWE-Skript/issues/new" class="toc-action"><i class="bi bi-github"></i>Problem melden</a></li></ul></div></nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/lg-eng/HWE-Skript/edit/main/Projekte/01.01_Wechselblinker.qmd" class="toc-action"><i class="bi bi-github"></i>Seite editieren</a></li><li><a href="https://github.com/lg-eng/HWE-Skript/issues/new" class="toc-action"><i class="bi empty"></i>Problem melden</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../Projekte/01.01_Wechselblinker.html">1. Jahrgang</a></li><li class="breadcrumb-item"><a href="../Projekte/01.01_Wechselblinker.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Wechselblinker</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../Logik/KombinatorischeLogik/01.05_BoolscheAlgebra.html">1. Jahrgang</a></li><li class="breadcrumb-item"><a href="../Projekte/01.01_Wechselblinker.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Wechselblinker</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span id="sec-Wechselblinker" class="quarto-section-identifier"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Wechselblinker</span></span></h1>
+<h1 class="title"><span id="sec-Wechselblinker" class="quarto-section-identifier"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Wechselblinker</span></span></h1>
 </div>
 
 
@@ -374,9 +374,9 @@ window.Quarto = {
 <li>Bauteilwerte aus einer Faustformel wählen, in der Simulation prüfen und die Abweichung begründen</li>
 <li>Größen, Einheiten und Zahlen nach ISO 80000-1 schreiben, wie in <a href="00_Gestaltungsrichtlinien.html" class="quarto-xref"><span>Kapitel 1</span></a> festgelegt</li>
 </ul>
-<section id="sec-Wechselblinker-Schaltung" class="level2" data-number="2.1">
-<h2 data-number="2.1" class="anchored" data-anchor-id="sec-Wechselblinker-Schaltung"><span class="header-section-number">2.1</span> Schaltung</h2>
-<p>Der Schaltplan steht im Simulator unter <a href="#fig-WechselblinkerSimulator" class="quarto-xref">Abbildung&nbsp;<span>2.1</span></a>. Die Bezeichner dort gelten auch für Aufbau, Rechnung und Messung; sie werden nicht gewechselt.</p>
+<section id="sec-Wechselblinker-Schaltung" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="sec-Wechselblinker-Schaltung"><span class="header-section-number">4.1</span> Schaltung</h2>
+<p>Der Schaltplan steht im Simulator unter <a href="#fig-WechselblinkerSimulator" class="quarto-xref">Abbildung&nbsp;<span>4.1</span></a>. Die Bezeichner dort gelten auch für Aufbau, Rechnung und Messung; sie werden nicht gewechselt.</p>
 <div id="tbl-Wechselblinker-Bauteile" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <div aria-describedby="tbl-Wechselblinker-Bauteile-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -428,18 +428,18 @@ window.Quarto = {
 </table>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-tbl" id="tbl-Wechselblinker-Bauteile-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabelle&nbsp;2.1: Bauteile des Wechselblinkers
+Tabelle&nbsp;4.1: Bauteile des Wechselblinkers
 </figcaption>
 </figure>
 </div>
-<section id="wirkungsweise" class="level3" data-number="2.1.1">
-<h3 data-number="2.1.1" class="anchored" data-anchor-id="wirkungsweise"><span class="header-section-number">2.1.1</span> Wirkungsweise</h3>
+<section id="wirkungsweise" class="level3" data-number="4.1.1">
+<h3 data-number="4.1.1" class="anchored" data-anchor-id="wirkungsweise"><span class="header-section-number">4.1.1</span> Wirkungsweise</h3>
 <p>Leitet T1, so leuchtet D1, und der Kollektor von T1 liegt nahe 0 V. Der Kondensator C1 liegt zwischen diesem Kollektor und der Basis von T2; er ist aufgeladen und hält die Basis von T2 auf dem negativen Wert <span class="math inline">\(-(U_\mathrm{CC} - U_\mathrm{F} - U_\mathrm{BE}) \approx -6{,}3\ \mathrm{V}\)</span>. T2 sperrt, D2 ist dunkel. Über R4 lädt sich C1 um, bis die Basisspannung von T2 die Schwelle 0,65 V erreicht. Dann schaltet T2 ein, sein Kollektor springt auf 0 V und zieht über C2 die Basis von T1 ins Negative: das Spiel läuft mit vertauschten Rollen weiter.</p>
 <p>Beide Seiten sind gleich aufgebaut; deshalb sind die Ein-Zeiten gleich lang. Die Schaltung schwingt ohne äußeres Signal, sie ist ein <em>astabiler Multivibrator</em>.</p>
 </section>
 </section>
-<section id="sec-Wechselblinker-Bemessung" class="level2" data-number="2.2">
-<h2 data-number="2.2" class="anchored" data-anchor-id="sec-Wechselblinker-Bemessung"><span class="header-section-number">2.2</span> Bemessung</h2>
+<section id="sec-Wechselblinker-Bemessung" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="sec-Wechselblinker-Bemessung"><span class="header-section-number">4.2</span> Bemessung</h2>
 <p>Die Zeit einer Seite ist die Zeit, die der Kondensator braucht, um von seinem negativen Startwert auf die Schwelle umzuladen. Mit der Faustformel für die symmetrische Schaltung gilt</p>
 <p><span class="math display">\[T \approx 0{,}69\ (R_4\,C_1 + R_2\,C_2), \qquad
 f \approx \frac{0{,}72}{R_\mathrm{B}\,C} \quad \text{für } R_2 = R_4 = R_\mathrm{B},\ C_1 = C_2 = C.\]</span></p>
@@ -448,10 +448,10 @@ f \approx \frac{0{,}72}{R_\mathrm{B}\,C} \quad \text{für } R_2 = R_4 = R_\mathr
 <p><span class="math display">\[\frac{T}{2} = R_\mathrm{B}\,C \ln \frac{U_\mathrm{CC} + (U_\mathrm{CC} - U_\mathrm{F} - U_\mathrm{BE})}{U_\mathrm{CC} - U_\mathrm{BE}}\]</span></p>
 <p>liefert 286 ms je Seite; die Simulation bestätigt diesen Wert.</p>
 </section>
-<section id="sec-Wechselblinker-Simulation" class="level2" data-number="2.3">
-<h2 data-number="2.3" class="anchored" data-anchor-id="sec-Wechselblinker-Simulation"><span class="header-section-number">2.3</span> Simulation</h2>
-<section id="angaben-zur-simulation" class="level3" data-number="2.3.1">
-<h3 data-number="2.3.1" class="anchored" data-anchor-id="angaben-zur-simulation"><span class="header-section-number">2.3.1</span> Angaben zur Simulation</h3>
+<section id="sec-Wechselblinker-Simulation" class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="sec-Wechselblinker-Simulation"><span class="header-section-number">4.3</span> Simulation</h2>
+<section id="angaben-zur-simulation" class="level3" data-number="4.3.1">
+<h3 data-number="4.3.1" class="anchored" data-anchor-id="angaben-zur-simulation"><span class="header-section-number">4.3.1</span> Angaben zur Simulation</h3>
 <ul>
 <li><strong>Bauteilwerte:</strong> R1 = R3 = 470 Ω, R2 = R4 = 47 kΩ, C1 = C2 = 10 µF, <span class="math inline">\(U_\mathrm{CC}\)</span> = 9 V</li>
 <li><strong>Modell:</strong> <span class="math inline">\(U_\mathrm{BE}\)</span> = 0,65 V, <span class="math inline">\(U_\mathrm{CE,sat}\)</span> = 0,1 V, Stromverstärkung <span class="math inline">\(B\)</span> = 200, Leuchtdiode mit <span class="math inline">\(U_\mathrm{F}\)</span> = 2,0 V</li>
@@ -460,8 +460,8 @@ f \approx \frac{0{,}72}{R_\mathrm{B}\,C} \quad \text{für } R_2 = R_4 = R_\mathr
 </ul>
 <p>Ein Eingangssignal gibt es nicht; die Schaltung schwingt selbst. An seine Stelle treten die Startbedingungen, ohne die der Verlauf nicht nachvollziehbar wäre.</p>
 </section>
-<section id="interaktiver-simulator" class="level3" data-number="2.3.2">
-<h3 data-number="2.3.2" class="anchored" data-anchor-id="interaktiver-simulator"><span class="header-section-number">2.3.2</span> Interaktiver Simulator</h3>
+<section id="interaktiver-simulator" class="level3" data-number="4.3.2">
+<h3 data-number="4.3.2" class="anchored" data-anchor-id="interaktiver-simulator"><span class="header-section-number">4.3.2</span> Interaktiver Simulator</h3>
 <p>Im Simulator lassen sich Bauteilwerte und Betriebsspannung ändern und der Zeitablauf verlangsamen. Der Schaltplan zeigt die berechneten Spannungen, das Oszilloskop die Spannungen an Kollektor und Basis beider Transistoren.</p>
 <div id="fig-WechselblinkerSimulator" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -470,7 +470,7 @@ f \approx \frac{0{,}72}{R_\mathrm{B}\,C} \quad \text{für } R_2 = R_4 = R_\mathr
 </iframe>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-WechselblinkerSimulator-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Abbildung&nbsp;2.1: Interaktiver Simulator des Wechselblinkers: Schaltplan mit berechneten Spannungen, Bauteilwahl und Oszilloskop.
+Abbildung&nbsp;4.1: Interaktiver Simulator des Wechselblinkers: Schaltplan mit berechneten Spannungen, Bauteilwahl und Oszilloskop.
 </figcaption>
 </figure>
 </div>
@@ -485,9 +485,9 @@ window.addEventListener('message', e => {
 });
 </script>
 </section>
-<section id="ergebnis" class="level3" data-number="2.3.3">
-<h3 data-number="2.3.3" class="anchored" data-anchor-id="ergebnis"><span class="header-section-number">2.3.3</span> Ergebnis</h3>
-<p>Mit den Werten aus <a href="#tbl-Wechselblinker-Bauteile" class="quarto-xref">Tabelle&nbsp;<span>2.1</span></a> liefert die Simulation <span class="math inline">\(f = 1{,}77\ \mathrm{Hz}\)</span>, also <span class="math inline">\(T = 0{,}565\ \mathrm{s}\)</span> und 283 ms je Seite; die Leuchtdioden werden abwechselnd mit einem Spitzenstrom von 14,7 mA eingeschaltet, und die Basis springt beim Umschalten auf −6,35 V.</p>
+<section id="ergebnis" class="level3" data-number="4.3.3">
+<h3 data-number="4.3.3" class="anchored" data-anchor-id="ergebnis"><span class="header-section-number">4.3.3</span> Ergebnis</h3>
+<p>Mit den Werten aus <a href="#tbl-Wechselblinker-Bauteile" class="quarto-xref">Tabelle&nbsp;<span>4.1</span></a> liefert die Simulation <span class="math inline">\(f = 1{,}77\ \mathrm{Hz}\)</span>, also <span class="math inline">\(T = 0{,}565\ \mathrm{s}\)</span> und 283 ms je Seite; die Leuchtdioden werden abwechselnd mit einem Spitzenstrom von 14,7 mA eingeschaltet, und die Basis springt beim Umschalten auf −6,35 V.</p>
 <div id="tbl-Wechselblinker-Vergleich" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <div aria-describedby="tbl-Wechselblinker-Vergleich-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -524,15 +524,15 @@ window.addEventListener('message', e => {
 </table>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-tbl" id="tbl-Wechselblinker-Vergleich-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabelle&nbsp;2.2: Rechnung und Simulation im Vergleich
+Tabelle&nbsp;4.2: Rechnung und Simulation im Vergleich
 </figcaption>
 </figure>
 </div>
 <p>Die Abweichung von 15 % kommt nicht von der Streuung der Bauteile, sondern von der Vereinfachung in der Faustformel: Sie nimmt einen größeren Spannungshub am Kondensator an, als die Schaltung tatsächlich liefert. Wer die Frequenz genauer vorausberechnen will, verwendet die logarithmische Formel oben.</p>
 </section>
 </section>
-<section id="sec-Wechselblinker-Grenzen" class="level2" data-number="2.4">
-<h2 data-number="2.4" class="anchored" data-anchor-id="sec-Wechselblinker-Grenzen"><span class="header-section-number">2.4</span> Grenzen der Schaltung</h2>
+<section id="sec-Wechselblinker-Grenzen" class="level2" data-number="4.4">
+<h2 data-number="4.4" class="anchored" data-anchor-id="sec-Wechselblinker-Grenzen"><span class="header-section-number">4.4</span> Grenzen der Schaltung</h2>
 <ul>
 <li><strong>Zu kleiner Basiswiderstand:</strong> Der Transistor wird nicht mehr sicher durchgeschaltet, die Schaltung schwingt unregelmäßig. Der Simulator meldet diesen Fall.</li>
 <li><strong>Zu kleiner Kondensator:</strong> Über etwa 50 Hz verschmelzen die Blinkphasen, die Leuchtdioden wirken dauerhaft an; hörbar wird der Wechselblinker dann als Ton.</li>
@@ -631,6 +631,11 @@ Tabelle&nbsp;2.2: Rechnung und Simulation im Vergleich
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
         }
       }
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
@@ -946,13 +951,13 @@ Tabelle&nbsp;2.2: Rechnung und Simulation im Vergleich
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="../Projekte/00_Gestaltungsrichtlinien.html" class="pagination-link" aria-label="Gestaltungsrichtlinien">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Gestaltungsrichtlinien</span></span>
+      <a href="../GET/KnotenSpannungsAnalyse.html" class="pagination-link" aria-label="Knoten- Spannungs- Analyse">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Knoten- Spannungs- Analyse</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../Logik/KombinatorischeLogik/01.05_BoolscheAlgebra.html" class="pagination-link" aria-label="Boolesche Algebra">
-        <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Boolesche Algebra</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../Logik/SequentielleLogik/02.01_SequentielleLogik.html" class="pagination-link" aria-label="Sequentielle Logik">
+        <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Sequentielle Logik</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
@@ -964,7 +969,7 @@ Tabelle&nbsp;2.2: Rechnung und Simulation im Vergleich
     </div>   
     <div class="nav-footer-center">
 
-<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/lg-eng/HWE-Skript/issues/new" class="toc-action"><i class="bi bi-github"></i>Problem melden</a></li></ul></div><div class="cookie-consent-footer"><a href="#" id="open_preferences_center">Cookie Preferences</a></div></div>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/lg-eng/HWE-Skript/edit/main/Projekte/01.01_Wechselblinker.qmd" class="toc-action"><i class="bi bi-github"></i>Seite editieren</a></li><li><a href="https://github.com/lg-eng/HWE-Skript/issues/new" class="toc-action"><i class="bi empty"></i>Problem melden</a></li></ul></div><div class="cookie-consent-footer"><a href="#" id="open_preferences_center">Cookie Preferences</a></div></div>
     <div class="nav-footer-right">
       &nbsp;
     </div>

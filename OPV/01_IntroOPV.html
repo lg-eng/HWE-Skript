@@ -170,20 +170,20 @@ cookieconsent.run({
       <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../Projekte/01.01_Wechselblinker.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Wechselblinker</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
   <a href="../Logik/KombinatorischeLogik/01.05_BoolscheAlgebra.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Boolesche Algebra</span></span></a>
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Boolesche Algebra</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../GET/KnotenSpannungsAnalyse.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Knoten- Spannungs- Analyse</span></span></a>
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Knoten- Spannungs- Analyse</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Projekte/01.01_Wechselblinker.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Wechselblinker</span></span></a>
   </div>
 </li>
       </ul>
@@ -299,7 +299,7 @@ cookieconsent.run({
   <li><a href="#einführung" id="toc-einführung" class="nav-link active" data-scroll-target="#einführung"><span class="header-section-number">13.1</span> Einführung</a></li>
   <li><a href="#beispiele" id="toc-beispiele" class="nav-link" data-scroll-target="#beispiele"><span class="header-section-number">13.2</span> Beispiele</a></li>
   </ul>
-<div class="toc-actions"><ul><li><a href="https://github.com/lg-eng/HWE-Skript/issues/new" class="toc-action"><i class="bi bi-github"></i>Problem melden</a></li></ul></div></nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/lg-eng/HWE-Skript/edit/main/OPV/01_IntroOPV.qmd" class="toc-action"><i class="bi bi-github"></i>Seite editieren</a></li><li><a href="https://github.com/lg-eng/HWE-Skript/issues/new" class="toc-action"><i class="bi empty"></i>Problem melden</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -343,7 +343,7 @@ Der Operationsverstärker sorgt über Gegenkopplung dafür, dass ein
 Eingangsstrom einen proportionalen, *entgegengesetzten* Strom erzeugt.
 Dadurch erscheint nach außen ein negativer Widerstand.
 
-::: {#7fc379eb .cell execution_count=3}
+::: {#e98fe5a4 .cell execution_count=3}
 
 ::: {.cell-output .cell-output-display .cell-output-markdown}
 $R_{1}$ ... Widerstand R1
@@ -383,7 +383,7 @@ $${#eq-Rneg}
 
 #### Beispielrechnung
 
-::: {#b67da4b6 .cell execution_count=4}
+::: {#69739fe4 .cell execution_count=4}
 
 ::: {.cell-output .cell-output-display .cell-output-markdown}
 $$R_{neg} = \mathtt{\text{-20}} \ \mathrm{k\Omega}$$
@@ -419,7 +419,7 @@ simuliert werden, ohne physisch große Kondensatoren einzusetzen.
 Die Kapazität liegt im Rückkopplungszweig eines invertierenden
 Operationsverstärkers. Das Verhältnis der beiden Widerstände bestimmt die Verstärkung.
 
-::: {#24199764 .cell execution_count=5}
+::: {#db27bb2f .cell execution_count=5}
 
 ::: {.cell-output .cell-output-display .cell-output-markdown}
 $R_{1}$ ... Widerstand R1
@@ -463,7 +463,7 @@ $${#eq-Vu}
 
 Die wirksame Kapazität ergibt sich aus:
 
-::: {#200ad11d .cell execution_count=6}
+::: {#3b408184 .cell execution_count=6}
 
 ::: {.cell-output .cell-output-display .cell-output-markdown}
 $$
@@ -475,7 +475,7 @@ $${#eq-Ceff1}
 
 Da die Verstärkung für den invertierenden Verstärker negativ ist, vergrößert sich die Kapazität:
 
-::: {#373b3c74 .cell execution_count=7}
+::: {#86102726 .cell execution_count=7}
 
 ::: {.cell-output .cell-output-display .cell-output-markdown}
 $$
@@ -487,7 +487,7 @@ $${#eq-Ceff2}
 
 #### Beispielrechnung
 
-::: {#25de81f1 .cell execution_count=8}
+::: {#6409e257 .cell execution_count=8}
 
 ::: {.cell-output .cell-output-display .cell-output-markdown}
 $$V_{u} = \mathtt{\text{-9}} \ \mathtt{\text{}}$$
@@ -602,6 +602,11 @@ und der Offset‑Ströme.
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
         }
       }
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
@@ -932,7 +937,7 @@ und der Offset‑Ströme.
     </div>   
     <div class="nav-footer-center">
 
-<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/lg-eng/HWE-Skript/issues/new" class="toc-action"><i class="bi bi-github"></i>Problem melden</a></li></ul></div><div class="cookie-consent-footer"><a href="#" id="open_preferences_center">Cookie Preferences</a></div></div>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/lg-eng/HWE-Skript/edit/main/OPV/01_IntroOPV.qmd" class="toc-action"><i class="bi bi-github"></i>Seite editieren</a></li><li><a href="https://github.com/lg-eng/HWE-Skript/issues/new" class="toc-action"><i class="bi empty"></i>Problem melden</a></li></ul></div><div class="cookie-consent-footer"><a href="#" id="open_preferences_center">Cookie Preferences</a></div></div>
     <div class="nav-footer-right">
       &nbsp;
     </div>
