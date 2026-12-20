@@ -437,6 +437,14 @@ simulationen = {
         'datei': 'Grafiken/Hbruecke/Transient AnalysisOhneDiode.csv',
         'spalten': {'v(sw)': [1], 'i(ia)': [2]},
     },
+    'pwm_zeitraum': {
+        'titel': 'PWM-Zeitraum',
+        'figur': '@fig-PWMZeitraum',
+        'datei': 'Grafiken/Hbruecke/Transient AnalysisLeftRightbrake.csv',
+        'svg': 'Grafiken/Hbruecke/PWM-Zeitraum.svg',
+        'fenster': (7e-3, 7.2e-3),
+        'spalten': {'v(motor)': [1], 'i(motor)': [2]},
+    },
 }
 ```
 
@@ -471,6 +479,9 @@ uebersicht = []
 zeilen = []
 for eintrag in simulationen.values():
     df = pd.read_csv(eintrag['datei'], sep=';', decimal=',')
+    if 'fenster' in eintrag:
+        #gezeichnet wird nur der Ausschnitt, also nennt die Uebersicht auch nur ihn
+        df = df[(df.time >= eintrag['fenster'][0]) & (df.time <= eintrag['fenster'][1])]
     t_ms = df['time'].values * 1e3
     uebersicht.append(f"- {eintrag['titel']}: {als_zahl(len(df))} Stützstellen, "
                       f"{als_zeit(t_ms.min())} ms bis {als_zeit(t_ms.max())} ms")
@@ -763,98 +774,30 @@ QBookHelpers.trans_plot(simulationen['bruecke_pwm']['datei'], simulationen['brue
 PWM-Takt, Motorspannung, Motorstrom und Drehzahl im selben Lauf
 :::
 
-## PWM und induktive Lasten
+## Schalten induktiver Lasten {#sec-Freilauf}
 
-Die Drehzahl eines Gleichstrommotors hängt von der mittleren Ankerspannung ab.
-Die H-Brücke stellt diese Spannung nicht stetig ein, sondern schaltet ihre
-Ausgangsspannung mit der PWM-Frequenz. Der Tastgrad
-
-$$D=\frac{t_\mathrm{ein}}{T}$$
-
-beschreibt den eingeschalteten Anteil einer Periodendauer.
-Bei idealen Schaltern und kontinuierlichem Strom ist die mittlere Ankerspannung
-näherungsweise $\bar U_\mathrm{Motor}=DU_q$.
-
-Die Ankerinduktivität begrenzt die Änderung des Motorstroms. Bei idealen
-Schaltern und annähernd konstantem Strommittelwert und konstanter Motor-EMK
-während einer PWM-Periode ergibt sich für die Spitze-Spitze-Stromwelligkeit
-näherungsweise:
-
-$$
-\Delta I=\frac{U_qD(1-D)}{L_Af_\mathrm{PWM}}.
-$$ {#eq-dI}
-
-@tbl-Welligkeit vergleicht diese Näherung für 20 V und 12 V mit den
-Simulationsdaten bei 20 V. Das ausgewertete Zeitfenster von 6 ms bis 9 ms enthält
-noch den Übergang nach der Richtungsänderung.
-
-```{python}
-#| code-fold: true
-#| echo: false
-
-dI = MySymbol('Delta_I',description='Stromwelligkeit bei 20 V',unit=u.A)
-dI12 = MySymbol('Delta_I_12',description='Stromwelligkeit bei 12 V',unit=u.A)
-Ub = MySymbol('U_B',description='Versorgung des Freilauftests',value=12,unit=u.V)
-
-QBookHelpers.calculate_num_value(Eq(dI,Uq*D*(1-D)/(La*fPWM)))
-QBookHelpers.calculate_num_value(Eq(dI12,Ub*D*(1-D)/(La*fPWM)))
-
-dfBruecke = pd.read_csv(simulationen['bruecke']['datei'],sep=';',decimal=',')
-tBruecke = dfBruecke['time'].values
-iBruecke = dfBruecke['i(motor)'].values
-wahl = (tBruecke >= 6e-3) & (tBruecke < 9e-3)
-perioden = np.floor(tBruecke[wahl]*fPWM.value)
-welligkeit = [np.ptp(iBruecke[wahl][perioden == p]) for p in np.unique(perioden)]
-
-zeilen = [
-    {'Versuch': 'Rechnung 20 V', 'Stromwelligkeit in A': als_zahl(dI.value,2)},
-    {'Versuch': 'Rechnung 12 V', 'Stromwelligkeit in A': als_zahl(dI12.value,2)},
-    {'Versuch': 'Simulation 20 V, 6 bis 9 ms',
-     'Stromwelligkeit in A': f'{als_zahl(min(welligkeit),2)} … {als_zahl(max(welligkeit),2)}'},
-]
-display(Markdown(pd.DataFrame(zeilen).to_markdown(index=False, tablefmt='github') +
-                 '\n\n: Stromwelligkeit bei $D = 0{,}5$ und 10 kHz {#tbl-Welligkeit}\n'))
-
-```
-
-Die Welligkeit nimmt mit steigender Induktivität oder PWM-Frequenz ab. Bei
-$D=0{,}5$ erreicht sie nach @eq-dI ihren größten Wert. Wicklungswiderstand,
-Gegenspannung und nichtideale Schalter beeinflussen den tatsächlichen Verlauf.
-
-Im kontinuierlichen Betrieb behält der Motorstrom über die gesamte Periodendauer
-seine Richtung. Im lückenden Betrieb erreicht er in einer Ausschaltphase null. Dann
-liefert die einfache Beziehung $\bar U_\mathrm{Motor}=DU_q$ keine genaue
-Drehzahlvorhersage.
-
-Die Wicklung kann beim Schalten hörbares Pfeifen erzeugen. Deshalb werden für Motoren
-häufig Frequenzen oberhalb des Hörbereichs verwendet. Die hier gezeigte
-Simulation arbeitet mit 10 kHz, damit die Flanken im Zeitdiagramm noch gut
-erkennbar sind.
-
-## Schalten Induktiver Lasten {#sec-Freilauf}
-
-Beim Abschalten darf der Strom in der Induktivität nicht sprunghaft enden. Nach
-dem Induktionsgesetz
+Der Strom in einer Induktivität kann nicht springen. Nach dem Induktionsgesetz
 
 $$u_L=L_A\frac{\mathrm{d}i}{\mathrm{d}t}$$
 
-muss der Strom einen weiteren Pfad finden. Fehlt dieser, entsteht am Schaltknoten
-eine Spannungsspitze.
+braucht er beim Abschalten einen Pfad; fehlt er, entsteht am Schaltknoten eine
+Spannungsspitze. Die Brücke schaltet die Motorwicklung im PWM-Takt, deshalb
+wiederholt sich der Vorgang in jeder Periode. Zuerst der einzelne Schaltvorgang,
+dann derselbe Vorgang als Takt.
 
-Die Wirkung wird mit zwei identischen Testaufbauten verglichen. Beide verwenden das
-Motormodell mit $R_A=2{,}18\,\Omega$ und $L_A=238\,\mu\mathrm{H}$ sowie einen
-IRF540N, der bei 12 V mit 100 Hz und 50 % Tastgrad geschaltet wird. Der zweite
-Aufbau unterscheidet sich vom ersten nur durch das Weglassen der Freilaufdiode D1
-(1N5818).
+### Abschalten der Wicklung
+
+Zwei gleiche Aufbauten, beide mit dem Motormodell ($R_A=2{,}18\,\Omega$,
+$L_A=238\,\mu\mathrm{H}$) und einem IRF540N, der bei 12 V mit 100 Hz und 50 %
+Tastgrad schaltet; der zweite ohne Freilaufdiode D1 (1N5818).
 
 ![Aufbau mit Freilaufdiode](Grafiken/Hbruecke/Freilauf-Test_MitDiode.svg){#fig-FreilaufAufbau}
 
 ![Aufbau ohne Freilaufdiode](Grafiken/Hbruecke/Freilauf-Test_OhneDiode.svg){#fig-FreilaufAufbauOhne}
 
-@tbl-Freilaufmessung zeigt die Werte aus den beiden Simulationsläufen. Als
-Öffnungszeitpunkt dient jeweils der letzte Messpunkt vor der Spannungsspitze,
-bei dem der Schaltknoten noch unter 1 V liegt. Für den Stromabbau wird die
-Zeit bis auf 2 % des Anfangsstroms ausgewertet.
+@tbl-Freilaufmessung wertet beide Läufe aus. Öffnungszeitpunkt ist der letzte
+Messpunkt vor der Spitze, bei dem der Schaltknoten noch unter 1 V liegt; der
+Stromabbau endet bei 2 % des Anfangsstroms.
 
 ```{python}
 #| code-fold: true
@@ -896,23 +839,47 @@ display(Markdown(pd.DataFrame(zeilen).to_markdown(index=False, tablefmt='github'
 
 ```
 
-**Mit Freilaufdiode:** Solange `Q1` leitet, fließt der Motorstrom durch den
-Transistor; `D1` sperrt. Beim Abschalten steigt die Spannung am Schaltknoten,
-bis `D1` leitet. Der Strom fließt nun im Kreis durch Motor und Diode weiter
-[@FreilaufdiodeGrundlagen; @FreilaufdiodeETSystem]. Währenddessen liegt der
-Schaltknoten ungefähr bei $U_B+U_F\approx12{,}5\,\mathrm{V}$. Der Diodenstrom
-springt beim Öffnen auf den Ankerstrom und geht mit diesem auf null zurück
-(@fig-FreilaufMitDiode); danach sperrt die Diode wieder. Anschließend schwingen
-Spannung und Strom kurz nach, weil die Kapazitäten von Diode und Transistor mit
-der Ankerinduktivität einen Schwingkreis bilden.
+:::{#fig-FreilaufMitDiode}
+```{python}
+#| code-fold: true
+#| echo: false
 
-Für den gemessenen Strom $I_0$ beim Öffnen ergeben sich der Verkettungsfluss
-$\Psi=L_AI_0$ und die in der Ankerinduktivität gespeicherte Energie
-$W_L=\frac12L_AI_0^2$. Eine grobe Abschätzung der Spannungsspitze ohne Diode
-ergibt sich aus dem vereinfachten, verlustlosen LC-Modell zu
-$\Delta U\approx I_0\sqrt{L_A/C}$. Dabei ist $C=2{,}3\,\mathrm{nF}$ eine
-angenommene effektive Kapazität des Simulationsmodells, kein allgemein gültiger
-Datenblattwert.
+
+QBookHelpers.trans_plot(simulationen['freilauf']['datei'], simulationen['freilauf']['spalten'], labels)
+
+```
+Schaltvorgang mit Freilaufdiode: Spannung am Schaltknoten, Ankerstrom und Diodenstrom
+:::
+
+Mit `D1` steigt der Schaltknoten nur bis $U_B+U_F\approx12{,}5\,\mathrm{V}$. Die
+Diode übernimmt den Ankerstrom, führt ihn im Kreis zurück
+[@FreilaufdiodeGrundlagen; @FreilaufdiodeETSystem] und sperrt nach dem
+Nulldurchgang; Kapazitäten von Diode und Transistor schwingen danach mit der
+Ankerinduktivität kurz nach.
+
+:::{#fig-FreilaufOhneDiode}
+```{python}
+#| code-fold: true
+#| echo: false
+
+
+QBookHelpers.trans_plot(simulationen['ohne_diode']['datei'], simulationen['ohne_diode']['spalten'], labels)
+
+```
+Schaltvorgang ohne Freilaufdiode: Spannung am Schaltknoten und Ankerstrom
+:::
+
+Ohne Diode lädt der Strom die Ausgangskapazität des MOSFETs. Die Energie der
+Wicklung, $W_L=\frac12L_AI_0^2$, geht in die Kapazität über; aus
+$\frac12C\Delta U^2=W_L$ folgt der Spannungshub nach @eq-dU
+
+$$\Delta U\approx I_0\sqrt{\frac{L_A}{C}}.$$ {#eq-dU}
+
+$C=2{,}3\,\mathrm{nF}$ ist eine Annahme für die wirksame Kapazität des Modells,
+kein Datenblattwert; @tbl-Freilaufrechnung stellt Rechnung und Messung gegenüber.
+Die simulierte Spitze liegt weit über der Sperrspannung des IRF540N: Ein realer
+MOSFET kann in den Lawinendurchbruch gehen, und ob er die Energie übersteht, hängt
+von Strom, Energie und Temperatur ab.
 
 ```{python}
 #| code-fold: true
@@ -931,38 +898,98 @@ display(Markdown(pd.DataFrame(rechnung).to_markdown(index=False, tablefmt='githu
 
 ```
 
-**Ohne Freilaufdiode:** Es gibt keinen niederohmigen Strompfad. Der Strom lädt
-die Ausgangskapazität des MOSFETs auf, sodass die Spannung am Schaltknoten stark
-ansteigt. In der Simulation erreicht sie etwa 560 V. Die Abschätzung aus
-@tbl-Freilaufrechnung berücksichtigt weder Verluste noch die nichtlinearen
-Kapazitäten oder die übrigen Spannungsquellen. Die simulierte Spitze liegt weit über
-der Sperrspannung des IRF540N. Bei einem realen MOSFET kann es zum
-Lawinendurchbruch kommen; ob er diese Belastung übersteht, hängt unter anderem
-von Strom, Energie und Temperatur ab.
+### PWM als periodisches Schalten
 
-:::{#fig-FreilaufMitDiode}
+Die Brücke schaltet die Versorgung im Takt der PWM; der Tastgrad
+
+$$D=\frac{t_\mathrm{ein}}{T}$$
+
+teilt jede Periode, und im idealisierten Dauerbetrieb ist die mittlere
+Ankerspannung $\bar U_\mathrm{Motor}=DU_q$. Der Abschaltvorgang von oben läuft
+damit in jeder Periode ab: Der Strom wird zwischen den beiden Brückenzweigen hin-
+und hergeschoben, die Ankerinduktivität glättet ihn. Bei annähernd konstantem
+Mittelwert und konstanter EMK beträgt die Welligkeit
+
+$$\Delta I=\frac{U_qD(1-D)}{L_Af_\mathrm{PWM}}.$$ {#eq-dI}
+
+@tbl-Welligkeit vergleicht die Näherung mit den Simulationsdaten; das Fenster von
+6 ms bis 9 ms enthält noch den Übergang nach der Richtungsänderung.
+
+```{python}
+#| code-fold: true
+#| echo: false
+
+dI = MySymbol('Delta_I',description='Stromwelligkeit bei 20 V',unit=u.A)
+dI12 = MySymbol('Delta_I_12',description='Stromwelligkeit bei 12 V',unit=u.A)
+Ub = MySymbol('U_B',description='Versorgung des Freilauftests',value=12,unit=u.V)
+
+QBookHelpers.calculate_num_value(Eq(dI,Uq*D*(1-D)/(La*fPWM)))
+QBookHelpers.calculate_num_value(Eq(dI12,Ub*D*(1-D)/(La*fPWM)))
+
+dfBruecke = pd.read_csv(simulationen['bruecke']['datei'],sep=';',decimal=',')
+tBruecke = dfBruecke['time'].values
+iBruecke = dfBruecke['i(motor)'].values
+wahl = (tBruecke >= 6e-3) & (tBruecke < 9e-3)
+perioden = np.floor(tBruecke[wahl]*fPWM.value)
+welligkeit = [np.ptp(iBruecke[wahl][perioden == p]) for p in np.unique(perioden)]
+
+zeilen = [
+    {'Versuch': 'Rechnung 20 V', 'Stromwelligkeit in A': als_zahl(dI.value,2)},
+    {'Versuch': 'Rechnung 12 V', 'Stromwelligkeit in A': als_zahl(dI12.value,2)},
+    {'Versuch': 'Simulation 20 V, 6 bis 9 ms',
+     'Stromwelligkeit in A': f'{als_zahl(min(welligkeit),2)} … {als_zahl(max(welligkeit),2)}'},
+]
+display(Markdown(pd.DataFrame(zeilen).to_markdown(index=False, tablefmt='github') +
+                 '\n\n: Stromwelligkeit bei $D = 0{,}5$ und 10 kHz {#tbl-Welligkeit}\n'))
+
+```
+
+:::{#fig-PWMZeitraum}
 ```{python}
 #| code-fold: true
 #| echo: false
 
 
-QBookHelpers.trans_plot(simulationen['freilauf']['datei'], simulationen['freilauf']['spalten'], labels)
+QBookHelpers.trans_plot(simulationen['pwm_zeitraum']['datei'], simulationen['pwm_zeitraum']['spalten'], labels,
+                        time_window=simulationen['pwm_zeitraum']['fenster'],
+                        svg=simulationen['pwm_zeitraum']['svg'])
 
 ```
-Schaltvorgang mit Freilaufdiode: Spannung am Schaltknoten, Ankerstrom und Diodenstrom
+Ausschnitt von zwei PWM-Perioden: Motorspannung als Rechteck, Ankerstrom als Sägezahn
 :::
 
-:::{#fig-FreilaufOhneDiode}
+Im kontinuierlichen Betrieb behält der Strom seine Richtung, im lückenden erreicht
+er null; dann sagt $\bar U_\mathrm{Motor}=DU_q$ die Drehzahl nicht mehr voraus. Die
+Welligkeit ist bei $D=0{,}5$ am größten und sinkt mit $L_A$ und $f_\mathrm{PWM}$,
+Wicklungswiderstand, Gegenspannung und nichtideale Schalter verformen den Verlauf.
+Hörbares Pfeifen der Wicklung ist der Grund, Motoren oberhalb des Hörbereichs zu
+takten; die 10 kHz hier sind gewählt, damit die Flanken im Diagramm sichtbar
+bleiben.
+
+**Rückwirkung auf die Versorgung.** Die Brücke zieht den Strom in Paketen: je
+Periode für $t_\mathrm{ein}$ aus $U_q$, im Mittel $\bar I_q=DI_A$. Bei 2 A und
+$D=0{,}5$ sind das 1 A, die Quelle sieht aber einen Rechteckstrom mit 10 kHz und
+dessen Oberwellen. Ein Kondensator neben der Brücke übernimmt die Differenz
+zwischen Paket und Mittelwert. Für eine zulässige Welligkeit $\Delta U_q$ der
+Versorgung folgt aus $I=C\,\mathrm{d}U/\mathrm{d}t$:
+
+$$C_B=\frac{I_AD}{f_\mathrm{PWM}\Delta U_q}.$$ {#eq-CBuffer}
+
 ```{python}
 #| code-fold: true
 #| echo: false
 
+UQripple = MySymbol('Delta_U_q',description='zulässige Welligkeit der Versorgung',value=0.5,unit=u.V)
+CB = MySymbol('C_B',description='Pufferkondensator an der Brücke',unit=u.F)
 
-QBookHelpers.trans_plot(simulationen['ohne_diode']['datei'], simulationen['ohne_diode']['spalten'], labels)
+QBookHelpers.calculate_num_value(Eq(CB,IM*D/(fPWM*UQripple)))
+QBookHelpers.print_values([CB])
 
 ```
-Schaltvorgang ohne Freilaufdiode: Spannung am Schaltknoten und Ankerstrom
-:::
+
+Bei $\Delta U_q=0{,}5$ V ergibt @eq-CBuffer 200 µF. Ohne Pufferung bricht die
+Speisespannung an den Zuleitungen ein; der Kondensator gehört unmittelbar
+an die Brücke, kurze Leistungsbahnen dazu (@sec-Reale-Schaltung).
 
 ## Von der Simulation zur realen Schaltung {#sec-Reale-Schaltung}
 

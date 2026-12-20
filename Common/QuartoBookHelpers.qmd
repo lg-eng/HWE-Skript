@@ -282,7 +282,8 @@ class QBookHelpers():
         plt.show()
         
 
-    def trans_plot(filepath, thing_to_plot, labels, time_axis=('ms', 1e3)):
+    def trans_plot(filepath, thing_to_plot, labels, time_axis=('ms', 1e3), time_window=None,
+                   svg=None):
         """Plot exported transient data of a SPICE simulation.
 
         thing_to_plot -- {column of the csv: [subplot number, beginning at 1]}
@@ -290,6 +291,11 @@ class QBookHelpers():
                          converts the SI value of the csv into the number of the
                          unit on the axis, 1e3 for A in mA
         time_axis     -- (unit, factor) for the time axis
+        time_window   -- (start, end) in the unit of the csv's time column, that
+                         is in seconds; without it the whole file is drawn. For a
+                         detail such as a single PWM period.
+        svg           -- file to write; without it the csv name with .svg. Needed
+                         when several figures come from one csv.
 
         Axes are titled "<symbol> in <unit>" and the tick labels carry a decimal
         comma, as the Gestaltungsrichtlinien require (ISO 80000-1:2022). A subplot
@@ -297,6 +303,10 @@ class QBookHelpers():
         is shown only if a subplot carries more than one curve.
         """
         df = pd.read_csv(filepath,sep=';',decimal=',')
+
+        if time_window is not None:
+            #Nur der Ausschnitt; Marken und Achse folgen dem Ausschnitt, nicht der Datei
+            df = df[(df.time >= time_window[0]) & (df.time <= time_window[1])]
 
         time_unit, time_factor = time_axis
         time = df.time.values * time_factor
@@ -369,7 +379,7 @@ class QBookHelpers():
         fig.update_xaxes(automargin=True)
         fig.update_yaxes(automargin=True)
 
-        fig.write_image(filepath.replace('.csv','.svg'))
+        fig.write_image(svg if svg else filepath.replace('.csv','.svg'))
         fig.show()
 
     def plotly_plot(x,y, **kwargs):
