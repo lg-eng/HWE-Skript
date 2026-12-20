@@ -26,7 +26,7 @@ Die CSV-Dateien der Kurven entstehen mit export_data.py im jeweiligen Projekt
 Werkzeug: kicad-cli 10.0, liegt nicht im PATH, sondern unter
 C:\Program Files\KiCad\10.0\bin\kicad-cli.exe
 -->
-Gleichstrommotoren benötigen eine Ansteuerung. Dieses Kapitel zeigt eine mögliche Lösung.
+Der Markt für elektrische Gleichstrommotoren wird für 2025 auf etwa 28,9 Milliarden US-Dollar geschätzt; bis 2032 soll er auf 46,1 Milliarden wachsen, mit 6,9 % Zuwachs pro Jahr [@DC-Motor_Market]. Die Studien zählen unterschiedlich ab und liegen deshalb weit auseinander, das Wachstum sehen aber alle. Jeder dieser Motoren braucht eine Ansteuerung, die Drehrichtung, Drehzahl und Bremsen beherrscht. Eine mögliche Lösung zeigt dieses Kapitel.
 
 **Ziel**  
 Eine Schaltung soll einen Gleichstrommotor in folgenden Betriebsarten betreiben:
