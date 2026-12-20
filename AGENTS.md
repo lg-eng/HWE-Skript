@@ -2,18 +2,37 @@
 
 Leitfaden für alle, die Inhalte zu diesem Buch beitragen — Menschen und Agenten.
 Er beschreibt, wie dieses Skript gebaut ist, wie Zahlen, Tabellen und Abbildungen
-entstehen und was vor einer Änderung gelesen sein muss. Er ersetzt die
-[Gestaltungsrichtlinien](Projekte/00_Gestaltungsrichtlinien.qmd) nicht, sondern
-sagt, wie man sie im Quarto-Projekt einhält.
+entstehen und was vor einer Änderung gelesen sein muss.
+
+**Verbindlich ist das Kapitel
+[Gestaltungsrichtlinien](Projekte/00_Gestaltungsrichtlinien.qmd#sec-Gestaltungsrichtlinien)**
+— das erste Kapitel des Buchs, veröffentlicht unter
+<https://lg-eng.github.io/HWE-Skript/>. Es legt Normen, Symbole, Bezeichner,
+Einheiten, Diagramme und die No-Gos fest. Diese Datei ersetzt es nicht: Sie sagt,
+wie man diese Regeln im Quarto-Projekt einhält. Bei Widerspruch gilt das Kapitel,
+nicht dieser Leitfaden.
 
 ## Zuerst lesen
 
 | Datei | Warum |
 |---|---|
-| `Projekte/00_Gestaltungsrichtlinien.qmd` | Verbindliche Regeln zu Schaltplan, Netz, Simulation, Diagramm, Einheiten und No-Gos (`#sec-Gestaltungsrichtlinien`). Bei Widerspruch gilt dieses Kapitel. |
+| [`Projekte/00_Gestaltungsrichtlinien.qmd`](Projekte/00_Gestaltungsrichtlinien.qmd#sec-Gestaltungsrichtlinien) | Das Regelwerk: Normen, Schaltplan, Simulation, Diagramme, Leiterplatte, No-Gos. Jede Regel dort ist Vorgabe, nicht Erläuterung. |
 | `CONTRIBUTING.md` | Umgebung, Build, Pull Requests. |
 | `Projekte/04.02_H-Bruecke.qmd` | Referenzkapitel: Rechnungen, Tabellen, Kurven, Abbildungen in der aktuell gültigen Form. Wer neu schreibt, kopiert die Muster von hier. |
 | `AGENTS.md` | Arbeitsweise: was man nicht anfasst und wie man prüft. |
+
+## Wo welche Regel steht
+
+| Thema | Abschnitt der Gestaltungsrichtlinien |
+|---|---|
+| Symbole, Signalfluss, Bezeichner, Schriftfeld, ERC | [Schaltplan](Projekte/00_Gestaltungsrichtlinien.qmd#sec-Richtlinien-Schaltplan) |
+| Angaben zu einer Simulation (Eingangssignal, Einstellung, Ergebnis), Netznamen | [Simulation](Projekte/00_Gestaltungsrichtlinien.qmd#sec-Richtlinien-Simulation) |
+| Achsen, Einheiten, Zahlen, Kurven aus CSV, Legende, Nulllinie | [Simulation, Abschnitt Diagramme](Projekte/00_Gestaltungsrichtlinien.qmd#sec-Richtlinien-Simulation) |
+| Fertigung, Netzklassen, DRC, Bestückungsdruck, 3D-Ansicht | [Leiterplatte](Projekte/00_Gestaltungsrichtlinien.qmd#sec-Richtlinien-Leiterplatte) |
+| Gegenbeispiele mit Normbezug (`U [V]`, `10V`, elf Stützstellen, Bildschirmfoto) | [No-Gos](Projekte/00_Gestaltungsrichtlinien.qmd#sec-Richtlinien-NoGos) |
+
+Wer eine Abbildung, eine Tabelle oder einen Satz mit Größe und Einheit schreibt,
+prüft ihn gegen den genannten Abschnitt, bevor er committet.
 
 ## Unverhandelbare Regeln
 
@@ -162,6 +181,14 @@ display(Markdown(pd.DataFrame(zeilen).to_markdown(index=False, tablefmt='github'
 
 ### Schaltpläne und Layouts
 
+Für Symbole, Signalfluss, Leitungsführung, Bezeichner und Schriftfeld gilt der
+Abschnitt [Schaltplan](Projekte/00_Gestaltungsrichtlinien.qmd#sec-Richtlinien-Schaltplan)
+der Gestaltungsrichtlinien (EN 60617, EN 61082-1, EN IEC 81346-2, ISO 7200); für
+die Leiterplatte gilt
+[Leiterplatte](Projekte/00_Gestaltungsrichtlinien.qmd#sec-Richtlinien-Leiterplatte).
+Die Abbildung im Kapitel zeigt dieselbe Schaltung wie der Plan, nur beschnitten —
+sie ersetzt den Plan nicht und darf ihm nicht widersprechen.
+
 - Export aus KiCad als SVG nach `Grafiken/<Thema>/`, benannt nach dem Inhalt:
   `H-Bridge_ControlLogic_S2.svg`. Die Ausschnitte entstehen außerhalb des Repos
   aus dem KiCad-Projekt; im Repo wird nur die fertige SVG ersetzt.
@@ -235,8 +262,12 @@ Regeln dazu:
 ### Bildschirmfotos
 
 Ein Bildschirmfoto ist die Ausnahme und braucht einen Grund im Text. Zulässig ist
-es nur, wenn die Information ausschließlich in der Oberfläche steckt: Liste der
-Designregelverletzungen, Simulatorfenster, Bauteileigenschaften, Fehlerdialog.
+es nur nach dem Callout *Abbildungen* der
+[Gestaltungsrichtlinien](Projekte/00_Gestaltungsrichtlinien.qmd#sec-Gestaltungsrichtlinien)
+und nur, wenn die Information ausschließlich in der Oberfläche steckt: Liste der
+Designregelverletzungen, Simulatorfenster, Bauteileigenschaften, Fehlerdialog. Das
+No-Go *Bildschirmfoto des Simulatorfensters* gilt weiter: Eine Kurve wird aus der
+CSV gezeichnet, ein Foto zeigt nur, was sonst nirgends sichtbar ist.
 
 - Nur das Fenster oder der Dialog, exakt beschnitten. Kein Desktop, keine
   Taskleiste, kein Mauszeiger, keine Benachrichtigung.
@@ -305,6 +336,12 @@ Fassung:
 
 ## Typografie
 
+Die Liste ist eine Kurzfassung. Verbindlich sind
+[Simulation, Abschnitt Diagramme](Projekte/00_Gestaltungsrichtlinien.qmd#sec-Richtlinien-Simulation)
+und die [No-Gos](Projekte/00_Gestaltungsrichtlinien.qmd#sec-Richtlinien-NoGos); für
+Größen, Einheiten und Zahlenangaben gilt ISO 80000-1:2022 in der Ausführung von
+Kapitel 1.1 des MTRS-Skripts, auf das die Gestaltungsrichtlinien verweisen.
+
 - Größen kursiv, Einheiten aufrecht, dazwischen ein geschütztes Leerzeichen
   (U+00A0), damit die Zeile nicht zwischen Zahl und Einheit umbricht:
   `10 V` für den Leser, `$10\ \mathrm{V}$` im Formelsatz.
@@ -334,6 +371,13 @@ Zusätzlich prüfen:
 - [ ] Kein Abschnitt mit genau einem Unterabschnitt.
 - [ ] Das Kapitel steht in `_quarto.yml`.
 - [ ] `git status` zeigt nur Dateien, die zu dieser Änderung gehören.
+- [ ] Abbildung, Tabelle und Zahlenangaben gegen den zuständigen Abschnitt der
+  [Gestaltungsrichtlinien](Projekte/00_Gestaltungsrichtlinien.qmd#sec-Gestaltungsrichtlinien)
+  geprüft; bei Schaltplan- oder Layoutänderungen ERC bzw. DRC nach
+  [Schaltplan](Projekte/00_Gestaltungsrichtlinien.qmd#sec-Richtlinien-Schaltplan)
+  und
+  [Leiterplatte](Projekte/00_Gestaltungsrichtlinien.qmd#sec-Richtlinien-Leiterplatte)
+  ohne Fehler.
 
 ## Commits
 
