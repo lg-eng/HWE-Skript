@@ -339,6 +339,20 @@ Steuerlogik mit 74LS-Gattern, Ausgang für Ausgang
 Eingänge, Inverter und Versorgung der Steuerlogik
 :::
 
+Die drei Teilbilder von @fig-LogikAnschluesse zeigen, wie die Signale auf das Blatt
+kommen und wie die Bausteine ihre Versorgung bekommen. In (a) steht vor jeder
+Leitung ein Blattanschluss: das Fähnchen mit der Spitze an `Enable`, `Brake`,
+`Direction` und `PWM`. Es verbindet das Blatt mit dem Wurzelblatt, auf dem dieselben
+Namen als Pins des Bausteins stehen; die Leitung dahinter führt im Blatt den
+kurzen Netznamen `E`, `B`, `D` bzw. `P`. Anschluss und Netz heißen also
+verschieden, obwohl dieselbe Leitung gemeint ist. (b) zeigt die beiden Inverter
+U2A und U2B mit den Pins 1 bis 4 — beide sitzen im selben 74LS04. In (c) trägt
+jeder Baustein seine eigene Versorgungseinheit: U2G, U3E, U4E und U6E sind das
+fünfte Teil des jeweiligen Symbols und führen nur VCC an Pin 14 und GND an Pin 7,
+damit die Versorgung nicht an jedem Gatter noch einmal gezeichnet werden muss.
+Darüber steht das Vcc-Symbol, darunter das GND-Symbol; `V99` ist die 5-V-Quelle,
+die den Vcc-Netzen des Blattes die Spannung gibt.
+
 Mittels Simulation kann die Funktion der Schaltung überprüft werden. Dazu wird der zeitliche Verlauf mit der Wahrheitstabelle verglichen. Stimmen die Signale überein, ist die Schaltung richtig.  
 
 #### Woher Schaltplan und Kurven stammen {#sec-Herkunft}
@@ -711,6 +725,58 @@ QBookHelpers.trans_plot(simulationen['bruecke_pwm']['datei'], simulationen['brue
 ```
 PWM-Takt, Motorspannung, Motorstrom und Drehzahl im selben Lauf
 :::
+
+Die beiden Ausschläge im Stromverlauf von @fig-BridgeSim gehören zu den Übergängen,
+nicht zum eingeschwungenen Betrieb. Der Kapitelcode sucht sie in den exportierten
+Daten und stellt ihnen die Drehzahl und die EMK vor dem Umschalten gegenüber:
+
+```{python}
+#| code-fold: true
+#| echo: false
+
+#Rohdaten des Brückenlaufs, auch für die Welligkeit weiter unten
+dfBruecke = pd.read_csv(simulationen['bruecke']['datei'],sep=';',decimal=',')
+tBruecke = dfBruecke['time'].values
+iBruecke = dfBruecke['i(motor)'].values
+wBruecke = dfBruecke['w(motor)'].values
+
+
+def stromspitze(zeit,fenster=1e-3):
+    #betragsmäßig größter Ankerstrom im Fenster nach `zeit`
+    k = int(np.searchsorted(tBruecke,zeit))
+    ende = int(np.searchsorted(tBruecke,zeit+fenster))
+    return k+int(np.argmax(np.abs(iBruecke[k:ende])))
+
+
+def mit_vorzeichen(wert,stellen=0):
+    return als_zahl(wert,stellen).replace('-','−').replace('−0','0')
+
+
+zeilen = []
+for ereignis, zeit in [('Anlauf',0.0),('Richtungswechsel',5e-3),('Bremsen',10e-3)]:
+    j = stromspitze(zeit)
+    k = max(int(np.searchsorted(tBruecke,zeit))-1,0)
+    zeilen.append({'Ereignis':f'{ereignis} bei {als_zahl(zeit*1e3,0)} ms',
+                   'Spitze bei ms':als_zahl(tBruecke[j]*1e3,2),
+                   'Strom in A':mit_vorzeichen(iBruecke[j],1),
+                   'Drehzahl davor in min⁻¹':mit_vorzeichen(wBruecke[k]*60/(2*np.pi)),
+                   'EMK in V':als_zahl(abs(wBruecke[k])*Ke.value,1)})
+
+display(Markdown(pd.DataFrame(zeilen).to_markdown(index=False, tablefmt='github') +
+                 '\n\n: Stromspitzen zu den Umschaltpunkten in @fig-BridgeSim {#tbl-Stromspitzen}\n'))
+
+```
+
+Beim Anlauf steht die Maschine still, es gibt keine Gegen-EMK, und der Ankerstrom
+wird nur vom Ankerwiderstand begrenzt — deshalb der Sprung in den ersten
+Millisekunden. Beim Richtungswechsel kehrt die Brücke die Spannung um, während der
+Rotor noch in die alte Richtung dreht: Die EMK wirkt jetzt mit der
+Versorgungsspannung in dieselbe Richtung, und der Strom steigt auf ein Vielfaches
+des Wertes im eingeschwungenen Betrieb, bis die Induktivität ihn begrenzt. Genau
+dieser Augenblick ist der Grund für die Überstromabschaltung, die in
+@sec-Reale-Schaltung fehlt. Beim Bremsen ist der Anker kurzgeschlossen, treibend
+ist nur noch die EMK, und der Strom fließt entgegen der alten Richtung.
+
 ## PWM und induktive Lasten
 
 Die Drehzahl eines Gleichstrommotors folgt der mittleren Spannung am Anker. Statt
@@ -743,9 +809,6 @@ QBookHelpers.calculate_num_value(Eq(dI12,Ub*D*(1-D)/(La*fPWM)))
 QBookHelpers.print_equation(Eq(dI,Uq*D*(1-D)/(La*fPWM)),label='eq-dI')
 
 #Welligkeit je PWM-Periode im eingeschwungenen Rechtslauf (6 ms bis 9 ms)
-dfBruecke = pd.read_csv(simulationen['bruecke']['datei'],sep=';',decimal=',')
-tBruecke = dfBruecke['time'].values
-iBruecke = dfBruecke['i(motor)'].values
 wahl = (tBruecke >= 6e-3) & (tBruecke < 9e-3)
 kennung = np.floor(tBruecke[wahl]/(1/fPWM.value))
 welligkeit = [iBruecke[wahl][kennung == p].max()-iBruecke[wahl][kennung == p].min()
