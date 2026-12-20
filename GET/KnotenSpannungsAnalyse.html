@@ -130,36 +130,6 @@ cookieconsent.run({
 });
 </script> 
   
-<script>
-
-document.addEventListener("DOMContentLoaded", function () {
-
-  const actions = document.querySelector("#quarto-margin-sidebar .toc-actions");
-
-  if (actions && !document.querySelector(".ai-disclaimer-note")) {
-
-    const note = document.createElement("aside");
-
-    note.className = "ai-disclaimer-note";
-
-    note.setAttribute("aria-label", "AI assistance notice");
-
-    note.innerHTML =
-
-      "<strong>AI drafted, humans verify.</strong><br>" +
-
-      "AI helped write this book. Please carefully verify numbers, " +
-
-      "formulas and circuit diagrams.";
-
-    actions.insertAdjacentElement("afterend", note);
-
-  }
-
-});
-
-</script>
-
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
@@ -387,7 +357,7 @@ window.Quarto = {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="4">
+        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="99">
     <h2 id="toc-title">Inhaltsverzeichnis</h2>
    
   <ul>
@@ -572,7 +542,7 @@ Abbildung&nbsp;3.1: Netzwerk
 <p>Vorgehensweise<br>
 <strong>1. Alle Ströme und Spannungen einzeichnen</strong><br>
 <strong>2. Unbekannte Größen definieren</strong></p>
-<div id="5c90ed5c" class="cell" data-execution_count="2">
+<div id="d77cf95d" class="cell" data-execution_count="2">
 <div class="cell-output cell-output-display cell-output-markdown">
 <p><span class="math inline">\(R\)</span> … Widerstand</p>
 </div>
@@ -589,7 +559,7 @@ Abbildung&nbsp;3.1: Netzwerk
 <p><strong>3. Knoten und Maschen einzeichnen</strong><br>
 Siehe <a href="#fig-KSA1" class="quarto-xref">Abbildung&nbsp;<span>3.1</span></a><br>
 <strong>4. Knoten- und Maschengleichungen aufstellen</strong></p>
-<div id="aac0caa4" class="cell" data-execution_count="3">
+<div id="c110c2cb" class="cell" data-execution_count="3">
 <div class="cell-output cell-output-display cell-output-markdown">
 <p>Maschengleichungen</p>
 </div>
@@ -604,7 +574,7 @@ Siehe <a href="#fig-KSA1" class="quarto-xref">Abbildung&nbsp;<span>3.1</span></a
 </div>
 </div>
 <p><strong>5. Ohmsche Gesetze für die Widerstände anschreiben</strong></p>
-<div id="72118f0e" class="cell" data-execution_count="4">
+<div id="277c52e5" class="cell" data-execution_count="4">
 <div class="cell-output cell-output-display cell-output-markdown">
 <p>Ohmsches Gesetz</p>
 </div>
@@ -623,7 +593,7 @@ Das Gleichungssystem kann mit der Hand gelöst werden. Für komplexere Schaltung
 <li>Danach wird nach <span class="math inline">\(I\)</span> umgestellt: <span class="math inline">\(I = \frac{U_q}{R}\)</span>.</li>
 <li>Zum Schluss wird <span class="math inline">\(U_R\)</span> mit <span class="math inline">\(U_R = U_q\)</span> angegeben und die Lösung durch Einsetzen kontrolliert.</li>
 </ol>
-<div id="3412090e" class="cell" data-execution_count="5">
+<div id="ee88ad08" class="cell" data-execution_count="5">
 <div class="cell-output cell-output-display cell-output-markdown">
 <p><span class="math inline">\(\displaystyle U_{R} = U_{q}\)</span></p>
 </div>
@@ -695,7 +665,7 @@ U_R - R I = U_q - R\cdot\frac{U_q}{R} = 0.
 \]</span></p>
 <!--
 
-::: {#af6b6ece .cell execution_count=6}
+::: {#80d378d5 .cell execution_count=6}
 
 ::: {.cell-output .cell-output-display .cell-output-markdown}
 Matrixgleichung in kompakter Form
@@ -739,7 +709,7 @@ Abbildung&nbsp;3.2: Netzwerk
 <p>Vorgehensweise<br>
 <strong>1. Alle Ströme und Spannungen einzeichnen</strong><br>
 <strong>2. Unbekannte Größen definieren</strong></p>
-<div id="bd7200c4" class="cell" data-execution_count="7">
+<div id="8949ba44" class="cell" data-execution_count="7">
 <div class="cell-output cell-output-display cell-output-markdown">
 <p><span class="math inline">\(R_{1}\)</span> … Widerstand 1</p>
 </div>
@@ -774,7 +744,7 @@ Abbildung&nbsp;3.2: Netzwerk
 <p><strong>3. Knoten und Maschen einzeichnen</strong><br>
 Siehe <a href="#fig-KSA2" class="quarto-xref">Abbildung&nbsp;<span>3.2</span></a><br>
 <strong>4. Knoten- und Maschengleichungen aufstellen</strong></p>
-<div id="71941717" class="cell" data-execution_count="8">
+<div id="483dfc44" class="cell" data-execution_count="8">
 <div class="cell-output cell-output-display cell-output-markdown">
 <p>Maschengleichungen</p>
 </div>
@@ -798,7 +768,7 @@ Siehe <a href="#fig-KSA2" class="quarto-xref">Abbildung&nbsp;<span>3.2</span></a
 </div>
 </div>
 <p><strong>5. Ohmsche Gesetze für die Widerstände anschreiben</strong></p>
-<div id="9c539856" class="cell" data-execution_count="9">
+<div id="f948c992" class="cell" data-execution_count="9">
 <div class="cell-output cell-output-display cell-output-markdown">
 <p>Ohmsches Gesetz</p>
 </div>
@@ -829,7 +799,7 @@ Das Gleichungssystem kann mit der Hand gelöst werden. Für komplexere Schaltung
 <li>Die Knotengleichung einsetzen und schrittweise nur noch eine Unbekannte übrig lassen.</li>
 <li>Danach rückwärts einsetzen, bis alle Spannungen und Ströme bestimmt sind.</li>
 </ol>
-<div id="02678865" class="cell" data-execution_count="10">
+<div id="d51caf12" class="cell" data-execution_count="10">
 <div class="cell-output cell-output-display cell-output-markdown">
 <p><span id="eq-U1"><span class="math display">\[
 U_{1} = U_{q}
@@ -1026,7 +996,7 @@ K1:&amp;\ I - I_1 - I_2 = 0.015 - 0.01 - 0.005 = 0.
 \]</span></p>
 <!--
 
-::: {#8991867f .cell execution_count=11}
+::: {#35036253 .cell execution_count=11}
 
 ::: {.cell-output .cell-output-display .cell-output-markdown}
 Matrixgleichung in kompakter Form
@@ -1087,7 +1057,7 @@ Abbildung&nbsp;3.3: Netzwerk
 </section>
 <section id="bekannte-größen" class="level3" data-number="3.4.2">
 <h3 data-number="3.4.2" class="anchored" data-anchor-id="bekannte-größen"><span class="header-section-number">3.4.2</span> Bekannte Größen</h3>
-<div id="b13f08f5" class="cell" data-execution_count="12">
+<div id="41c29902" class="cell" data-execution_count="12">
 <div class="cell-output cell-output-display cell-output-markdown">
 <p><span class="math display">\[R_{1} = \mathtt{\text{1}} \ \mathrm{k\Omega}\]</span></p>
 </div>
@@ -1107,7 +1077,7 @@ Abbildung&nbsp;3.3: Netzwerk
 </section>
 <section id="unbekannte-größen-definieren" class="level3" data-number="3.4.3">
 <h3 data-number="3.4.3" class="anchored" data-anchor-id="unbekannte-größen-definieren"><span class="header-section-number">3.4.3</span> Unbekannte Größen definieren</h3>
-<div id="6178d71d" class="cell" data-execution_count="13">
+<div id="c13c59c2" class="cell" data-execution_count="13">
 <div class="cell-output cell-output-display cell-output-markdown">
 <p><span class="math inline">\(U_{1}\)</span> … Spannungsabfall an R1</p>
 </div>
@@ -1134,7 +1104,7 @@ Abbildung&nbsp;3.3: Netzwerk
 </section>
 <section id="knoten--und-maschengleichungen-aufstellen" class="level3" data-number="3.4.5">
 <h3 data-number="3.4.5" class="anchored" data-anchor-id="knoten--und-maschengleichungen-aufstellen"><span class="header-section-number">3.4.5</span> Knoten- und Maschengleichungen aufstellen</h3>
-<div id="5c5d93d7" class="cell" data-execution_count="14">
+<div id="be09875c" class="cell" data-execution_count="14">
 <div class="cell-output cell-output-display cell-output-markdown">
 <p>Maschengleichungen</p>
 </div>
@@ -1160,7 +1130,7 @@ Abbildung&nbsp;3.3: Netzwerk
 </section>
 <section id="ohmsche-gesetze-für-die-widerstände-anschreiben" class="level3" data-number="3.4.6">
 <h3 data-number="3.4.6" class="anchored" data-anchor-id="ohmsche-gesetze-für-die-widerstände-anschreiben"><span class="header-section-number">3.4.6</span> Ohmsche Gesetze für die Widerstände anschreiben</h3>
-<div id="8456ac3e" class="cell" data-execution_count="15">
+<div id="ea161bef" class="cell" data-execution_count="15">
 <div class="cell-output cell-output-display cell-output-markdown">
 <p>Ohmsches Gesetz</p>
 </div>
@@ -1195,7 +1165,7 @@ U_{3} = I_{2} R_{3}
 <li>Eine Gleichung nach der anderen umstellen und die Ergebnisse direkt in die übrigen Gleichungen einsetzen.</li>
 <li>Zum Schluss alle gesuchten Größen berechnen und jede Gleichung als Probe prüfen.</li>
 </ol>
-<div id="f5f4f5a1" class="cell" data-execution_count="16">
+<div id="8159a998" class="cell" data-execution_count="16">
 <div class="cell-output cell-output-display cell-output-markdown">
 <p><span id="eq-U1"><span class="math display">\[
 U_{1} = U_{q1} - U_{q2}
@@ -1282,7 +1252,7 @@ R_1 &amp; 0 &amp; 0 \\
 \begin{pmatrix}U_{q1}-U_{q2} \\ U_{q1}-U_{q2} \\ 0\end{pmatrix}.
 \]</span></p>
 <p>Erst zum Schluss Werte einsetzen und die Probe in den Ausgangsgleichungen durchfuehren.</p>
-<div id="182723f9" class="cell" data-execution_count="17">
+<div id="739f71a3" class="cell" data-execution_count="17">
 <div class="cell-output cell-output-display cell-output-markdown">
 <p>Matrixgleichung in kompakter Form</p>
 </div>
@@ -1329,7 +1299,7 @@ Abbildung&nbsp;3.4: Netzwerk
 <p>Vorgehensweise<br>
 <strong>1. Alle Ströme und Spannungen einzeichnen</strong><br>
 <strong>2. Unbekannte Größen definieren</strong></p>
-<div id="a7aae287" class="cell" data-execution_count="18">
+<div id="70f370bd" class="cell" data-execution_count="18">
 <div class="cell-output cell-output-display cell-output-markdown">
 <p>Bekannte Größen</p>
 </div>
@@ -1397,7 +1367,7 @@ Abbildung&nbsp;3.4: Netzwerk
 <p><strong>3. Knoten und Maschen einzeichnen</strong><br>
 Siehe <a href="#fig-KSA4" class="quarto-xref">Abbildung&nbsp;<span>3.4</span></a></p>
 <p><strong>4. Knoten- und Maschengleichungen aufstellen</strong></p>
-<div id="2bd4112e" class="cell" data-execution_count="19">
+<div id="4bb48e45" class="cell" data-execution_count="19">
 <div class="cell-output cell-output-display cell-output-markdown">
 <p>Maschengleichungen</p>
 </div>
@@ -1436,7 +1406,7 @@ Siehe <a href="#fig-KSA4" class="quarto-xref">Abbildung&nbsp;<span>3.4</span></a
 </div>
 </div>
 <p><strong>5. Ohmsche Gesetze für die Widerstände anschreiben</strong></p>
-<div id="cd0393cd" class="cell" data-execution_count="20">
+<div id="3855f9f6" class="cell" data-execution_count="20">
 <div class="cell-output cell-output-display cell-output-markdown">
 <p>Ohmsches Gesetz</p>
 </div>
@@ -1466,7 +1436,7 @@ Passt, es gibt 9 Gleichungen und 9 Unbekannte.</p>
 <li>Das reduzierte System von Hand lösen (Einsetzen oder Gauß-Verfahren).</li>
 <li>Die erhaltene Lösung in alle ursprünglichen Gleichungen einsetzen und prüfen. Das Gleichungssystem kann mit der Hand gelöst werden. Für komplexere Schaltungen ist es sinnvoll, ein Computerprogramm zu verwenden.</li>
 </ol>
-<div id="c02bf54b" class="cell" data-execution_count="21">
+<div id="3b9e1a3c" class="cell" data-execution_count="21">
 <div class="cell-output cell-output-display cell-output-markdown">
 <p><span id="eq-U1"><span class="math display">\[
 U_{1} = U_{q1} - U_{q2}
@@ -1563,7 +1533,7 @@ O3:&amp;\ U_3-R_3 I_3=0.
 x = \begin{pmatrix}U_1\\U_2\\U_3\\I_1\\I_2\\I_3\\I_4\\I_5\\I\end{pmatrix}.
 \]</span></p>
 <p>Damit wird direkt die Matrixgleichung <span class="math inline">\(A\cdot x=b\)</span> gebildet und mit Gauß geloest. Numerische Werte werden erst nach der symbolischen Loesung eingesetzt.</p>
-<div id="03c14a00" class="cell" data-execution_count="22">
+<div id="8c6ae95f" class="cell" data-execution_count="22">
 <div class="cell-output cell-output-display cell-output-markdown">
 <p>Matrixgleichung in kompakter Form</p>
 </div>
@@ -1619,7 +1589,7 @@ Abbildung&nbsp;3.5: Netzwerk
 <p>Vorgehensweise<br>
 <strong>1. Alle Ströme und Spannungen einzeichnen</strong><br>
 <strong>2. Unbekannte Größen definieren</strong></p>
-<div id="e0bfa33d" class="cell" data-execution_count="23">
+<div id="09c76b37" class="cell" data-execution_count="23">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sympy <span class="im">import</span> <span class="op">*</span></span>
@@ -1754,7 +1724,7 @@ Abbildung&nbsp;3.5: Netzwerk
 <p><strong>3. Knoten und Maschen einzeichnen</strong><br>
 Siehe <a href="#fig-KSA5" class="quarto-xref">Abbildung&nbsp;<span>3.5</span></a></p>
 <p><strong>4. Knoten- und Maschengleichungen aufstellen</strong></p>
-<div id="62fc8abf" class="cell" data-execution_count="24">
+<div id="aca693e5" class="cell" data-execution_count="24">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Gleichungen</span></span>
@@ -1820,7 +1790,7 @@ Siehe <a href="#fig-KSA5" class="quarto-xref">Abbildung&nbsp;<span>3.5</span></a
 </div>
 </div>
 <p><strong>5. Ohmsche Gesetze für die Widerstände anschreiben</strong></p>
-<div id="dc312c94" class="cell" data-execution_count="25">
+<div id="c5875611" class="cell" data-execution_count="25">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>display(Markdown(<span class="st">'Ohmsches Gesetz'</span>))</span>
@@ -1875,7 +1845,7 @@ U_{R5} = I_{5} R_{5}
 </div>
 </div>
 <p><strong>6. Überprüfen ob es gleich viele Gleichungen wie Unbekannte gibt</strong></p>
-<div id="a76db5a2" class="cell" data-execution_count="26">
+<div id="984d757e" class="cell" data-execution_count="26">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>display(Markdown(<span class="st">'Anzahl der Gleichungen:'</span>))</span>
@@ -1916,7 +1886,7 @@ U_{R5} = I_{5} R_{5}
 <li>Danach alle berechneten Größen in die übrigen Gleichungen einsetzen.</li>
 <li>Stimmen alle Restgleichungen, ist die Lösung des gesamten Netzwerks konsistent.</li>
 </ol>
-<div id="b7cf9a25" class="cell" data-execution_count="27">
+<div id="5410ad39" class="cell" data-execution_count="27">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Gleichungssystem lösen</span></span>
@@ -2035,7 +2005,7 @@ I_{6} = \frac{- R_{1} R_{3} U_{2} - R_{1} R_{4} U_{2} - R_{1} R_{5} U_{2} - R_{2
 x = \begin{pmatrix}U_{R1}\\U_{R2}\\U_{R3}\\U_{R4}\\U_{R5}\\I_1\\I_2\\I_3\\I_4\\I_5\\I_6\end{pmatrix}.
 \]</span></p>
 <p>Damit gilt direkt <span class="math inline">\(A\cdot x=b\)</span>. Erst nach der symbolischen Loesung werden konkrete Werte fuer <span class="math inline">\(R_1,\dots,R_5,U_1,U_2\)</span> eingesetzt und anschliessend die Probe gemacht.</p>
-<div id="ddd9f02f" class="cell" data-execution_count="28">
+<div id="bd3f05b1" class="cell" data-execution_count="28">
 <div class="cell-output cell-output-display cell-output-markdown">
 <p>Matrixgleichung in kompakter Form</p>
 </div>

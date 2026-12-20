@@ -10,7 +10,9 @@ figure img {
   height: auto;
 }
 
-.ai-disclaimer-note {
+#quarto-margin-sidebar .toc-actions::after {
+  content: "AI drafted, humans verify. AI helped write this book. Please carefully verify numbers, formulas and circuit diagrams.";
+  display: block;
   max-width: 220px;
   margin-top: 0.75rem;
   padding: 0.55rem 0.65rem;
@@ -20,4 +22,10 @@ figure img {
   border-radius: 0.2rem;
   font-size: 0.72rem;
   line-height: 1.35;
+}
+
+#quarto-margin-sidebar .toc-active ul ul {
+  display: block !important;
+  height: auto !important;
+  overflow: visible !important;
 }

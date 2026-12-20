@@ -130,36 +130,6 @@ cookieconsent.run({
 });
 </script> 
   
-<script>
-
-document.addEventListener("DOMContentLoaded", function () {
-
-  const actions = document.querySelector("#quarto-margin-sidebar .toc-actions");
-
-  if (actions && !document.querySelector(".ai-disclaimer-note")) {
-
-    const note = document.createElement("aside");
-
-    note.className = "ai-disclaimer-note";
-
-    note.setAttribute("aria-label", "AI assistance notice");
-
-    note.innerHTML =
-
-      "<strong>AI drafted, humans verify.</strong><br>" +
-
-      "AI helped write this book. Please carefully verify numbers, " +
-
-      "formulas and circuit diagrams.";
-
-    actions.insertAdjacentElement("afterend", note);
-
-  }
-
-});
-
-</script>
-
 
 
 <link rel="stylesheet" href="../../styles.css">
@@ -358,7 +328,7 @@ document.addEventListener("DOMContentLoaded", function () {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="4">
+        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="99">
     <h2 id="toc-title">Inhaltsverzeichnis</h2>
    
   <ul>

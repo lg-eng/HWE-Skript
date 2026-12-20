@@ -95,36 +95,6 @@ cookieconsent.run({
 });
 </script> 
   
-<script>
-
-document.addEventListener("DOMContentLoaded", function () {
-
-  const actions = document.querySelector("#quarto-margin-sidebar .toc-actions");
-
-  if (actions && !document.querySelector(".ai-disclaimer-note")) {
-
-    const note = document.createElement("aside");
-
-    note.className = "ai-disclaimer-note";
-
-    note.setAttribute("aria-label", "AI assistance notice");
-
-    note.innerHTML =
-
-      "<strong>AI drafted, humans verify.</strong><br>" +
-
-      "AI helped write this book. Please carefully verify numbers, " +
-
-      "formulas and circuit diagrams.";
-
-    actions.insertAdjacentElement("afterend", note);
-
-  }
-
-});
-
-</script>
-
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
@@ -352,7 +322,7 @@ window.Quarto = {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="4">
+        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="99">
     <h2 id="toc-title">Inhaltsverzeichnis</h2>
    
   <ul>
@@ -445,7 +415,7 @@ Abbildung&nbsp;7.2: Bipolartransistor in Emittergrundschaltung mit Re
 <section id="aufgabenstellung" class="level3" data-number="7.2.2">
 <h3 data-number="7.2.2" class="anchored" data-anchor-id="aufgabenstellung"><span class="header-section-number">7.2.2</span> Aufgabenstellung</h3>
 <p>Entwerfen Sie einen Spannungsverstärker mit gegebenen Werten.</p>
-<div id="1ca06c41" class="cell" data-execution_count="3">
+<div id="8d029114" class="cell" data-execution_count="3">
 <div class="cell-output cell-output-display cell-output-markdown">
 <p><span id="eq-vU_eq"><span class="math display">\[
 v_{U} = - \frac{R_{c}}{R_{e}}
@@ -459,7 +429,7 @@ v_{U} = - \frac{R_{c}}{R_{e}}
 <h4 data-number="7.2.2.1" class="anchored" data-anchor-id="gegeben"><span class="header-section-number">7.2.2.1</span> Gegeben</h4>
 <section id="aus-der-angabe" class="level5" data-number="7.2.2.1.1">
 <h5 data-number="7.2.2.1.1" class="anchored" data-anchor-id="aus-der-angabe"><span class="header-section-number">7.2.2.1.1</span> Aus der Angabe</h5>
-<div id="167f2329" class="cell" data-execution_count="4">
+<div id="c42f3877" class="cell" data-execution_count="4">
 <div class="cell-output cell-output-display cell-output-markdown">
 <p><span class="math display">\[v_{U} = \mathtt{\text{-20}} \ \mathtt{\text{}}\]</span></p>
 </div>
@@ -470,7 +440,7 @@ v_{U} = - \frac{R_{c}}{R_{e}}
 </section>
 <section id="aus-dem-datenblatt" class="level5" data-number="7.2.2.1.2">
 <h5 data-number="7.2.2.1.2" class="anchored" data-anchor-id="aus-dem-datenblatt"><span class="header-section-number">7.2.2.1.2</span> Aus dem Datenblatt</h5>
-<div id="d35389ef" class="cell" data-execution_count="5">
+<div id="9c9896ba" class="cell" data-execution_count="5">
 <div class="cell-output cell-output-display cell-output-markdown">
 <p><span class="math display">\[B = \mathtt{\text{300}} \ \mathtt{\text{}}\]</span></p>
 </div>
@@ -481,7 +451,7 @@ v_{U} = - \frac{R_{c}}{R_{e}}
 <ul>
 <li>Zahlenwerte</li>
 </ul>
-<div id="e1cdd36b" class="cell" data-execution_count="6">
+<div id="9c8d4645" class="cell" data-execution_count="6">
 <div class="cell-output cell-output-display cell-output-markdown">
 <p><span class="math display">\[U_{T} = \mathtt{\text{25}} \ \mathtt{\text{mV}}\]</span></p>
 </div>
@@ -495,7 +465,7 @@ v_{U} = - \frac{R_{c}}{R_{e}}
 <ul>
 <li>Gleichungen</li>
 </ul>
-<div id="54a43bdb" class="cell" data-execution_count="7">
+<div id="2f771a0d" class="cell" data-execution_count="7">
 <div class="cell-output cell-output-display cell-output-markdown">
 <p><span id="eq-Ic1"><span class="math display">\[
 I_{c} = \frac{U_{bat}}{2 R_{c} + 2 R_{e}}
@@ -510,7 +480,7 @@ I_{c} = \frac{U_{bat}}{2 R_{c} + 2 R_{e}}
 <ul>
 <li>Gleichung <a href="#eq-vU_eq" class="quarto-xref">Gleichung&nbsp;<span>7.1</span></a> nach <span class="math inline">\(R_e\)</span> auflösen. Das Ergebnis in Gleichung <a href="#eq-Ic1" class="quarto-xref">Gleichung&nbsp;<span>7.2</span></a> einsetzen und nach <span class="math inline">\(R_c\)</span> auflösen.</li>
 </ul>
-<div id="f4360a7f" class="cell" data-execution_count="8">
+<div id="b72e137d" class="cell" data-execution_count="8">
 <div class="cell-output cell-output-display cell-output-markdown">
 <p><span id="eq-Re1"><span class="math display">\[
 v_{U} = - \frac{R_{c}}{R_{e}}
