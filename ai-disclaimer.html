@@ -1,0 +1,15 @@
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const actions = document.querySelector("#quarto-margin-sidebar .toc-actions");
+  if (actions && !document.querySelector(".ai-disclaimer-note")) {
+    const note = document.createElement("aside");
+    note.className = "ai-disclaimer-note";
+    note.setAttribute("aria-label", "AI assistance notice");
+    note.innerHTML =
+      "<strong>AI drafted, humans verify.</strong><br>" +
+      "AI helped write this book. Please carefully verify numbers, " +
+      "formulas and circuit diagrams.";
+    actions.insertAdjacentElement("afterend", note);
+  }
+});
+</script>

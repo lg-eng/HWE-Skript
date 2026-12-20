@@ -9,3 +9,15 @@ figure img {
   max-width: 100%;
   height: auto;
 }
+
+.ai-disclaimer-note {
+  max-width: 220px;
+  margin-top: 0.75rem;
+  padding: 0.55rem 0.65rem;
+  color: #6c757d;
+  background: #f5f6f7;
+  border-left: 2px solid #adb5bd;
+  border-radius: 0.2rem;
+  font-size: 0.72rem;
+  line-height: 1.35;
+}
