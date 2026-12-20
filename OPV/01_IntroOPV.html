@@ -94,6 +94,36 @@ cookieconsent.run({
 });
 </script> 
   
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+  const actions = document.querySelector("#quarto-margin-sidebar .toc-actions");
+
+  if (actions && !document.querySelector(".ai-disclaimer-note")) {
+
+    const note = document.createElement("aside");
+
+    note.className = "ai-disclaimer-note";
+
+    note.setAttribute("aria-label", "AI assistance notice");
+
+    note.innerHTML =
+
+      "<strong>AI drafted, humans verify.</strong><br>" +
+
+      "AI helped write this book. Please carefully verify numbers, " +
+
+      "formulas and circuit diagrams.";
+
+    actions.insertAdjacentElement("afterend", note);
+
+  }
+
+});
+
+</script>
+
 
 
 <link rel="stylesheet" href="../styles.css">
@@ -343,7 +373,7 @@ Der Operationsverstärker sorgt über Gegenkopplung dafür, dass ein
 Eingangsstrom einen proportionalen, *entgegengesetzten* Strom erzeugt.
 Dadurch erscheint nach außen ein negativer Widerstand.
 
-::: {#e98fe5a4 .cell execution_count=3}
+::: {#577c52fb .cell execution_count=3}
 
 ::: {.cell-output .cell-output-display .cell-output-markdown}
 $R_{1}$ ... Widerstand R1
@@ -383,7 +413,7 @@ $${#eq-Rneg}
 
 #### Beispielrechnung
 
-::: {#69739fe4 .cell execution_count=4}
+::: {#509c021d .cell execution_count=4}
 
 ::: {.cell-output .cell-output-display .cell-output-markdown}
 $$R_{neg} = \mathtt{\text{-20}} \ \mathrm{k\Omega}$$
@@ -419,7 +449,7 @@ simuliert werden, ohne physisch große Kondensatoren einzusetzen.
 Die Kapazität liegt im Rückkopplungszweig eines invertierenden
 Operationsverstärkers. Das Verhältnis der beiden Widerstände bestimmt die Verstärkung.
 
-::: {#db27bb2f .cell execution_count=5}
+::: {#ae5b1d07 .cell execution_count=5}
 
 ::: {.cell-output .cell-output-display .cell-output-markdown}
 $R_{1}$ ... Widerstand R1
@@ -463,7 +493,7 @@ $${#eq-Vu}
 
 Die wirksame Kapazität ergibt sich aus:
 
-::: {#3b408184 .cell execution_count=6}
+::: {#a21e8464 .cell execution_count=6}
 
 ::: {.cell-output .cell-output-display .cell-output-markdown}
 $$
@@ -475,7 +505,7 @@ $${#eq-Ceff1}
 
 Da die Verstärkung für den invertierenden Verstärker negativ ist, vergrößert sich die Kapazität:
 
-::: {#86102726 .cell execution_count=7}
+::: {#3cf8fc51 .cell execution_count=7}
 
 ::: {.cell-output .cell-output-display .cell-output-markdown}
 $$
@@ -487,7 +517,7 @@ $${#eq-Ceff2}
 
 #### Beispielrechnung
 
-::: {#6409e257 .cell execution_count=8}
+::: {#db600b75 .cell execution_count=8}
 
 ::: {.cell-output .cell-output-display .cell-output-markdown}
 $$V_{u} = \mathtt{\text{-9}} \ \mathtt{\text{}}$$

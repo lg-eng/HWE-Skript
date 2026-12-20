@@ -95,6 +95,36 @@ cookieconsent.run({
 });
 </script> 
   
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+  const actions = document.querySelector("#quarto-margin-sidebar .toc-actions");
+
+  if (actions && !document.querySelector(".ai-disclaimer-note")) {
+
+    const note = document.createElement("aside");
+
+    note.className = "ai-disclaimer-note";
+
+    note.setAttribute("aria-label", "AI assistance notice");
+
+    note.innerHTML =
+
+      "<strong>AI drafted, humans verify.</strong><br>" +
+
+      "AI helped write this book. Please carefully verify numbers, " +
+
+      "formulas and circuit diagrams.";
+
+    actions.insertAdjacentElement("afterend", note);
+
+  }
+
+});
+
+</script>
+
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
@@ -562,7 +592,7 @@ Abbildung&nbsp;1.2: Ausschnitt aus dem Schaltplan des RC-Tiefpasses (Projekt <co
 <p>Für Kurven aus Simulationsdaten stellt <code>Common/QuartoBookHelpers.qmd</code> die Funktion <code>QBookHelpers.trans_plot</code> bereit. Sie bekommt neben der Spaltenliste eine Symboltabelle und setzt daraus die Achsentitel zusammen; die Teilstriche schreibt sie mit Dezimalkomma. Zeigt ein Teilbild mehrere Kurven, nennt der Achsentitel alle dort gezeichneten Größen (<code>I_A, I_D1 in A</code>) und eine Legende ordnet sie den Kurven zu. Die Symboltabelle ist Pflicht: Ohne sie bricht der Aufruf ab, damit die Spaltennamen der CSV nicht als Achsentitel erscheinen (siehe <a href="#sec-Richtlinien-NoGos">No-Gos</a>):</p>
 <pre class="text"><code>QBookHelpers.trans_plot(datei, spalten, labels)
 labels = {'v(vbrake)': ('&lt;i&gt;U&lt;/i&gt;&lt;sub&gt;B&lt;/sub&gt;', 'V', 1), ...}</code></pre>
-<p>Zu jeder Kurve gehört außerdem die Angabe, aus welcher Datei und welcher Spalte sie stammt. Diese Zuordnung steht im Kapitel als Tabelle neben den Abbildungen, im Beispiel <a href="04.02_H-Bruecke.html#tbl-Simulationsdaten" class="quarto-xref">Tabelle&nbsp;<span>9.4</span></a> in <a href="04.02_H-Bruecke.html" class="quarto-xref"><span>Kapitel 9</span></a>. Wer eine Kurve zeigt, ohne zu sagen, woher sie kommt, hat die Prüfung nicht dokumentiert.</p>
+<p>Zu jeder Kurve gehört außerdem die Angabe, aus welcher Datei und welcher Spalte sie stammt. Diese Zuordnung steht im Kapitel als Tabelle neben den Abbildungen, im Beispiel <a href="04.02_H-Bruecke.html#tbl-Simulationsdaten" class="quarto-xref">Tabelle&nbsp;<span>9.6</span></a> in <a href="04.02_H-Bruecke.html" class="quarto-xref"><span>Kapitel 9</span></a>. Wer eine Kurve zeigt, ohne zu sagen, woher sie kommt, hat die Prüfung nicht dokumentiert.</p>
 <ul>
 <li><strong>Achsenbeschriftung:</strong> Größe und Einheit als <code>U in V</code> und <code>t in ms</code>; diese Form gilt in diesem Skript durchgängig, auch in Tabellenköpfen. Die Quotientenform <span class="math inline">\(U\)</span>/V erlaubt ISO 80000-1 ebenfalls, hier wird sie nicht verwendet – einmal festgelegt und nicht gemischt. Eckige Klammern sind nicht zulässig: Sie bezeichnen die Einheit einer Größe, nicht die einer Einheit, deshalb ist <code>U [V]</code> falsch (ISO 80000-1:2022; verbindlich nach Kapitel 1.1 des <a href="https://lg-eng.github.io/MTRS-Skript/Messtechnik/01.01_Einfuehrung.html#sec-mt-klammern">MTRS-Skripts, Abschnitt Klammern</a>).</li>
 <li><strong>Einheit im Titel, nicht am Teilstrich:</strong> Die Einheit steht einmal im Achsentitel; die Teilstrichzahlen tragen weder Einheit noch Leerzeichen, also <code>5</code> unter dem Titel <code>U in V</code>, nicht <code>5V</code> und nicht <code>5 V</code>.</li>
