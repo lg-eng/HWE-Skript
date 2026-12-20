@@ -43,14 +43,21 @@ prüft ihn gegen den genannten Abschnitt, bevor er committet.
    Dateien parallel. Vor jedem Eingriff `git status` und `git diff` ansehen,
    niemals `git checkout --` auf eine `.qmd`, niemals `git stash`. Unfertige
    Handänderungen sind kein Fehler, sondern Arbeit.
-3. **Zahlen rechnet Python.** Jeder Wert im Fließtext oder in einer Tabelle, der
-   aus Daten, Datenblatt oder einer Formel folgt, wird im Kapitel berechnet und
-   ausgegeben; der Text zitiert das Ergebnis. Ausnahmen sind nur Zitate aus
-   Datenblättern und Normen, und die stehen als benannte Konstante im Code.
+3. **Berechnete Zahlen.** Einfache Rechenbeispiele dürfen direkt im Fließtext
+   stehen. Komplexere Werte, etwa aus Mess- oder Simulationsdaten, werden im
+   Kapitel mit Python berechnet und ausgegeben; der Text zitiert das Ergebnis.
+   Datenblatt- und Normwerte dürfen direkt zitiert werden. Rechnung, Simulation
+   und Messung klar unterscheiden. Annahmen und Grenzen nennen, soweit sie für
+   die Aussage wichtig sind.
 4. **Kein Abschnitt mit genau einem Unterabschnitt.** Entweder mindestens zwei
    Unterabschnitte oder keiner. Gilt für `#`, `##` und `###` gleichermaßen.
 5. **Deutsch.** Fließtext, Tabellenköpfe, Achsentitel und Abbildungsunterschriften
    auf Deutsch. Englisch bleibt Fachbegriffen und Datenblattzitaten vorbehalten.
+   Deutsche Fachbegriffe nur verwenden, wenn sie in anderer deutschsprachiger
+   Fachliteratur belegt sind; andernfalls den englischen Fachbegriff beibehalten.
+   Erklärungen knapp und verständlich halten. Wiederholungen und unwichtige
+   Nebenthemen vermeiden; notwendige Voraussetzungen und hilfreiche Rechnungen
+   beibehalten.
 6. **Erzeugtes getrennt committen.** Kurven-SVGs (`*Transient Analysis*.svg`) und
    andere Render-Artefakte gehören in einen eigenen Commit, nie in denselben wie
    eine Textänderung.
@@ -60,6 +67,12 @@ prüft ihn gegen den genannten Abschnitt, bevor er committet.
 8. **Kleiner Diff.** Nur die Stelle ändern, um die es geht. Keine Umformulierung
    der Nachbarabsätze, keine Umsortierung, keine neuen Überschriften aus Anlass
    einer Textkorrektur.
+
+## Quellen
+
+Technische Angaben anhand belastbarer Quellen prüfen, vorzugsweise anhand von
+Datenblättern und Normen. Übernommene Erkenntnisse belegen und eigenständig
+formulieren.
 
 ## Aufbau des Repos
 
@@ -98,8 +111,8 @@ Text, Rechnung, Abbildung.
   erneut; zusätzliche Importe holen nur, was der Helper nicht mitbringt, etwa
   `from sympy.logic.boolalg import truth_table`.
 - Jeder Chunk, der rechnet oder zeichnet, trägt `#| code-fold: true` und
-  `#| echo: false`: Der Leser sieht das Ergebnis, nicht den Code, und kann ihn
-  aufklappen.
+  `#| echo: true`: Im HTML-Buch ist der Code zunächst eingeklappt und kann
+  aufgeklappt werden; das Ergebnis ist sichtbar.
 - Die Kapitelüberschrift trägt eine ID `{#sec-…}`; darauf verweisen andere
   Kapitel.
 - Jedes Kapitel steht in `_quarto.yml`.
@@ -109,13 +122,14 @@ Text, Rechnung, Abbildung.
 
 ## Rechnen: `MySymbol`, `calculate_num_value`, `print_*`
 
-Jede Größe wird einmal als `MySymbol` angelegt, mit Beschreibung, Wert und
-Einheit. Der Wert kommt aus Datenblatt, Annahme oder Messung; die Quelle steht im
-Text und in einer Tabelle.
+Bei Python-Berechnungen wird jede physikalische Größe einmal als `MySymbol`
+angelegt, mit Beschreibung, Wert und Einheit. Der Wert kommt aus Datenblatt,
+Annahme oder Messung; die Quelle steht im Text und in einer Tabelle. Einfache
+Rechenbeispiele dürfen stattdessen direkt im Fließtext stehen.
 
 ```{python}
 #| code-fold: true
-#| echo: false
+#| echo: true
 
 #Datenblattwerte des IRF540N und Einstellungen der Simulation
 QG = MySymbol('Q_G', description='Gate-Ladung des IRF540N', value=71e-9, unit=u.C)
@@ -155,7 +169,7 @@ bottom`).
 
 ```{python}
 #| code-fold: true
-#| echo: false
+#| echo: true
 
 zeilen = [
     {'Versuch': 'Rechnung 20 V', 'Stromwelligkeit in A': als_zahl(dI.value, 2)},
@@ -195,6 +209,9 @@ sie ersetzt den Plan nicht und darf ihm nicht widersprechen.
 - Die Abbildung zeigt die Schaltung, keinen Blattrahmen, keine Notiztexte, keine
   gestrichelten Rahmen um Teilschaltungen. Was erklärt werden muss, steht im
   Kapitel.
+- Konkrete Bauteiltypen und Artikelnummern, etwa `IRF540N`, im Schaltplan
+  ausblenden. Referenzbezeichner und Bauteilwerte, etwa `R1` und `1k`, bleiben
+  sichtbar.
 - Hintergrund: als SVG ohne Hintergrundrechteck (`--no-background-color`), es steht
   im Buch auf der weißen Seite. Als PNG (3D-Ansicht, Bildschirmfoto) mit deckendem
   weißen Hintergrund, wie es der Callout *Abbildungen* der Gestaltungsrichtlinien
@@ -352,7 +369,9 @@ Kapitel 1.1 des MTRS-Skripts, auf das die Gestaltungsrichtlinien verweisen.
   `10 V` für den Leser, `$10\ \mathrm{V}$` im Formelsatz.
 - Dezimalkomma, Tausender mit geschütztem Leerzeichen; Vorsatz so, dass der
   Zahlenwert zwischen 1 und 999 liegt.
-- `µ`, `Ω`, `¬` als Zeichen; im Formelsatz `\mu`, `\Omega`, `\overline{…}`.
+- `µ` und `Ω` als Zeichen; im Formelsatz `\mu` und `\Omega`.
+- Logische Negationen immer mit Überstrich darstellen, etwa `$\overline{B}$`,
+  nicht mit `¬`.
 - Gedankenstrich (—) mit Leerzeichen davor und danach für Einschübe.
 - Keine Emoji, keine Autor- oder Lizenzköpfe in Dateien, keine
   Änderungsvermerke im Text.
@@ -371,7 +390,8 @@ stehen. Der Weg dorthin ohne `quarto render`:
 Ein Wegwerf-Skript dafür im Temp-Verzeichnis genügt; es gehört nicht ins Repo.
 Zusätzlich prüfen:
 
-- [ ] Jede Zahl im Text hat eine Ausgabe im Kapitel.
+- [ ] Komplexere berechnete Zahlen im Text haben eine Python-Ausgabe im Kapitel;
+      einfache Rechenbeispiele dürfen direkt im Text stehen.
 - [ ] Jede Abbildung und jede Tabelle hat eine ID und mindestens einen Verweis.
 - [ ] Kein Abschnitt mit genau einem Unterabschnitt.
 - [ ] Das Kapitel steht in `_quarto.yml`.
