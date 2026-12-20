@@ -168,8 +168,9 @@ display(Markdown(pd.DataFrame(zeilen).to_markdown(index=False, tablefmt='github'
 - Die Abbildung zeigt die Schaltung, keinen Blattrahmen, keine Notiztexte, keine
   gestrichelten Rahmen um Teilschaltungen. Was erklärt werden muss, steht im
   Kapitel.
-- Weißer Hintergrund (siehe Gestaltungsrichtlinien), keine Bildschirmfotos von
-  Dialogen außer dort, wo nur die Oberfläche die Information trägt.
+- Hintergrund: als SVG ohne Hintergrundrechteck (`--no-background-color`), es steht
+  im Buch auf der weißen Seite. Als PNG (3D-Ansicht, Bildschirmfoto) mit
+  deckendem, hellem Hintergrund.
 - Mehrere Teilbilder: Fenced Div mit ID und `layout-ncol`.
 
 ```markdown
@@ -181,6 +182,76 @@ display(Markdown(pd.DataFrame(zeilen).to_markdown(index=False, tablefmt='github'
 Eingänge, Inverter und Versorgung der Steuerlogik
 :::
 ```
+
+### Export mit kicad-cli
+
+`kicad-cli` ist der einzige Weg zu Abbildungen aus dem Projekt; Bildschirmfotos
+des Editors sind keiner. Das Werkzeug liegt unter Windows nicht im `PATH`:
+
+```bash
+CLI="/c/Program Files/KiCad/10.0/bin/kicad-cli.exe"      # Git Bash
+"$CLI" version                                            # 10.0.7
+```
+
+Die Optionen unten gelten für KiCad 10.0. Nach einem Versionswechsel `--help`
+zum jeweiligen Unterkommando lesen, statt sich auf diese Liste zu verlassen. Bei
+`pcb render` ist `-h` die Bildhöhe, nicht die Hilfe — dort lange Optionen
+schreiben.
+
+| Ziel | Befehl |
+|---|---|
+| Schaltplan als SVG | `"$CLI" sch export svg --exclude-drawing-sheet --no-background-color -o "$TMP/svg" Projekt.kicad_sch` |
+| Netzliste für SPICE | `"$CLI" sch export netlist --format spice -o "$TMP/projekt.cir" Projekt.kicad_sch` |
+| Elektrische Regelprüfung | `"$CLI" sch erc --severity-error --exit-code-violations -o "$TMP/erc.rpt" Projekt.kicad_sch` |
+| Platine als SVG | `"$CLI" pcb export svg --layers F.Cu,F.SilkS,Edge.Cuts --mode-single --page-size-mode 2 -o "$TMP/platine.svg" Platine.kicad_pcb` |
+| 3D-Ansicht als PNG | `"$CLI" pcb render --side top --background opaque --quality high --width 2000 --height 1400 -o "$TMP/platine.png" Platine.kicad_pcb` |
+| Designregelprüfung | `"$CLI" pcb drc --severity-error --exit-code-violations -o "$TMP/drc.rpt" Platine.kicad_pcb` |
+
+Regeln dazu:
+
+- **Auf einer Kopie arbeiten.** `pcb drc --refill-zones --save-board` und
+  `sch upgrade` schreiben in die Datei; alles andere schreibt nur in `-o`. Projekt
+  nach `%TEMP%` kopieren, dort exportieren, und nur das fertige Ergebnis ins Repo
+  legen. Die Projektordner liegen außerdem außerhalb des Repos.
+- **Ein Aufruf, alle Blätter.** `sch export svg` ohne `--pages` schreibt eine Datei
+  je Seite, benannt `<Projekt>.svg`, `<Projekt>-<Blatt>.svg`. Mit `--pages 2,3`
+  gezielt einzelne Seiten.
+- **Beschnitten wird nach dem Export.** Der Export liefert die ganze Seite in
+  Originalgröße (A3 = 420 mm × 297 mm), also überwiegend Weißraum. Die Figuren im
+  Repo sind auf den Inhalt beschnitten: `width`/`height` entsprechen dem Inhalt,
+  der `viewBox` ist entsprechend versetzt.
+- **Notizen entfernen.** Textnotizen auf dem Blatt gehören nicht in die Abbildung,
+  sie stehen im Kapitel. Damit sie maschinell verschwinden, bekommen sie im Plan
+  eine eigene Farbe, die sonst nirgends vorkommt (im H-Brücken-Projekt Blau
+  `#0000C2`); der Beschnitt- und Filterschnitt läuft nach dem Export außerhalb des
+  Repos.
+- **Prüfen statt hoffen.** Nach jedem Export die SVG als PNG ansehen (headless
+  Browser oder Inkscape), bevor sie ins Repo wandert: kein abgeschnittenes
+  Bauteil, keine leeren Ränder, Beschriftung lesbar.
+- **Keine Simulation über die CLI.** KiCad 10 hat kein `sim`-Unterkommando. Die
+  Simulation wird aus der exportierten SPICE-Netzliste gefahren (ngspice); das
+  Ergebnis ist die CSV, aus der `trans_plot` die Kurven zeichnet.
+
+### Bildschirmfotos
+
+Ein Bildschirmfoto ist die Ausnahme und braucht einen Grund im Text. Zulässig ist
+es nur, wenn die Information ausschließlich in der Oberfläche steckt: Liste der
+Designregelverletzungen, Simulatorfenster, Bauteileigenschaften, Fehlerdialog.
+
+- Nur das Fenster oder der Dialog, exakt beschnitten. Kein Desktop, keine
+  Taskleiste, kein Mauszeiger, keine Benachrichtigung.
+- Vollständig, nicht angeschnitten: Der Dialog zeigt alle Zeilen, die der Text
+  erwähnt; abgeschnittene Spalten sind ein Fehler.
+- Ausreichend aufgelöst (2× Skalierung oder mehr), Schrift so groß wie im
+  Buchtext, nichts unscharf.
+- Keine persönlichen Daten: Pfade mit Benutzernamen, Lizenzschlüssel,
+  Projektnamen aus anderen Arbeiten entfernen oder unkenntlich machen.
+- Eine Sprache: Oberfläche und Beschriftung passen zur Sprache des Kapitels.
+- PNG, nicht JPEG; Dateiname nach dem Inhalt (`drc_verletzungen.png`), Ablage in
+  `Grafiken/<Thema>/`, Einbindung mit ID und Unterschrift, die sagt, was zu sehen
+  ist und warum das Foto nötig war.
+- Keine Markierungen ins Bild malen. Was gezeigt werden soll, benennt der Text und
+  die Bildunterschrift; rote Pfeile und Rahmen sind kein Ersatz für eine Erklärung.
 
 ### Kurven aus Simulationen
 
